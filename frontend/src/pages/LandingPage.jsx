@@ -132,93 +132,70 @@ export function LandingPage({ onNavigate, health }) {
       <section className="relative flex min-h-screen w-full flex-col lg:flex-row overflow-hidden">
         <MonsoonBackdrop />
 
-        {/* Left Frosted Glass Icon Rail */}
-        <aside className="relative z-10 flex lg:w-[72px] lg:flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-white/15 bg-white/10 px-4 py-3 lg:py-6 backdrop-blur-xl">
-          {/* Top Wave Emblem */}
-          <button
-            type="button"
-            onClick={() => onNavigate("overview")}
-            title="FloodSense"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white shadow-sm hover:bg-white/25 transition"
-          >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M3 8c2.5-2 5.5-2 8 0s5.5 2 8 0" strokeLinecap="round" />
-              <path d="M3 13c2.5-2 5.5-2 8 0s5.5 2 8 0" strokeLinecap="round" />
-              <path d="M3 18c2.5-2 5.5-2 8 0s5.5 2 8 0" strokeLinecap="round" />
-            </svg>
-          </button>
+        {/* Left Frosted Glass Feature Sidebar (matching Dashboard) */}
+        <aside className="relative z-10 w-full border-b border-white/15 bg-white/10 backdrop-blur-2xl lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-b-0 lg:border-r">
+          <div>
+            <div className="flex items-center gap-3 border-b border-white/15 px-5 py-5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm">
+                FS
+              </div>
+              <div>
+                <p className="text-base font-bold tracking-tight text-white">
+                  FloodSense
+                </p>
+                <p className="text-[11px] text-white/70">
+                  Maharashtra Early Warning
+                </p>
+              </div>
+            </div>
 
-          {/* Center Navigation Icons */}
-          <div className="flex lg:flex-col items-center gap-3">
-            <button
-              type="button"
-              title="Overview Dashboard"
-              onClick={() => onNavigate("overview")}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-900 shadow-md transition hover:scale-105"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
-                <rect x="4" y="4" width="7" height="7" rx="1.5" />
-                <rect x="13" y="4" width="7" height="7" rx="1.5" />
-                <rect x="4" y="13" width="7" height="7" rx="1.5" />
-                <rect x="13" y="13" width="7" height="7" rx="1.5" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              title="Rainfall Analytics"
-              onClick={() => onNavigate("analytics")}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-white/80 hover:bg-white/15 hover:text-white transition"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M4 19V5M9 19v-6M14 19V9M19 19v-4" strokeLinecap="round" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              title="Maharashtra Risk Map"
-              onClick={() => onNavigate("map")}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-white/80 hover:bg-white/15 hover:text-white transition"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <circle cx="12" cy="12" r="8" />
-                <path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              title="Historical Data"
-              onClick={() => onNavigate("historical")}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-white/80 hover:bg-white/15 hover:text-white transition"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <rect x="4" y="5" width="16" height="15" rx="2" />
-                <path d="M8 3v4M16 3v4M4 10h16" strokeLinecap="round" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              title="Model Information"
-              onClick={() => onNavigate("model")}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-white/80 hover:bg-white/15 hover:text-white transition"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.04 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-              </svg>
-            </button>
+            <nav className="space-y-1 p-3">
+              {[
+                { id: "overview", label: "Overview Dashboard", icon: "⊞" },
+                { id: "map", label: "Maharashtra Risk Map", icon: "⌖" },
+                { id: "details", label: "District Risk Details", icon: "◈" },
+                { id: "analytics", label: "Rainfall Analytics", icon: "∿" },
+                { id: "historical", label: "Historical Data", icon: "◷" },
+                { id: "simulation", label: "Scenario Simulation", icon: "⚡" },
+                { id: "model", label: "Model Information", icon: "⚙" },
+              ].map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
+                    idx === 0
+                      ? "border border-white/25 bg-white/20 text-white shadow-xs hover:bg-white/25"
+                      : "text-white/80 hover:bg-white/15 hover:text-white"
+                  }`}
+                >
+                  <span className="text-xs opacity-85">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </nav>
           </div>
 
-          {/* Bottom Open Dashboard Arrow */}
-          <button
-            type="button"
-            title="Open Full Dashboard"
-            onClick={() => onNavigate("overview")}
-            className="hidden lg:flex h-10 w-10 items-center justify-center rounded-xl text-white/80 hover:bg-white/15 hover:text-white transition"
-          >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
+          <div className="hidden lg:block border-t border-white/15 p-4 text-xs">
+            <p className="font-semibold uppercase tracking-wider text-white/55">
+              System Status
+            </p>
+            {health ? (
+              <div className="mt-2 space-y-1 text-white/85">
+                <p className="text-emerald-300">API: {health.status}</p>
+                <p>DB: {health.database}</p>
+                <p
+                  className={
+                    health.ml_model_loaded ? "text-emerald-300" : "text-amber-300"
+                  }
+                >
+                  GRU Model: {health.ml_model_loaded ? "Loaded" : "Not Loaded"}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-2 text-amber-300">Backend offline</p>
+            )}
+          </div>
         </aside>
 
         {/* Main Hero Content Area */}
