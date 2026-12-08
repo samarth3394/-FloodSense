@@ -13,14 +13,14 @@ const MAHARASHTRA_CENTER = [18.85, 75.5];
 
 const BASEMAPS = {
   clean: {
-    label: "Clean GIS",
-    url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap',
+    label: "Clean Map",
+    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   },
-  voyager: {
-    label: "Detailed",
-    url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap',
+  terrain: {
+    label: "Terrain",
+    url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+    attribution: 'Map data: &copy; OpenStreetMap, SRTM | Style: &copy; OpenTopoMap',
   },
   satellite: {
     label: "Satellite",
@@ -98,7 +98,11 @@ export function MaharashtraMap({
         scrollWheelZoom={true}
         className="h-full w-full bg-slate-100"
       >
-        <TileLayer attribution={activeTile.attribution} url={activeTile.url} />
+        <TileLayer
+          key={basemap}
+          attribution={activeTile.attribution}
+          url={activeTile.url}
+        />
 
         {/* Subtle Basin Corridor Lines */}
         {basinLines.map(
