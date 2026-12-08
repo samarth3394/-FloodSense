@@ -1,3 +1,5 @@
+import { Capacitor } from "@capacitor/core";
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
 
@@ -25,8 +27,12 @@ export async function apiRequest(endpoint, options = {}) {
   try {
     response = await fetch(url, config);
   } catch (networkErr) {
+    const isMobileLocalhost =
+      Capacitor.isNativePlatform() && API_BASE_URL.includes("localhost");
     throw new ApiError(
-      "Cannot reach FloodSense FastAPI backend. Ensure the server is running on port 8000.",
+      isMobileLocalhost
+        ? "Mobile app cannot reach localhost:8000. Configure VITE_API_BASE_URL to your deployed HTTPS backend or PC LAN IP."
+        : "Cannot reach FloodSense FastAPI backend. Ensure the server is running on port 8000.",
       0,
       "NETWORK_ERROR",
       networkErr?.message || null

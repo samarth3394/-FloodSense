@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { App as CapacitorApp } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
 import { fetchHealth } from "./api/client";
 import { Layout } from "./components/Layout";
 import { DistrictDetailsPage } from "./pages/DistrictDetailsPage";
@@ -20,6 +22,26 @@ export default function App() {
       .then(setHealth)
       .catch(() => setHealth(null));
   }, [activePage]);
+
+  // Handle Android hardware back button inside Capacitor
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let listenerHandle;
+    CapacitorApp.addListener("backButton", () => {
+      setActivePage((current) => {
+        if (current !== "landing") {
+          return "landing";
+        }
+        CapacitorApp.exitApp();
+        return current;
+      });
+    }).then((handle) => {
+      listenerHandle = handle;
+    });
+    return () => {
+      if (listenerHandle) listenerHandle.remove();
+    };
+  }, []);
 
   function handleSelectStationPage(stationId) {
     setSelectedStationId(stationId);
