@@ -369,11 +369,10 @@ export function LandingPage({ onNavigate, health }) {
                     key={st.id}
                     type="button"
                     onClick={() => setSelectedPreviewId(st.id)}
-                    className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left backdrop-blur-xl transition ${
-                      isSelected
+                    className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left backdrop-blur-xl transition ${isSelected
                         ? "border-white/40 bg-white/25"
                         : "border-white/20 bg-white/15 hover:bg-white/20"
-                    }`}
+                      }`}
                   >
                     <div>
                       <p className="text-[11px] text-white/75">{st.label}</p>
@@ -406,58 +405,60 @@ export function LandingPage({ onNavigate, health }) {
 
       {/* Translucent Frosted Modules Section Scrolling Over Fixed Image */}
       <div className="relative z-10 w-full border-t border-white/15 bg-[#112016]/75 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-6 py-14 sm:px-12 space-y-10">
-        <section className="space-y-5">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-xl font-semibold text-white">
-                FloodSense Platform Modules
-              </h2>
-              <p className="text-xs text-emerald-100/70">
-                Core capabilities powering FloodSense across Maharashtra.
-              </p>
-            </div>
-            <span className="text-xs text-emerald-100/60">
-              36 Stations · PyTorch GRU · Twilio WhatsApp · APScheduler
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURE_CARDS.map((card) => (
-              <div
-                key={card.page}
-                className="rounded-2xl border border-emerald-200/15 bg-white/[0.06] p-5 text-left backdrop-blur-md"
-              >
-                <div>
-                  <span className="rounded-full border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
-                    {card.tag}
-                  </span>
-                </div>
-                <h3 className="mt-3 text-base font-semibold text-white">
-                  {card.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-emerald-50/75">
-                  {card.desc}
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-12 sm:py-14 space-y-10">
+          <section className="space-y-5">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-xl font-semibold text-white">
+                  FloodSense Platform Modules
+                </h2>
+                <p className="text-xs text-emerald-100/70">
+                  Core capabilities powering FloodSense across Maharashtra.
                 </p>
               </div>
-            ))}
-          </div>
-        </section>
+              <span className="text-xs text-emerald-100/60">
+                36 Stations · PyTorch GRU · Twilio WhatsApp · APScheduler
+              </span>
+            </div>
 
-        <footer className="flex flex-col gap-2 border-t border-emerald-200/15 pt-6 text-xs text-emerald-100/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            FloodSense Prototype · Provisional heavy-rainfall proxy labels; follow official SDMA/IMD advisories.
-          </p>
-          <a
-            href="http://localhost:8000/docs"
-            target="_blank"
-            rel="noreferrer"
-            className="text-emerald-200 hover:underline"
-          >
-            FastAPI Swagger Docs →
-          </a>
-        </footer>
-      </div>
+            <div className="flex gap-3.5 overflow-x-auto pb-3 snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-3">
+              {FEATURE_CARDS.map((card) => (
+                <button
+                  key={card.page}
+                  type="button"
+                  onClick={() => onNavigate(card.page)}
+                  className="min-w-[80vw] max-w-[82vw] shrink-0 snap-start sm:min-w-0 sm:max-w-none rounded-2xl border border-emerald-200/15 bg-white/[0.06] p-5 text-left backdrop-blur-md hover:bg-white/[0.1] active:scale-[0.98] transition"
+                >
+                  <div>
+                    <span className="rounded-full border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
+                      {card.tag}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-semibold text-white">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-emerald-50/75">
+                    {card.desc}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <footer className="flex flex-col gap-2 border-t border-emerald-200/15 pt-6 text-xs text-emerald-100/60 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              FloodSense Prototype · Provisional heavy-rainfall proxy labels; follow official SDMA/IMD advisories.
+            </p>
+            <a
+              href="http://localhost:8000/docs"
+              target="_blank"
+              rel="noreferrer"
+              className="text-emerald-200 hover:underline"
+            >
+              FastAPI Swagger Docs →
+            </a>
+          </footer>
+        </div>
       </div>
 
       {/* Public SaaS WhatsApp Alert Subscription Modal */}
@@ -487,11 +488,10 @@ export function LandingPage({ onNavigate, health }) {
                   setAlertTab("subscribe");
                   setSubFeedback(null);
                 }}
-                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
-                  alertTab === "subscribe"
+                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${alertTab === "subscribe"
                     ? "bg-emerald-500 text-slate-950"
                     : "bg-white/10 text-white/75 hover:bg-white/15"
-                }`}
+                  }`}
               >
                 Subscribe
               </button>
@@ -501,11 +501,10 @@ export function LandingPage({ onNavigate, health }) {
                   setAlertTab("unsubscribe");
                   setSubFeedback(null);
                 }}
-                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
-                  alertTab === "unsubscribe"
+                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${alertTab === "unsubscribe"
                     ? "bg-rose-500 text-white"
                     : "bg-white/10 text-white/75 hover:bg-white/15"
-                }`}
+                  }`}
               >
                 Unsubscribe
               </button>
@@ -545,10 +544,10 @@ export function LandingPage({ onNavigate, health }) {
                     {(allStations.length > 0
                       ? allStations
                       : FEATURED_STATIONS.map((s) => ({
-                          station_id: s.id,
-                          name: s.city,
-                          basin: s.label.replace(" Basin", ""),
-                        }))
+                        station_id: s.id,
+                        name: s.city,
+                        basin: s.label.replace(" Basin", ""),
+                      }))
                     ).map((s) => (
                       <option key={s.station_id} value={s.station_id}>
                         {s.name} ({s.station_id}) — {s.basin}
@@ -605,11 +604,10 @@ export function LandingPage({ onNavigate, health }) {
 
             {subFeedback && (
               <p
-                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${
-                  subFeedback.ok
+                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${subFeedback.ok
                     ? "bg-emerald-400/15 text-emerald-200 border border-emerald-300/30"
                     : "bg-rose-500/20 text-rose-200 border border-rose-400/30"
-                }`}
+                  }`}
               >
                 {subFeedback.text}
               </p>
