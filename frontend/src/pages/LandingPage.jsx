@@ -151,44 +151,13 @@ export function LandingPage({ onNavigate, health }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                title="Scenario Simulation"
-                onClick={() => onNavigate("simulation")}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sm text-white backdrop-blur-md hover:bg-white/20 transition"
-              >
-                +
-              </button>
-              <button
-                type="button"
-                title="Explore Risk Map"
-                onClick={() => onNavigate("map")}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                title="District Alerts"
-                onClick={() => onNavigate("details")}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate("overview")}
-                className="flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/20 px-3.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/30 transition"
-              >
-                <span>Dashboard</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate("overview")}
+              className="flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/20 px-4 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/30 transition"
+            >
+              <span>Open Dashboard</span>
+            </button>
           </header>
 
           {/* Center Split: Left Weather Forecast + Wave | Right Glass Cards */}

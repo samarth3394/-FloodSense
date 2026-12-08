@@ -115,6 +115,38 @@ export function Layout({ activePage, onNavigate, health, children }) {
 
         {/* Main Content */}
         <main className="relative z-10 flex-1 bg-slate-950/55 p-4 sm:p-6 lg:p-8 backdrop-blur-md">
+          {/* Top-right Quick Action Symbols inside Main Dashboard */}
+          <div className="mx-auto mb-5 flex max-w-7xl items-center justify-end gap-2.5">
+            <button
+              type="button"
+              title="Scenario Simulation"
+              onClick={() => onNavigate("simulation")}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sm text-white backdrop-blur-md hover:bg-white/20 transition"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              title="Maharashtra Risk Map"
+              onClick={() => onNavigate("map")}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              title="District Alerts"
+              onClick={() => onNavigate("details")}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
           <div className="mx-auto max-w-7xl">{children}</div>
         </main>
       </div>
