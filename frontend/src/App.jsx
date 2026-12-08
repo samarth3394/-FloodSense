@@ -31,7 +31,12 @@ export default function App() {
   }
 
   return (
-    <Layout activePage={activePage} onNavigate={setActivePage} health={health}>
+    <Layout
+      activePage={activePage}
+      onNavigate={setActivePage}
+      onSelectStation={handleSelectStationPage}
+      health={health}
+    >
       {activePage === "overview" && (
         <OverviewPage onSelectStationPage={handleSelectStationPage} />
       )}
