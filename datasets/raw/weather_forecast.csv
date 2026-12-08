@@ -1,0 +1,289 @@
+station_id,station_name,basin,latitude,longitude,date,data_type,temperature_max_c,temperature_min_c,temperature_mean_c,precipitation_mm,rain_mm,weather_code,weather_condition,has_missing_data,missing_fields,fetched_at
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-08,forecast,32.0,17.6,24.3,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.757038+00:00
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-09,forecast,32.1,18.9,24.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334797+00:00
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-10,forecast,32.5,18.4,24.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334797+00:00
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-11,forecast,32.4,18.3,24.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334797+00:00
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-12,forecast,31.8,16.2,23.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334797+00:00
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-13,forecast,28.4,16.1,21.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334797+00:00
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-14,forecast,27.5,13.9,20.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334797+00:00
+MH-GOD-01,Nashik,Godavari,19.9975,73.7898,2026-12-15,forecast,28.3,14.7,21.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334797+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-08,forecast,30.3,18.0,23.4,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.730743+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-09,forecast,30.7,18.6,23.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.331579+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-10,forecast,30.9,19.5,24.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.331579+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-11,forecast,30.4,19.2,23.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.331579+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-12,forecast,30.1,18.1,22.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.331579+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-13,forecast,26.4,15.3,20.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.331579+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-14,forecast,27.1,13.7,20.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.331579+00:00
+MH-GOD-02,Trimbakeshwar,Godavari,19.9322,73.5306,2026-12-15,forecast,28.2,14.6,20.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.331579+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-08,forecast,31.2,17.1,23.6,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.767142+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-09,forecast,31.9,17.9,24.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334302+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-10,forecast,32.2,17.9,24.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334302+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-11,forecast,31.4,17.5,23.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334302+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-12,forecast,31.3,16.5,22.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334302+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-13,forecast,28.3,15.6,21.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334302+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-14,forecast,28.1,14.3,20.8,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:34.334302+00:00
+MH-GOD-03,Igatpuri,Godavari,19.6967,73.5625,2026-12-15,forecast,29.4,14.5,21.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.334302+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-08,forecast,30.3,18.8,24.2,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.617072+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-09,forecast,31.0,18.8,24.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.339986+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-10,forecast,31.5,18.6,24.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.339986+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-11,forecast,31.9,19.4,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.339986+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-12,forecast,31.8,19.1,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.339986+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-13,forecast,31.4,17.9,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.339986+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-14,forecast,28.6,16.3,22.3,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.339986+00:00
+MH-GOD-04,Ahmednagar,Godavari,19.0948,74.748,2026-12-15,forecast,29.0,15.8,22.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.339986+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-08,forecast,31.0,19.8,25.5,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.729691+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-09,forecast,32.1,21.4,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.210704+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-10,forecast,32.0,21.5,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.210704+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-11,forecast,32.2,19.5,26.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.210704+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-12,forecast,32.0,19.8,25.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.210704+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-13,forecast,30.5,18.7,24.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.210704+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-14,forecast,28.8,17.2,23.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.210704+00:00
+MH-GOD-05,Chhatrapati Sambhajinagar,Godavari,19.8762,75.3433,2026-12-15,forecast,29.2,16.5,22.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.210704+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-08,forecast,30.0,18.6,24.5,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.758821+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-09,forecast,30.6,19.8,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.342384+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-10,forecast,31.0,19.2,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.342384+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-11,forecast,30.8,19.6,24.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.342384+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-12,forecast,31.1,19.4,24.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.342384+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-13,forecast,30.0,19.1,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.342384+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-14,forecast,27.5,17.8,22.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.342384+00:00
+MH-GOD-06,Paithan,Godavari,19.4793,75.3855,2026-12-15,forecast,28.2,17.3,22.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.342384+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-08,forecast,31.4,19.6,25.4,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.777778+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-09,forecast,32.6,20.9,26.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.369529+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-10,forecast,32.7,20.7,26.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.369529+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-11,forecast,32.8,20.7,26.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.369529+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-12,forecast,32.8,19.4,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.369529+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-13,forecast,31.9,19.1,24.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.369529+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-14,forecast,29.1,17.3,23.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.369529+00:00
+MH-GOD-07,Jalna,Godavari,19.8347,75.8816,2026-12-15,forecast,28.9,17.0,22.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.369529+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-08,forecast,31.4,19.9,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.993525+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-09,forecast,32.4,21.2,26.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.497757+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-10,forecast,32.6,21.4,26.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.497757+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-11,forecast,32.5,19.6,25.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.497757+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-12,forecast,32.7,19.5,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.497757+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-13,forecast,32.1,19.3,25.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.497757+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-14,forecast,29.7,17.4,23.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.497757+00:00
+MH-GOD-08,Beed,Godavari,18.9891,75.7601,2026-12-15,forecast,29.7,17.0,23.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.497757+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-08,forecast,31.6,19.7,25.5,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.994458+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-09,forecast,32.7,20.7,26.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498254+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-10,forecast,32.8,20.4,26.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498254+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-11,forecast,33.0,20.1,26.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498254+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-12,forecast,33.1,20.4,26.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498254+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-13,forecast,32.5,19.7,26.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498254+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-14,forecast,30.5,18.8,24.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498254+00:00
+MH-GOD-09,Parbhani,Godavari,19.2608,76.7748,2026-12-15,forecast,30.1,18.5,24.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498254+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-08,forecast,32.0,19.8,25.9,0.0,0.0,1,Mainly clear,false,,2026-12-08T17:25:35.996044+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-09,forecast,33.0,20.7,26.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498588+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-10,forecast,33.4,20.8,26.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498588+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-11,forecast,33.7,20.5,27.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498588+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-12,forecast,33.7,21.0,27.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498588+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-13,forecast,33.4,20.5,26.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498588+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-14,forecast,31.1,19.8,25.5,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.498588+00:00
+MH-GOD-10,Nanded,Godavari,19.1383,77.321,2026-12-15,forecast,30.8,19.2,24.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.498588+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-08,forecast,30.8,19.4,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.996857+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-09,forecast,31.9,20.2,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.505358+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-10,forecast,32.0,20.3,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.505358+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-11,forecast,32.4,20.2,26.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.505358+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-12,forecast,32.5,19.7,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.505358+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-13,forecast,31.4,20.2,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.505358+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-14,forecast,29.1,18.4,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.505358+00:00
+MH-GOD-11,Hingoli,Godavari,19.7174,77.1494,2026-12-15,forecast,28.5,17.9,23.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.505358+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-08,forecast,29.6,17.3,23.2,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.018743+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-09,forecast,30.5,18.3,23.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.508382+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-10,forecast,30.3,19.3,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.508382+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-11,forecast,30.8,18.7,24.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.508382+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-12,forecast,31.2,19.6,24.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.508382+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-13,forecast,30.6,20.6,25.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.508382+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-14,forecast,29.0,18.2,24.1,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:34.508382+00:00
+MH-GOD-12,Gadchiroli,Godavari,20.1809,80.0015,2026-12-15,forecast,28.2,16.7,22.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.508382+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-08,forecast,28.3,21.6,25.7,0.0,0.0,45,Fog,false,,2026-12-08T17:25:36.721283+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-09,forecast,28.6,23.6,26.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.860419+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-10,forecast,28.0,23.3,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.860419+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-11,forecast,28.2,22.9,25.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.860419+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-12,forecast,28.1,21.0,24.6,0.0,0.0,45,Fog,false,,2026-12-08T19:55:34.860419+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-13,forecast,26.9,21.4,24.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.860419+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-14,forecast,26.8,19.2,24.5,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.860419+00:00
+MH-KON-01,Mumbai Colaba,Konkan,18.9067,72.8147,2026-12-15,forecast,26.9,17.9,23.9,0.0,0.0,45,Fog,false,,2026-12-08T19:55:34.860419+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-08,forecast,35.0,21.1,27.2,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.948076+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-09,forecast,35.5,21.4,27.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.976751+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-10,forecast,35.3,20.8,26.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.976751+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-11,forecast,34.1,19.4,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.976751+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-12,forecast,33.7,18.2,24.6,0.0,0.0,45,Fog,false,,2026-12-08T19:55:34.976751+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-13,forecast,31.3,19.3,24.5,0.0,0.0,45,Fog,false,,2026-12-08T19:55:34.976751+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-14,forecast,31.2,17.6,24.6,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.976751+00:00
+MH-KON-02,Thane,Konkan,19.2183,72.9781,2026-12-15,forecast,33.0,17.1,24.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.976751+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-08,forecast,34.9,21.5,27.8,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.932980+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-09,forecast,35.3,21.9,28.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.974829+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-10,forecast,35.5,21.4,27.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.974829+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-11,forecast,34.6,19.8,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.974829+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-12,forecast,33.9,18.0,25.0,0.0,0.0,45,Fog,false,,2026-12-08T19:55:34.974829+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-13,forecast,31.4,19.2,24.8,0.0,0.0,45,Fog,false,,2026-12-08T19:55:34.974829+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-14,forecast,31.4,17.7,24.9,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.974829+00:00
+MH-KON-03,Kalyan,Konkan,19.2403,73.1305,2026-12-15,forecast,32.8,17.1,25.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.974829+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-08,forecast,32.9,20.4,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.931883+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-09,forecast,33.0,21.0,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.011935+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-10,forecast,32.4,19.8,24.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.011935+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-11,forecast,30.7,18.6,23.9,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.011935+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-12,forecast,30.5,18.3,23.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.011935+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-13,forecast,29.6,19.8,23.9,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.011935+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-14,forecast,28.8,17.4,23.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.011935+00:00
+MH-KON-04,Palghar,Konkan,19.6967,72.7699,2026-12-15,forecast,31.5,16.7,23.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.011935+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-08,forecast,30.1,21.4,25.4,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.935196+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-09,forecast,30.0,21.8,25.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.009703+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-10,forecast,29.9,20.8,24.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.009703+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-11,forecast,28.7,19.4,23.9,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.009703+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-12,forecast,28.3,18.7,23.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.009703+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-13,forecast,28.2,20.2,24.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.009703+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-14,forecast,26.6,18.7,23.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.009703+00:00
+MH-KON-05,Dahanu,Konkan,19.9903,72.7397,2026-12-15,forecast,28.6,18.0,23.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.009703+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-08,forecast,32.1,21.3,26.5,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.968510+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-09,forecast,31.9,22.6,26.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.018287+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-10,forecast,31.2,22.2,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.018287+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-11,forecast,31.7,20.9,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.018287+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-12,forecast,30.9,19.3,24.4,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.018287+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-13,forecast,29.2,20.1,24.6,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.018287+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-14,forecast,28.8,17.8,23.8,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:35.018287+00:00
+MH-KON-06,Alibaug,Konkan,18.6414,72.8722,2026-12-15,forecast,30.1,16.8,23.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.018287+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-08,forecast,34.7,20.0,26.9,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.933865+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-09,forecast,35.6,20.3,26.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.021131+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-10,forecast,35.9,19.3,26.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.021131+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-11,forecast,35.6,20.1,26.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.021131+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-12,forecast,35.2,19.5,25.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.021131+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-13,forecast,32.5,18.4,24.4,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.021131+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-14,forecast,32.1,17.2,24.0,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.021131+00:00
+MH-KON-07,Mahad,Konkan,18.0833,73.4167,2026-12-15,forecast,33.5,16.5,24.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.021131+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-08,forecast,34.5,19.6,26.6,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:37.119572+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-09,forecast,35.2,20.2,26.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.132544+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-10,forecast,35.6,19.2,26.1,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.132544+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-11,forecast,35.8,19.7,26.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.132544+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-12,forecast,35.0,19.2,25.7,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:35.132544+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-13,forecast,32.6,18.9,24.4,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:35.132544+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-14,forecast,31.6,18.1,23.7,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.132544+00:00
+MH-KON-08,Chiplun,Konkan,17.5333,73.5167,2026-12-15,forecast,33.1,17.6,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.132544+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-08,forecast,33.3,22.9,27.3,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:37.123812+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-09,forecast,33.3,23.8,27.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.133671+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-10,forecast,33.4,22.4,27.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.133671+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-11,forecast,31.8,23.0,26.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.133671+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-12,forecast,30.8,21.7,26.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.133671+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-13,forecast,29.3,20.9,24.9,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:35.133671+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-14,forecast,28.2,19.1,24.1,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.133671+00:00
+MH-KON-09,Ratnagiri,Konkan,16.9902,73.312,2026-12-15,forecast,28.9,18.3,23.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.133671+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-08,forecast,31.7,20.5,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:37.127663+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-09,forecast,31.8,20.5,25.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.159188+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-10,forecast,31.6,20.1,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.159188+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-11,forecast,31.5,21.3,25.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.159188+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-12,forecast,31.4,19.3,24.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.159188+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-13,forecast,29.0,19.4,23.6,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.159188+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-14,forecast,28.5,16.0,23.0,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.159188+00:00
+MH-KON-10,Dapoli,Konkan,17.758,73.1886,2026-12-15,forecast,28.9,15.3,22.5,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.159188+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-08,forecast,33.2,19.5,25.8,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:37.114706+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-09,forecast,33.8,18.9,25.5,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:35.156158+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-10,forecast,33.2,19.2,25.3,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:35.156158+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-11,forecast,31.9,18.6,24.8,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:35.156158+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-12,forecast,32.0,19.3,24.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.156158+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-13,forecast,32.1,19.4,24.7,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:35.156158+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-14,forecast,30.1,17.4,23.7,0.0,0.0,45,Fog,false,,2026-12-08T19:55:35.156158+00:00
+MH-KON-11,Kudal,Konkan,16.0135,73.6887,2026-12-15,forecast,30.9,16.4,23.1,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:35.156158+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-08,forecast,33.1,19.4,25.6,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:37.146078+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-09,forecast,34.0,18.4,25.2,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:35.180429+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-10,forecast,33.6,18.5,25.2,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:35.180429+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-11,forecast,33.4,18.5,25.0,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:35.180429+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-12,forecast,33.4,18.5,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:35.180429+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-13,forecast,33.4,19.1,25.1,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:35.180429+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-14,forecast,31.0,18.0,24.2,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:35.180429+00:00
+MH-KON-12,Sawantwadi,Konkan,15.9056,73.8189,2026-12-15,forecast,31.8,17.6,23.6,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:35.180429+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-08,forecast,26.7,15.5,19.9,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:35.995280+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-09,forecast,26.9,14.8,20.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.528654+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-10,forecast,27.2,16.5,20.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.528654+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-11,forecast,27.1,17.8,21.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.528654+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-12,forecast,26.6,17.8,21.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.528654+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-13,forecast,25.8,14.8,19.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.528654+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-14,forecast,24.1,14.6,18.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.528654+00:00
+MH-KRI-01,Mahabaleshwar,Krishna,17.9307,73.6477,2026-12-15,forecast,25.7,14.2,19.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.528654+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-08,forecast,31.2,17.2,23.9,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.405152+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-09,forecast,31.8,17.2,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.643338+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-10,forecast,32.0,17.2,24.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.643338+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-11,forecast,32.2,16.7,24.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.643338+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-12,forecast,32.6,16.8,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.643338+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-13,forecast,33.2,15.2,23.3,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.643338+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-14,forecast,31.3,14.1,21.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.643338+00:00
+MH-KRI-02,Satara,Krishna,17.6805,74.0183,2026-12-15,forecast,31.1,15.3,22.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.643338+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-08,forecast,31.7,18.4,24.5,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.403732+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-09,forecast,32.4,17.3,24.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.648164+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-10,forecast,32.8,17.3,24.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.648164+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-11,forecast,32.7,16.7,24.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.648164+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-12,forecast,32.7,16.8,24.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.648164+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-13,forecast,33.2,16.2,23.9,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.648164+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-14,forecast,31.4,14.0,22.3,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.648164+00:00
+MH-KRI-03,Karad,Krishna,17.2893,74.1817,2026-12-15,forecast,32.0,15.0,23.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.648164+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-08,forecast,32.2,19.7,25.8,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.402226+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-09,forecast,32.8,19.6,26.0,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.652958+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-10,forecast,33.3,19.3,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.652958+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-11,forecast,33.0,18.7,25.9,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.652958+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-12,forecast,33.8,18.7,26.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.652958+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-13,forecast,34.1,18.1,25.6,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:34.652958+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-14,forecast,32.9,15.8,24.1,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:34.652958+00:00
+MH-KRI-04,Sangli,Krishna,16.8524,74.5815,2026-12-15,forecast,33.0,15.8,24.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.652958+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-08,forecast,31.7,19.4,25.2,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.406904+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-09,forecast,32.4,19.6,25.6,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.699958+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-10,forecast,32.8,19.3,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.699958+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-11,forecast,32.5,19.1,25.7,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:34.699958+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-12,forecast,33.1,19.3,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.699958+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-13,forecast,33.8,18.5,25.8,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:34.699958+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-14,forecast,32.7,16.3,24.3,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:34.699958+00:00
+MH-KRI-05,Miraj,Krishna,16.827,74.65,2026-12-15,forecast,32.4,15.8,24.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.699958+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-08,forecast,33.0,19.7,26.1,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.420251+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-09,forecast,33.2,19.1,26.2,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:34.700419+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-10,forecast,33.7,19.1,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.700419+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-11,forecast,33.4,18.9,25.9,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.700419+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-12,forecast,33.4,18.6,25.5,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.700419+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-13,forecast,33.0,18.1,24.9,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:34.700419+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-14,forecast,31.7,15.6,23.4,0.0,0.0,2,Partly cloudy,false,,2026-12-08T19:55:34.700419+00:00
+MH-KRI-06,Kolhapur,Krishna,16.705,74.2433,2026-12-15,forecast,32.3,15.5,23.6,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.700419+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-08,forecast,33.4,19.6,26.0,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.406060+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-09,forecast,33.5,18.7,26.0,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.700912+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-10,forecast,34.1,18.3,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.700912+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-11,forecast,33.8,18.3,26.0,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.700912+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-12,forecast,34.0,18.5,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.700912+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-13,forecast,34.0,18.4,25.6,0.0,0.0,3,Overcast,false,,2026-12-08T19:55:34.700912+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-14,forecast,32.8,16.1,24.0,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.700912+00:00
+MH-KRI-07,Ichalkaranji,Krishna,16.6912,74.4605,2026-12-15,forecast,33.0,15.8,24.1,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.700912+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-08,forecast,32.7,18.9,25.5,0.0,0.0,0,Clear sky,false,,2026-12-08T17:25:36.717660+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-09,forecast,33.2,18.9,25.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.811292+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-10,forecast,33.3,18.4,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.811292+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-11,forecast,33.5,18.9,25.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.811292+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-12,forecast,33.7,18.6,25.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.811292+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-13,forecast,32.4,17.4,24.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.811292+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-14,forecast,30.2,16.7,22.8,0.0,0.0,45,Fog,false,,2026-12-08T19:55:34.811292+00:00
+MH-KRI-08,Pune,Krishna,18.5204,73.8567,2026-12-15,forecast,30.7,16.7,23.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.811292+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-08,forecast,31.5,18.8,24.9,0.0,0.0,1,Mainly clear,false,,2026-12-08T17:25:36.718753+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-09,forecast,32.2,18.5,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.810975+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-10,forecast,32.9,18.2,25.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.810975+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-11,forecast,32.7,18.0,25.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.810975+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-12,forecast,33.7,17.7,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.810975+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-13,forecast,34.0,18.6,25.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.810975+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-14,forecast,31.3,16.5,23.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.810975+00:00
+MH-KRI-09,Baramati,Krishna,18.1517,74.5777,2026-12-15,forecast,30.8,16.8,23.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.810975+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-08,forecast,32.3,20.9,26.4,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.720046+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-09,forecast,33.3,20.7,26.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.853506+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-10,forecast,33.0,20.9,26.8,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.853506+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-11,forecast,33.3,21.2,26.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.853506+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-12,forecast,33.1,20.1,26.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.853506+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-13,forecast,33.4,19.9,26.7,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.853506+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-14,forecast,32.7,19.2,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.853506+00:00
+MH-KRI-10,Solapur,Krishna,17.6599,75.9064,2026-12-15,forecast,32.8,19.2,26.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.853506+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-08,forecast,31.8,20.1,25.7,0.0,0.0,3,Overcast,false,,2026-12-08T17:25:36.724248+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-09,forecast,32.7,19.2,25.8,0.0,0.0,1,Mainly clear,false,,2026-12-08T19:55:34.857261+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-10,forecast,33.1,19.6,26.0,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.857261+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-11,forecast,33.2,19.0,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.857261+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-12,forecast,33.2,18.6,25.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.857261+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-13,forecast,33.5,19.1,26.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.857261+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-14,forecast,32.0,18.4,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.857261+00:00
+MH-KRI-11,Pandharpur,Krishna,17.679,75.3247,2026-12-15,forecast,32.2,18.0,24.9,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.857261+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-08,forecast,30.7,19.1,24.6,0.0,0.0,2,Partly cloudy,false,,2026-12-08T17:25:36.722770+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-09,forecast,31.5,19.6,25.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.850085+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-10,forecast,31.2,19.8,25.3,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.850085+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-11,forecast,31.3,20.5,25.6,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.850085+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-12,forecast,31.0,19.4,25.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.850085+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-13,forecast,31.1,20.3,25.4,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.850085+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-14,forecast,30.5,18.9,24.1,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.850085+00:00
+MH-KRI-12,Dharashiv,Krishna,18.186,76.0419,2026-12-15,forecast,30.4,18.4,24.2,0.0,0.0,0,Clear sky,false,,2026-12-08T19:55:34.850085+00:00
