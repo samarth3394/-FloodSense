@@ -14,27 +14,27 @@ export function getRiskCategory(probability) {
 
 export const RISK_STYLES = {
   Low: {
-    badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    dot: "bg-emerald-500",
+    badge: "bg-emerald-400/15 text-emerald-200 border-emerald-300/30",
+    dot: "bg-emerald-400",
     hex: "#10b981",
   },
   Medium: {
-    badge: "bg-amber-50 text-amber-700 border-amber-200",
-    dot: "bg-amber-500",
+    badge: "bg-amber-400/15 text-amber-200 border-amber-300/30",
+    dot: "bg-amber-400",
     hex: "#f59e0b",
   },
   High: {
-    badge: "bg-orange-50 text-orange-700 border-orange-200",
-    dot: "bg-orange-500",
+    badge: "bg-orange-400/15 text-orange-200 border-orange-300/30",
+    dot: "bg-orange-400",
     hex: "#f97316",
   },
   Severe: {
-    badge: "bg-rose-50 text-rose-700 border-rose-200",
-    dot: "bg-rose-500",
+    badge: "bg-rose-500/20 text-rose-200 border-rose-400/35",
+    dot: "bg-rose-400",
     hex: "#ef4444",
   },
   Unknown: {
-    badge: "bg-slate-100 text-slate-600 border-slate-200",
+    badge: "bg-white/10 text-white/75 border-white/20",
     dot: "bg-slate-400",
     hex: "#64748b",
   },

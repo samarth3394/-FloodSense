@@ -98,10 +98,10 @@ export function DistrictDetailsPage({ initialStationId }) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900">
+        <h2 className="text-2xl font-bold text-white">
           District Risk Details
         </h2>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-white/70">
           24h, 48h, and 72h GRU predictions, live Open-Meteo 7-day forecast, and WhatsApp alerts
         </p>
       </div>
@@ -135,30 +135,30 @@ export function DistrictDetailsPage({ initialStationId }) {
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs"
+                      className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
                           {item.label}
                         </span>
                         <RiskBadge probability={item.prob} />
                       </div>
-                      <p className="mt-3 text-3xl font-bold text-slate-900">
+                      <p className="mt-3 text-3xl font-bold text-white">
                         {formatPct(item.prob)}
                       </p>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-white/65">
                         As of {risk.as_of_date} • {risk.station_name}
                       </p>
                     </div>
                   ))}
                 </div>
-                <p className="text-xs text-slate-500">{risk.disclaimer}</p>
+                <p className="text-xs text-white/60">{risk.disclaimer}</p>
               </div>
             )
           )}
 
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
+            <h3 className="text-sm font-semibold text-white">
               Live 7-Day Open-Meteo Rainfall Forecast ({stationId})
             </h3>
             {forecastError ? (
@@ -169,21 +169,21 @@ export function DistrictDetailsPage({ initialStationId }) {
               <div className="mt-4 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={forecast}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="date" stroke="#64748b" fontSize={12} />
-                    <YAxis stroke="#64748b" fontSize={12} unit=" mm" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.12)" />
+                    <XAxis dataKey="date" stroke="rgba(255,255,255,0.65)" fontSize={12} />
+                    <YAxis stroke="rgba(255,255,255,0.65)" fontSize={12} unit=" mm" />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#ffffff",
-                        borderColor: "#e2e8f0",
+                        backgroundColor: "rgba(15, 27, 21, 0.92)",
+                        borderColor: "rgba(255,255,255,0.2)",
                         borderRadius: "12px",
-                        color: "#0f172a",
+                        color: "#ffffff",
                       }}
                     />
                     <Bar
                       dataKey="precipitation_mm"
                       name="Precipitation (mm)"
-                      fill="#0284c7"
+                      fill="#34d399"
                       radius={[6, 6, 0, 0]}
                     />
                   </BarChart>
@@ -194,9 +194,9 @@ export function DistrictDetailsPage({ initialStationId }) {
 
           <form
             onSubmit={handleSubscribe}
-            className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs space-y-4"
+            className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md space-y-4"
           >
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-white">
               Subscribe to WhatsApp Flood Alerts ({stationId})
             </h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -206,7 +206,7 @@ export function DistrictDetailsPage({ initialStationId }) {
                 placeholder="Subscriber Name"
                 value={subName}
                 onChange={(e) => setSubName(e.target.value)}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/50 focus:border-emerald-300/60 focus:outline-none"
               />
               <input
                 type="text"
@@ -214,7 +214,7 @@ export function DistrictDetailsPage({ initialStationId }) {
                 placeholder="+919876543210"
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/50 focus:border-emerald-300/60 focus:outline-none"
               />
               <input
                 type="number"
@@ -223,19 +223,19 @@ export function DistrictDetailsPage({ initialStationId }) {
                 max="1.0"
                 value={threshold}
                 onChange={(e) => setThreshold(e.target.value)}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+                className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white focus:border-emerald-300/60 focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-2xs hover:bg-emerald-700 transition"
+              className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm hover:bg-emerald-400 transition"
             >
               Subscribe to Alerts
             </button>
             {subStatus && (
               <p
                 className={`text-xs font-medium ${
-                  subStatus.ok ? "text-emerald-600" : "text-rose-600"
+                  subStatus.ok ? "text-emerald-300" : "text-rose-300"
                 }`}
               >
                 {subStatus.text}

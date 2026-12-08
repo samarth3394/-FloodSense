@@ -56,8 +56,8 @@ export function ModelInfoPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900">Model Information</h2>
-        <p className="text-sm text-slate-500">
+        <h2 className="text-2xl font-bold text-white">Model Information</h2>
+        <p className="text-sm text-white/70">
           PyTorch GRU architecture, input features, and evaluation metrics
         </p>
       </div>
@@ -69,26 +69,27 @@ export function ModelInfoPage() {
       ) : (
         info && (
           <>
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">
+            <div className="rounded-2xl border border-amber-300/35 bg-amber-400/15 p-4 text-xs text-amber-100 backdrop-blur-md">
               <strong>Proxy-Label Limitation:</strong> {info.limitation_notice}
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard label="Model" value={info.model_name} subtext={info.framework} />
+              <StatCard label="Model" value={info.model_name} subtext={info.framework} accent="text-white" />
               <StatCard
                 label="Checkpoint Status"
                 value={info.is_loaded ? "Loaded" : "Not Loaded"}
-                accent={info.is_loaded ? "text-emerald-600" : "text-amber-600"}
+                accent={info.is_loaded ? "text-emerald-300" : "text-amber-300"}
               />
               <StatCard
                 label="Sequence Window"
                 value={`${info.sequence_length} Days`}
                 subtext="Chronological input"
+                accent="text-white"
               />
               <StatCard
                 label="Horizons"
                 value={info.horizons.join(" / ")}
-                accent="text-indigo-600"
+                accent="text-sky-300"
               />
             </div>
 
@@ -97,29 +98,29 @@ export function ModelInfoPage() {
             )}
 
             {metricsChartData.length > 0 && (
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-                <h3 className="text-sm font-semibold text-slate-900">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
+                <h3 className="text-sm font-semibold text-white">
                   Test Evaluation Metrics by Horizon (Proxy Labels)
                 </h3>
                 <div className="mt-4 h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={metricsChartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis dataKey="horizon" stroke="#64748b" />
-                      <YAxis stroke="#64748b" domain={[0, 1]} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.12)" />
+                      <XAxis dataKey="horizon" stroke="rgba(255,255,255,0.65)" />
+                      <YAxis stroke="rgba(255,255,255,0.65)" domain={[0, 1]} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: "#ffffff",
-                          borderColor: "#e2e8f0",
+                          backgroundColor: "rgba(15, 27, 21, 0.92)",
+                          borderColor: "rgba(255,255,255,0.2)",
                           borderRadius: "12px",
-                          color: "#0f172a",
+                          color: "#ffffff",
                         }}
                       />
                       <Legend />
-                      <Bar dataKey="Precision" fill="#0284c7" />
-                      <Bar dataKey="Recall" fill="#10b981" />
-                      <Bar dataKey="F1-Score" fill="#6366f1" />
-                      <Bar dataKey="Brier Score" fill="#f59e0b" />
+                      <Bar dataKey="Precision" fill="#38bdf8" />
+                      <Bar dataKey="Recall" fill="#34d399" />
+                      <Bar dataKey="F1-Score" fill="#a78bfa" />
+                      <Bar dataKey="Brier Score" fill="#fbbf24" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -127,15 +128,15 @@ export function ModelInfoPage() {
             )}
 
             {info.feature_columns?.length > 0 && (
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-                <h3 className="text-sm font-semibold text-slate-900">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
+                <h3 className="text-sm font-semibold text-white">
                   Input Features ({info.feature_columns.length})
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {info.feature_columns.map((col) => (
                     <span
                       key={col}
-                      className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-mono text-sky-700"
+                      className="rounded-lg border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-1 text-xs font-mono text-emerald-200"
                     >
                       {col}
                     </span>

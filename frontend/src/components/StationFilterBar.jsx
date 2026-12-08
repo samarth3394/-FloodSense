@@ -13,16 +13,16 @@ export function StationFilterBar({
     : stations;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs">
+    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.08] p-3.5 backdrop-blur-md">
       <div className="flex items-center gap-2">
-        <label className="text-xs font-semibold text-slate-500">Basin:</label>
+        <label className="text-xs font-semibold text-white/70">Basin:</label>
         <select
           value={selectedBasin}
           onChange={(e) => onBasinChange(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none"
+          className="rounded-xl border border-white/20 bg-[#142319]/90 px-3 py-1.5 text-sm text-white focus:border-emerald-300/60 focus:outline-none"
         >
           {BASINS.map((b) => (
-            <option key={b || "all"} value={b}>
+            <option key={b || "all"} value={b} className="bg-[#142319] text-white">
               {b ? `${b} Basin` : "All Basins (36 Stations)"}
             </option>
           ))}
@@ -31,17 +31,23 @@ export function StationFilterBar({
 
       {showStationSelect && (
         <div className="flex items-center gap-2">
-          <label className="text-xs font-semibold text-slate-500">
+          <label className="text-xs font-semibold text-white/70">
             District / Station:
           </label>
           <select
             value={selectedStationId}
             onChange={(e) => onStationChange(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none"
+            className="rounded-xl border border-white/20 bg-[#142319]/90 px-3 py-1.5 text-sm text-white focus:border-emerald-300/60 focus:outline-none"
           >
-            <option value="">Select Station...</option>
+            <option value="" className="bg-[#142319] text-white">
+              Select Station...
+            </option>
             {filteredStations.map((s) => (
-              <option key={s.station_id} value={s.station_id}>
+              <option
+                key={s.station_id}
+                value={s.station_id}
+                className="bg-[#142319] text-white"
+              >
                 {s.name} ({s.station_id})
               </option>
             ))}

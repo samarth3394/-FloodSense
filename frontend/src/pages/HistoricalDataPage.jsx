@@ -58,8 +58,8 @@ export function HistoricalDataPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900">Historical Data</h2>
-        <p className="text-sm text-slate-500">
+        <h2 className="text-2xl font-bold text-white">Historical Data</h2>
+        <p className="text-sm text-white/70">
           Open-Meteo Historical Weather Archive records stored in FloodSense
         </p>
       </div>
@@ -74,8 +74,8 @@ export function HistoricalDataPage() {
 
       {summary && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label="Archive Records" value={summary.total_records} />
-          <StatCard label="Stations Covered" value={summary.stations_covered} />
+          <StatCard label="Archive Records" value={summary.total_records} accent="text-white" />
+          <StatCard label="Stations Covered" value={summary.stations_covered} accent="text-white" />
           <StatCard
             label="Max Daily Rainfall"
             value={
@@ -83,7 +83,7 @@ export function HistoricalDataPage() {
                 ? `${summary.max_daily_rainfall_mm} mm`
                 : "—"
             }
-            accent="text-amber-600"
+            accent="text-amber-300"
           />
           <StatCard
             label="Avg Daily Rainfall"
@@ -92,7 +92,7 @@ export function HistoricalDataPage() {
                 ? `${summary.avg_daily_rainfall_mm} mm`
                 : "—"
             }
-            accent="text-emerald-600"
+            accent="text-emerald-300"
           />
         </div>
       )}
@@ -106,41 +106,41 @@ export function HistoricalDataPage() {
           onRetry={loadHistorical}
         />
       ) : records.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 shadow-2xs">
+        <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-6 text-sm text-white/75 backdrop-blur-md">
           No historical archive records found for this filter.
         </div>
       ) : (
         <>
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
+            <h3 className="text-sm font-semibold text-white">
               Historical Rainfall &amp; Mean Temperature
             </h3>
             <div className="mt-4 h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={records}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
-                  <YAxis stroke="#64748b" fontSize={11} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.12)" />
+                  <XAxis dataKey="date" stroke="rgba(255,255,255,0.65)" fontSize={11} />
+                  <YAxis stroke="rgba(255,255,255,0.65)" fontSize={11} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#e2e8f0",
+                      backgroundColor: "rgba(15, 27, 21, 0.92)",
+                      borderColor: "rgba(255,255,255,0.2)",
                       borderRadius: "12px",
-                      color: "#0f172a",
+                      color: "#ffffff",
                     }}
                   />
                   <Line
                     type="monotone"
                     dataKey="precipitation_mm"
                     name="Rainfall (mm)"
-                    stroke="#0284c7"
+                    stroke="#38bdf8"
                     dot={false}
                   />
                   <Line
                     type="monotone"
                     dataKey="temperature_mean_c"
                     name="Mean Temp (°C)"
-                    stroke="#d97706"
+                    stroke="#fbbf24"
                     dot={false}
                   />
                 </LineChart>
@@ -148,9 +148,9 @@ export function HistoricalDataPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-md">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50/80 uppercase text-slate-500">
+              <thead className="border-b border-white/15 bg-black/20 uppercase text-white/65">
                 <tr>
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Station</th>
@@ -160,21 +160,21 @@ export function HistoricalDataPage() {
                   <th className="px-4 py-3">Condition</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/10">
                 {records.slice(0, 50).map((r) => (
-                  <tr key={`${r.station_id}-${r.date}`} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-2.5 text-slate-600">{r.date}</td>
-                    <td className="px-4 py-2.5 font-medium text-slate-900">
+                  <tr key={`${r.station_id}-${r.date}`} className="hover:bg-white/[0.06]">
+                    <td className="px-4 py-2.5 text-white/75">{r.date}</td>
+                    <td className="px-4 py-2.5 font-medium text-white">
                       {r.station_name} ({r.station_id})
                     </td>
-                    <td className="px-4 py-2.5 text-slate-600">{r.basin}</td>
-                    <td className="px-4 py-2.5 font-medium text-sky-700">
+                    <td className="px-4 py-2.5 text-white/75">{r.basin}</td>
+                    <td className="px-4 py-2.5 font-medium text-emerald-300">
                       {r.precipitation_mm ?? "Missing"}
                     </td>
-                    <td className="px-4 py-2.5 text-slate-600">
+                    <td className="px-4 py-2.5 text-white/75">
                       {r.temperature_min_c ?? "—"} / {r.temperature_max_c ?? "—"}
                     </td>
-                    <td className="px-4 py-2.5 text-slate-500">
+                    <td className="px-4 py-2.5 text-white/65">
                       {r.weather_condition || "Unavailable"}
                     </td>
                   </tr>

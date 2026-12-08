@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchDistrictRisks, fetchStations } from "../api/client";
 import { formatPct, getRiskCategory } from "../utils/risk";
+import { MonsoonBackdrop } from "./MonsoonBackdrop";
 import { RiskBadge } from "./RiskBadge";
 
 const NAV_ITEMS = [
@@ -72,41 +73,44 @@ export function Layout({
   }
 
   return (
-    <div className="min-h-screen w-full bg-slate-50 text-slate-800">
-      <div className="flex min-h-screen w-full flex-col lg:flex-row">
+    <div className="relative min-h-screen w-full text-slate-100">
+      {/* Fixed Storm & Green Fields Background matching Landing Page */}
+      <MonsoonBackdrop />
+
+      <div className="relative z-10 flex min-h-screen w-full flex-col lg:flex-row">
         {/* Mobile Header */}
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <header className="flex items-center justify-between border-b border-white/15 bg-black/35 px-4 py-3 backdrop-blur-xl lg:hidden">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-600 text-xs font-bold text-white shadow-xs">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs">
               FS
             </span>
-            <span className="text-base font-bold text-slate-900">FloodSense</span>
+            <span className="text-base font-bold text-white">FloodSense</span>
           </div>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700"
+            className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white"
           >
             {mobileOpen ? "Close" : "Menu"}
           </button>
         </header>
 
-        {/* Soft White Sidebar Navigation */}
+        {/* Frosted Storm-Glass Sidebar Navigation */}
         <aside
           className={`${
             mobileOpen ? "block" : "hidden"
-          } w-full border-b border-slate-200/90 bg-white lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-b-0 lg:border-r`}
+          } w-full border-b border-white/15 bg-black/35 backdrop-blur-2xl lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-b-0 lg:border-r`}
         >
           <div>
-            <div className="hidden lg:flex items-center gap-3 border-b border-slate-100 px-5 py-5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-600 text-xs font-bold text-white shadow-xs">
+            <div className="hidden lg:flex items-center gap-3 border-b border-white/15 px-5 py-5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs">
                 FS
               </div>
               <div>
-                <h1 className="text-base font-bold tracking-tight text-slate-900">
+                <h1 className="text-base font-bold tracking-tight text-white">
                   FloodSense
                 </h1>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-white/70">
                   Maharashtra Early Warning
                 </p>
               </div>
@@ -119,7 +123,7 @@ export function Layout({
                   onNavigate("landing");
                   setMobileOpen(false);
                 }}
-                className="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition"
+                className="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white transition"
               >
                 ← Back to Home
               </button>
@@ -135,11 +139,11 @@ export function Layout({
                     }}
                     className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
                       active
-                        ? "border border-sky-200/80 bg-sky-50 text-sky-700 shadow-2xs"
-                        : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
+                        ? "border border-emerald-300/35 bg-emerald-400/20 text-white shadow-xs"
+                        : "text-white/75 hover:bg-white/10 hover:text-white"
                     }`}
                   >
-                    <span className="text-xs opacity-80">{item.icon}</span>
+                    <span className="text-xs opacity-85">{item.icon}</span>
                     <span>{item.label}</span>
                   </button>
                 );
@@ -148,32 +152,32 @@ export function Layout({
           </div>
 
           {/* System Status Footer */}
-          <div className="border-t border-slate-100 bg-slate-50/60 p-4 text-xs">
-            <p className="font-semibold uppercase tracking-wider text-slate-400">
+          <div className="border-t border-white/15 bg-black/20 p-4 text-xs">
+            <p className="font-semibold uppercase tracking-wider text-white/50">
               System Status
             </p>
             {health ? (
-              <div className="mt-2 space-y-1 text-slate-600">
-                <p className="font-medium text-emerald-600">API: {health.status}</p>
+              <div className="mt-2 space-y-1 text-white/85">
+                <p className="font-medium text-emerald-300">API: {health.status}</p>
                 <p>DB: {health.database}</p>
                 <p
                   className={
                     health.ml_model_loaded
-                      ? "font-medium text-emerald-600"
-                      : "font-medium text-amber-600"
+                      ? "font-medium text-emerald-300"
+                      : "font-medium text-amber-300"
                   }
                 >
                   GRU Model: {health.ml_model_loaded ? "Loaded" : "Not Loaded"}
                 </p>
               </div>
             ) : (
-              <p className="mt-2 font-medium text-amber-600">Backend offline</p>
+              <p className="mt-2 font-medium text-amber-300">Backend offline</p>
             )}
           </div>
         </aside>
 
-        {/* Main Content */}
-        <main className="flex-1 bg-slate-50/70 p-4 sm:p-6 lg:p-8">
+        {/* Main Content Scrolling Smoothly Over Fixed Image */}
+        <main className="flex-1 bg-[#112016]/65 p-4 sm:p-6 lg:p-8 backdrop-blur-md">
           {/* Top-right Search & Risk Notification Bar */}
           <div className="relative mx-auto mb-5 flex max-w-7xl items-center justify-end gap-2.5">
             {/* Search Button + Popover */}
@@ -185,10 +189,10 @@ export function Layout({
                   setSearchOpen((prev) => !prev);
                   setNotifOpen(false);
                 }}
-                className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-2xs transition ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition ${
                   searchOpen
-                    ? "border-sky-300 bg-sky-50 text-sky-700"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700"
+                    ? "border-emerald-300/50 bg-emerald-400/25 text-white"
+                    : "border-white/20 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
                 }`}
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -198,37 +202,37 @@ export function Layout({
               </button>
 
               {searchOpen && (
-                <div className="absolute right-0 z-30 mt-2 w-72 sm:w-80 rounded-2xl border border-slate-200 bg-white p-3 shadow-lg">
+                <div className="absolute right-0 z-30 mt-2 w-72 sm:w-80 rounded-2xl border border-white/20 bg-[#142319]/95 p-3 shadow-xl backdrop-blur-xl">
                   <input
                     type="text"
                     autoFocus
                     placeholder="Search district, ID, or basin..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/50 focus:border-emerald-300/60 focus:outline-none"
                   />
-                  <div className="mt-2 max-h-60 overflow-y-auto divide-y divide-slate-100">
+                  <div className="mt-2 max-h-60 overflow-y-auto divide-y divide-white/10">
                     {filteredStations.length > 0 ? (
                       filteredStations.map((st) => (
                         <button
                           key={st.station_id}
                           type="button"
                           onClick={() => handlePickStation(st.station_id)}
-                          className="flex w-full items-center justify-between px-2 py-2 text-left text-xs hover:bg-sky-50 rounded-lg transition"
+                          className="flex w-full items-center justify-between px-2 py-2 text-left text-xs hover:bg-white/10 rounded-lg transition"
                         >
                           <div>
-                            <p className="font-semibold text-slate-900">
+                            <p className="font-semibold text-white">
                               {st.name}
                             </p>
-                            <p className="text-slate-400">
+                            <p className="text-white/60">
                               {st.station_id} • {st.basin}
                             </p>
                           </div>
-                          <span className="text-sky-600 font-medium">View →</span>
+                          <span className="text-emerald-300 font-medium">View →</span>
                         </button>
                       ))
                     ) : (
-                      <p className="py-3 text-center text-xs text-slate-400">
+                      <p className="py-3 text-center text-xs text-white/60">
                         No matching stations found.
                       </p>
                     )}
@@ -246,10 +250,10 @@ export function Layout({
                   setNotifOpen((prev) => !prev);
                   setSearchOpen(false);
                 }}
-                className={`relative flex h-9 w-9 items-center justify-center rounded-full border shadow-2xs transition ${
+                className={`relative flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition ${
                   notifOpen
-                    ? "border-sky-300 bg-sky-50 text-sky-700"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700"
+                    ? "border-emerald-300/50 bg-emerald-400/25 text-white"
+                    : "border-white/20 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
                 }`}
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
@@ -263,30 +267,30 @@ export function Layout({
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 z-30 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-lg">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <span className="text-xs font-semibold text-slate-900">
+                <div className="absolute right-0 z-30 mt-2 w-80 rounded-2xl border border-white/20 bg-[#142319]/95 p-3.5 shadow-xl backdrop-blur-xl">
+                  <div className="flex items-center justify-between border-b border-white/15 pb-2">
+                    <span className="text-xs font-semibold text-white">
                       Risk Notifications
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-white/60">
                       {riskAlerts.length} elevated
                     </span>
                   </div>
 
                   {riskAlerts.length > 0 ? (
-                    <div className="mt-2 max-h-64 overflow-y-auto divide-y divide-slate-100">
+                    <div className="mt-2 max-h-64 overflow-y-auto divide-y divide-white/10">
                       {riskAlerts.map((item) => (
                         <button
                           key={item.station_id}
                           type="button"
                           onClick={() => handlePickStation(item.station_id)}
-                          className="flex w-full items-center justify-between py-2.5 px-1.5 text-left hover:bg-slate-50 rounded-lg transition"
+                          className="flex w-full items-center justify-between py-2.5 px-1.5 text-left hover:bg-white/10 rounded-lg transition"
                         >
                           <div>
-                            <p className="text-xs font-semibold text-slate-900">
+                            <p className="text-xs font-semibold text-white">
                               {item.station_name} ({item.station_id})
                             </p>
-                            <p className="text-[11px] text-slate-500">
+                            <p className="text-[11px] text-white/65">
                               Peak probability: {formatPct(item.peakProb)}
                             </p>
                           </div>
@@ -295,7 +299,7 @@ export function Layout({
                       ))}
                     </div>
                   ) : (
-                    <p className="py-4 text-center text-xs text-slate-500">
+                    <p className="py-4 text-center text-xs text-white/65">
                       All 36 stations are currently at Low risk. No active alerts.
                     </p>
                   )}

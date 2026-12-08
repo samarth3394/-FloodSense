@@ -74,10 +74,10 @@ export function SimulationPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900">
+        <h2 className="text-2xl font-bold text-white">
           Scenario Simulation
         </h2>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-white/70">
           What-if rainfall stress testing using the trained PyTorch GRU model
         </p>
       </div>
@@ -92,11 +92,11 @@ export function SimulationPage() {
 
       <form
         onSubmit={handleRunSimulation}
-        className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs space-y-4"
+        className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md space-y-4"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold text-slate-600">
+            <label className="block text-xs font-semibold text-white/75">
               Rainfall Multiplier ({multiplier}x)
             </label>
             <input
@@ -106,11 +106,11 @@ export function SimulationPage() {
               step="0.25"
               value={multiplier}
               onChange={(e) => setMultiplier(e.target.value)}
-              className="mt-2 w-full accent-sky-600"
+              className="mt-2 w-full accent-emerald-400"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600">
+            <label className="block text-xs font-semibold text-white/75">
               Override Latest Day Rainfall (mm, optional)
             </label>
             <input
@@ -120,7 +120,7 @@ export function SimulationPage() {
               placeholder="e.g. 140"
               value={overrideRain}
               onChange={(e) => setOverrideRain(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/50 focus:border-emerald-300/60 focus:outline-none"
             />
           </div>
         </div>
@@ -128,7 +128,7 @@ export function SimulationPage() {
         <button
           type="submit"
           disabled={loading || !stationId}
-          className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-2xs hover:bg-sky-700 disabled:opacity-50 transition"
+          className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm hover:bg-slate-100 disabled:opacity-50 transition"
         >
           {loading ? "Running GRU Simulation..." : "Run Scenario Simulation"}
         </button>
@@ -139,27 +139,27 @@ export function SimulationPage() {
 
       {result && (
         <div className="space-y-5">
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
+            <h3 className="text-sm font-semibold text-white">
               Baseline vs. Simulated Risk ({result.station_name})
             </h3>
             <div className="mt-4 h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="horizon" stroke="#64748b" />
-                  <YAxis stroke="#64748b" domain={[0, 100]} unit="%" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.12)" />
+                  <XAxis dataKey="horizon" stroke="rgba(255,255,255,0.65)" />
+                  <YAxis stroke="rgba(255,255,255,0.65)" domain={[0, 100]} unit="%" />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#e2e8f0",
+                      backgroundColor: "rgba(15, 27, 21, 0.92)",
+                      borderColor: "rgba(255,255,255,0.2)",
                       borderRadius: "12px",
-                      color: "#0f172a",
+                      color: "#ffffff",
                     }}
                   />
                   <Legend />
-                  <Bar dataKey="Baseline" fill="#0284c7" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="Simulated" fill="#f97316" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Baseline" fill="#38bdf8" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="Simulated" fill="#fb923c" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -172,18 +172,18 @@ export function SimulationPage() {
               return (
                 <div
                   key={h}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs"
+                  className="rounded-2xl border border-white/15 bg-white/[0.08] p-4 backdrop-blur-md"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500">
+                    <span className="text-xs font-semibold text-white/65">
                       {h} Simulated
                     </span>
                     <RiskBadge probability={simProb} />
                   </div>
-                  <p className="mt-2 text-2xl font-bold text-slate-900">
+                  <p className="mt-2 text-2xl font-bold text-white">
                     {formatPct(simProb)}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-white/65">
                     Baseline: {formatPct(baseProb)}
                   </p>
                 </div>

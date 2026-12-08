@@ -46,10 +46,10 @@ export function RiskMapPage({ onSelectStationPage }) {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-2xl font-bold text-white">
             Maharashtra Risk Map
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-white/70">
             Interactive Leaflet map of 36 basin stations colored by live GRU flood-proxy risk
           </p>
         </div>
@@ -62,8 +62,8 @@ export function RiskMapPage({ onSelectStationPage }) {
               onClick={() => setHorizon(h)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                 horizon === h
-                  ? "bg-sky-600 text-white shadow-2xs"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "border border-white/20 bg-white/10 text-white/80 hover:bg-white/20"
               }`}
             >
               {h} Horizon
@@ -101,8 +101,8 @@ export function RiskMapPage({ onSelectStationPage }) {
       )}
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 text-xs text-slate-600 shadow-2xs">
-        <span className="font-semibold text-slate-500">Risk Legend:</span>
+      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.08] px-4 py-3 text-xs text-white/85 backdrop-blur-md">
+        <span className="font-semibold text-white/60">Risk Legend:</span>
         {["Low", "Medium", "High", "Severe", "Unknown"].map((tier) => (
           <div key={tier} className="flex items-center gap-1.5">
             <span className={`h-2.5 w-2.5 rounded-full ${RISK_STYLES[tier].dot}`} />
