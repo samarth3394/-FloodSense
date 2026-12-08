@@ -133,44 +133,99 @@ export function LandingPage({ onNavigate, health }) {
           </div>
         </header>
 
-        {/* Minimal SaaS Hero Copy Positioned on the Right Side */}
-        <div className="relative z-10 mx-auto my-auto flex w-full max-w-7xl justify-end py-16">
-          <div className="max-w-xl text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1 text-xs font-medium text-white/95 backdrop-blur-md">
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  health?.ml_model_loaded ? "bg-emerald-400" : "bg-amber-400"
-                }`}
-              />
-              Maharashtra Flood Early Warning
-            </span>
+        {/* Hero Split: Left = Live Basin Snapshot | Right = Hero Copy */}
+        <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 gap-8 py-12 lg:grid-cols-12 lg:items-center">
+          {/* Left Side: Live Basin Snapshot */}
+          <div className="lg:col-span-5 space-y-3 order-2 lg:order-1">
+            <div className="flex items-center justify-between px-1">
+              <span className="text-xs font-semibold uppercase tracking-wider text-white/85">
+                Live Basin Snapshot
+              </span>
+              <span className="text-[11px] text-white/70">
+                Open-Meteo + PyTorch GRU
+              </span>
+            </div>
 
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-6xl leading-tight drop-shadow-sm">
-              Early Flood Risk
-              <br />
-              Intelligence.
-            </h1>
+            {FEATURED_STATIONS.map((st) => {
+              const w = stationWeather[st.id];
+              const r = stationRisks[st.id];
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => onNavigate("details")}
+                  className="flex w-full items-center justify-between rounded-2xl border border-white/20 bg-black/30 px-4 py-3.5 text-left backdrop-blur-xl transition hover:border-white/35 hover:bg-black/40"
+                >
+                  <div>
+                    <p className="text-[11px] text-white/70">{st.label}</p>
+                    <p className="mt-0.5 text-sm font-semibold text-white">
+                      {st.city}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-white/75">
+                      {w?.weather_condition || "Live Open-Meteo"}
+                    </p>
+                  </div>
+                  <div className="text-right space-y-1">
+                    <p className="text-xl font-light text-white">
+                      {w?.temperature_mean_c != null
+                        ? `${w.temperature_mean_c}°C`
+                        : "—"}
+                    </p>
+                    {r ? (
+                      <div className="flex items-center justify-end gap-2">
+                        <RiskBadge probability={r.prob_24h} />
+                        <span className="text-[11px] text-white/80">
+                          {formatPct(r.prob_24h)}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-white/60">{st.id}</span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-white/90 sm:text-base drop-shadow-xs">
-              Live Open-Meteo rainfall monitoring and 24h · 48h · 72h PyTorch GRU
-              forecasting across 36 Maharashtra basin stations.
-            </p>
+          {/* Right Side: Hero Copy */}
+          <div className="lg:col-span-7 lg:pl-8 order-1 lg:order-2">
+            <div className="max-w-xl lg:ml-auto text-left">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1 text-xs font-medium text-white/95 backdrop-blur-md">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    health?.ml_model_loaded ? "bg-emerald-400" : "bg-amber-400"
+                  }`}
+                />
+                Maharashtra Flood Early Warning
+              </span>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate("overview")}
-                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg hover:bg-slate-100 transition"
-              >
-                Open Live Dashboard →
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate("map")}
-                className="rounded-full border border-white/30 bg-black/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md hover:bg-black/40 transition"
-              >
-                Explore Risk Map
-              </button>
+              <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-6xl leading-tight drop-shadow-sm">
+                Early Flood Risk
+                <br />
+                Intelligence.
+              </h1>
+
+              <p className="mt-4 text-sm leading-relaxed text-white/90 sm:text-base drop-shadow-xs">
+                Live Open-Meteo rainfall monitoring and 24h · 48h · 72h PyTorch GRU
+                forecasting across 36 Maharashtra basin stations.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate("overview")}
+                  className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg hover:bg-slate-100 transition"
+                >
+                  Open Live Dashboard →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("map")}
+                  className="rounded-full border border-white/30 bg-black/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md hover:bg-black/40 transition"
+                >
+                  Explore Risk Map
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -180,61 +235,8 @@ export function LandingPage({ onNavigate, health }) {
         </div>
       </section>
 
-      {/* Clean Solid Section Below Hero: Live Basin Snapshot + Modules */}
+      {/* Clean Solid Section Below Hero: FloodSense Platform Modules */}
       <div className="mx-auto max-w-7xl px-6 py-12 sm:px-12 space-y-12">
-        {/* Live 3-Basin Status Strip */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-white">
-              Live Basin Snapshot
-            </h2>
-            <span className="text-xs text-white/60">
-              Open-Meteo + PyTorch GRU
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {FEATURED_STATIONS.map((st) => {
-              const w = stationWeather[st.id];
-              const r = stationRisks[st.id];
-              return (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() => onNavigate("details")}
-                  className="flex items-center justify-between rounded-2xl border border-white/15 bg-white/5 p-5 text-left transition hover:border-white/30 hover:bg-white/10"
-                >
-                  <div>
-                    <p className="text-xs text-white/60">{st.label}</p>
-                    <p className="mt-0.5 text-base font-semibold text-white">
-                      {st.city}
-                    </p>
-                    <p className="mt-1 text-xs text-white/70">
-                      {w?.weather_condition || "Live Open-Meteo"}
-                    </p>
-                  </div>
-                  <div className="text-right space-y-1.5">
-                    <p className="text-2xl font-light text-white">
-                      {w?.temperature_mean_c != null
-                        ? `${w.temperature_mean_c}°C`
-                        : "—"}
-                    </p>
-                    {r ? (
-                      <div className="flex items-center justify-end gap-2">
-                        <RiskBadge probability={r.prob_24h} />
-                        <span className="text-xs text-white/75">
-                          {formatPct(r.prob_24h)}
-                        </span>
-                      </div>
-                    ) : (
-                      <span className="text-xs text-white/50">{st.id}</span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </section>
 
         {/* FloodSense Modules Grid */}
         <section className="space-y-4">
