@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# ML weights & large datasets (track structure, ignore heavy binaries)
+ml/models/*.pt
+ml/models/*.pth
+ml/models/*.ckpt
+datasets/raw/*.csv
+datasets/raw/*.parquet
+datasets/processed/*.csv
+datasets/processed/*.parquet
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+logs/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
