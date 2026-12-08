@@ -1,12 +1,12 @@
-import monsoonHero from "../assets/monsoon-hero.jpg";
+import stormHero from "../assets/storm-clouds-hero.jpg";
 
 export function MonsoonBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Dramatic Western Ghats / Sahyadri monsoon clouds photograph */}
+      {/* Dramatic supercell storm clouds over green fields */}
       <img
-        src={monsoonHero}
-        alt="Dramatic monsoon clouds over lush green hills"
+        src={stormHero}
+        alt="Dramatic supercell storm clouds over green fields"
         className="h-full w-full object-cover object-center"
       />
 
