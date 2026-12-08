@@ -72,6 +72,12 @@ export function Layout({
     }
   }
 
+  const systemTooltip = health
+    ? `API: ${health.status} | DB: ${health.database} | GRU: ${
+        health.ml_model_loaded ? "Loaded" : "Not Loaded"
+      }`
+    : "Backend offline";
+
   return (
     <div className="relative min-h-screen w-full text-slate-100">
       {/* Fixed Storm & Green Fields Background matching Landing Page */}
@@ -95,84 +101,78 @@ export function Layout({
           </button>
         </header>
 
-        {/* Frosted Storm-Glass Sidebar Navigation */}
+        {/* Compact Icon-Only Frosted Glass Rail with Hover Name Tooltips */}
         <aside
           className={`${
             mobileOpen ? "block" : "hidden"
-          } w-full border-b border-white/15 bg-black/35 backdrop-blur-2xl lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-b-0 lg:border-r`}
+          } relative z-30 w-full border-b border-white/15 bg-black/35 backdrop-blur-2xl lg:flex lg:w-[76px] lg:shrink-0 lg:flex-col lg:items-center lg:justify-between lg:border-b-0 lg:border-r lg:py-5`}
         >
-          <div>
-            <div className="hidden lg:flex items-center gap-3 border-b border-white/15 px-5 py-5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs">
-                FS
-              </div>
-              <div>
-                <h1 className="text-base font-bold tracking-tight text-white">
-                  FloodSense
-                </h1>
-                <p className="text-[11px] text-white/70">
-                  Maharashtra Early Warning
-                </p>
-              </div>
-            </div>
+          <div className="flex flex-col items-center gap-4 p-3 lg:p-0">
+            {/* Brand Logo */}
+            <button
+              type="button"
+              onClick={() => onNavigate("landing")}
+              title="Back to Home"
+              className="group relative flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs hover:bg-white/30 transition"
+            >
+              FS
+              <span className="pointer-events-none hidden lg:block absolute left-full ml-3 whitespace-nowrap rounded-lg border border-white/20 bg-[#142319]/95 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+                Back to Home
+              </span>
+            </button>
 
-            <nav className="space-y-1 p-3">
-              <button
-                type="button"
-                onClick={() => {
-                  onNavigate("landing");
-                  setMobileOpen(false);
-                }}
-                className="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white transition"
-              >
-                ← Back to Home
-              </button>
+            {/* Navigation Icons */}
+            <nav className="flex flex-wrap justify-center gap-2 lg:flex-col lg:items-center lg:gap-2.5">
               {NAV_ITEMS.map((item) => {
                 const active = activePage === item.id;
                 return (
                   <button
                     key={item.id}
                     type="button"
+                    title={item.label}
                     onClick={() => {
                       onNavigate(item.id);
                       setMobileOpen(false);
                     }}
-                    className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
+                    className={`group relative flex h-10 w-10 items-center justify-center rounded-xl text-base transition ${
                       active
-                        ? "border border-emerald-300/35 bg-emerald-400/20 text-white shadow-xs"
-                        : "text-white/75 hover:bg-white/10 hover:text-white"
+                        ? "border border-emerald-300/40 bg-emerald-400/25 text-white shadow-xs"
+                        : "text-white/75 hover:bg-white/15 hover:text-white"
                     }`}
                   >
-                    <span className="text-xs opacity-85">{item.icon}</span>
-                    <span>{item.label}</span>
+                    <span>{item.icon}</span>
+                    {/* Hover Tooltip */}
+                    <span className="pointer-events-none hidden lg:block absolute left-full ml-3 z-50 whitespace-nowrap rounded-lg border border-white/20 bg-[#142319]/95 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+                      {item.label}
+                    </span>
+                    <span className="ml-2 text-xs font-medium lg:hidden">
+                      {item.label}
+                    </span>
                   </button>
                 );
               })}
             </nav>
           </div>
 
-          {/* System Status Footer */}
-          <div className="border-t border-white/15 bg-black/20 p-4 text-xs">
-            <p className="font-semibold uppercase tracking-wider text-white/50">
-              System Status
-            </p>
-            {health ? (
-              <div className="mt-2 space-y-1 text-white/85">
-                <p className="font-medium text-emerald-300">API: {health.status}</p>
-                <p>DB: {health.database}</p>
-                <p
-                  className={
-                    health.ml_model_loaded
-                      ? "font-medium text-emerald-300"
-                      : "font-medium text-amber-300"
-                  }
-                >
-                  GRU Model: {health.ml_model_loaded ? "Loaded" : "Not Loaded"}
-                </p>
-              </div>
-            ) : (
-              <p className="mt-2 font-medium text-amber-300">Backend offline</p>
-            )}
+          {/* Compact System Status Dot + Hover Tooltip */}
+          <div className="hidden lg:flex flex-col items-center">
+            <div
+              title={systemTooltip}
+              className="group relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5"
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${
+                  health?.ml_model_loaded
+                    ? "bg-emerald-400"
+                    : health
+                    ? "bg-amber-400"
+                    : "bg-rose-400"
+                }`}
+              />
+              <span className="pointer-events-none absolute left-full ml-3 z-50 whitespace-nowrap rounded-lg border border-white/20 bg-[#142319]/95 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+                {systemTooltip}
+              </span>
+            </div>
           </div>
         </aside>
 
