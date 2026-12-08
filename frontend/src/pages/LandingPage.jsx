@@ -1,12 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  Area,
-  AreaChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-} from "recharts";
-import {
   fetchDistrictRisks,
   fetchLiveStationForecast,
 } from "../api/client";
@@ -60,55 +53,36 @@ const FEATURE_CARDS = [
 ];
 
 export function LandingPage({ onNavigate, health }) {
-  const [forecast, setForecast] = useState([]);
   const [stationRisks, setStationRisks] = useState({});
   const [stationWeather, setStationWeather] = useState({});
-  const [loadingLive, setLoadingLive] = useState(true);
 
   useEffect(() => {
     let active = true;
     async function loadPreviewData() {
-      setLoadingLive(true);
-      try {
-        const [fcList, risksRes] = await Promise.all([
-          Promise.allSettled(
-            FEATURED_STATIONS.map((s) => fetchLiveStationForecast(s.id, 7))
-          ),
-          fetchDistrictRisks().catch(() => null),
-        ]);
+      const [fcList, risksRes] = await Promise.all([
+        Promise.allSettled(
+          FEATURED_STATIONS.map((s) => fetchLiveStationForecast(s.id, 3))
+        ),
+        fetchDistrictRisks().catch(() => null),
+      ]);
 
-        if (!active) return;
+      if (!active) return;
 
-        const weatherMap = {};
-        fcList.forEach((res, idx) => {
-          const stId = FEATURED_STATIONS[idx].id;
-          if (res.status === "fulfilled" && Array.isArray(res.value) && res.value.length > 0) {
-            weatherMap[stId] = res.value[0];
-            if (stId === "MH-KRI-01") {
-              setForecast(
-                res.value.map((d) => ({
-                  day: new Date(d.date).toLocaleDateString("en-US", {
-                    weekday: "short",
-                  }),
-                  date: d.date,
-                  temp: d.temperature_mean_c,
-                  rain: d.precipitation_mm,
-                }))
-              );
-            }
-          }
-        });
-        setStationWeather(weatherMap);
-
-        if (risksRes?.districts) {
-          const rMap = {};
-          risksRes.districts.forEach((d) => {
-            rMap[d.station_id] = d;
-          });
-          setStationRisks(rMap);
+      const weatherMap = {};
+      fcList.forEach((res, idx) => {
+        const stId = FEATURED_STATIONS[idx].id;
+        if (res.status === "fulfilled" && Array.isArray(res.value) && res.value.length > 0) {
+          weatherMap[stId] = res.value[0];
         }
-      } finally {
-        if (active) setLoadingLive(false);
+      });
+      setStationWeather(weatherMap);
+
+      if (risksRes?.districts) {
+        const rMap = {};
+        risksRes.districts.forEach((d) => {
+          rMap[d.station_id] = d;
+        });
+        setStationRisks(rMap);
       }
     }
     loadPreviewData();
@@ -117,283 +91,203 @@ export function LandingPage({ onNavigate, health }) {
     };
   }, []);
 
-  const heroWeather = stationWeather["MH-KRI-01"];
-  const heroRisk = stationRisks["MH-KRI-01"];
-
   return (
     <div className="min-h-screen w-full bg-[#162328] text-slate-100">
-      <div className="min-h-screen w-full">
-            {/* Main Full-Screen Content */}
-            <div className="w-full">
-              {/* Hero Section with Background Image ONLY here */}
-              <section className="relative overflow-hidden p-6 sm:p-10">
-                <MonsoonBackdrop />
-                <div className="relative z-10 mx-auto max-w-7xl">
-              {/* Top Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm backdrop-blur-md">
-                    FS
-                  </div>
+      {/* Clean SaaS Hero Section — Image Clearly Visible */}
+      <section className="relative flex min-h-[78vh] w-full flex-col justify-between overflow-hidden px-6 py-6 sm:px-12 sm:py-8">
+        <MonsoonBackdrop />
+
+        {/* Top Navbar */}
+        <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm backdrop-blur-md">
+              FS
+            </div>
+            <span className="text-base font-bold tracking-tight text-white">
+              FloodSense
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate("map")}
+              className="hidden sm:inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-md hover:bg-white/20 transition"
+            >
+              Risk Map
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate("simulation")}
+              className="hidden sm:inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-md hover:bg-white/20 transition"
+            >
+              Simulation
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate("overview")}
+              className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition"
+            >
+              Open Dashboard →
+            </button>
+          </div>
+        </header>
+
+        {/* Minimal SaaS Hero Copy (Leaves Image Uncluttered) */}
+        <div className="relative z-10 mx-auto my-auto w-full max-w-7xl py-16">
+          <div className="max-w-xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1 text-xs font-medium text-white/95 backdrop-blur-md">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  health?.ml_model_loaded ? "bg-emerald-400" : "bg-amber-400"
+                }`}
+              />
+              Maharashtra Flood Early Warning
+            </span>
+
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-6xl leading-tight drop-shadow-sm">
+              Early Flood Risk
+              <br />
+              Intelligence.
+            </h1>
+
+            <p className="mt-4 text-sm leading-relaxed text-white/90 sm:text-base drop-shadow-xs">
+              Live Open-Meteo rainfall monitoring and 24h · 48h · 72h PyTorch GRU
+              forecasting across 36 Maharashtra basin stations.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate("overview")}
+                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg hover:bg-slate-100 transition"
+              >
+                Open Live Dashboard →
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate("map")}
+                className="rounded-full border border-white/30 bg-black/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md hover:bg-black/40 transition"
+              >
+                Explore Risk Map
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl text-xs text-white/75">
+          Godavari · Krishna · Konkan Basins
+        </div>
+      </section>
+
+      {/* Clean Solid Section Below Hero: Live Basin Snapshot + Modules */}
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-12 space-y-12">
+        {/* Live 3-Basin Status Strip */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-white">
+              Live Basin Snapshot
+            </h2>
+            <span className="text-xs text-white/60">
+              Open-Meteo + PyTorch GRU
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {FEATURED_STATIONS.map((st) => {
+              const w = stationWeather[st.id];
+              const r = stationRisks[st.id];
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => onNavigate("details")}
+                  className="flex items-center justify-between rounded-2xl border border-white/15 bg-white/5 p-5 text-left transition hover:border-white/30 hover:bg-white/10"
+                >
                   <div>
-                    <p className="text-xs text-white/70">Welcome to</p>
-                    <p className="text-sm font-semibold text-white">
-                      FloodSense Maharashtra
+                    <p className="text-xs text-white/60">{st.label}</p>
+                    <p className="mt-0.5 text-base font-semibold text-white">
+                      {st.city}
+                    </p>
+                    <p className="mt-1 text-xs text-white/70">
+                      {w?.weather_condition || "Live Open-Meteo"}
                     </p>
                   </div>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate("map")}
-                    className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md hover:bg-white/20 transition"
-                  >
-                    Risk Map
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate("simulation")}
-                    className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md hover:bg-white/20 transition"
-                  >
-                    Simulation
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate("overview")}
-                    className="rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-slate-900 shadow-sm hover:bg-white transition"
-                  >
-                    Open Dashboard →
-                  </button>
-                </div>
-              </div>
-
-              {/* Hero Split: Left Forecast Wave + Right Stacked Basin Cards */}
-              <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-                {/* Left Hero Copy & Live 7-Day Wave */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-md">
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          health?.ml_model_loaded
-                            ? "bg-emerald-400"
-                            : "bg-amber-400"
-                        }`}
-                      />
-                      {health?.ml_model_loaded
-                        ? "Live PyTorch GRU + Open-Meteo"
-                        : "Maharashtra Flood Early Warning"}
-                    </span>
-
-                    <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl leading-tight">
-                      Monsoon Risk
-                      <br />
-                      with Live Forecasting
-                    </h1>
-
-                    <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/80">
-                      Real-time rainfall intelligence across 36 stations in the Godavari,
-                      Krishna, and Konkan basins — predicting 24h, 48h, and 72h flood-proxy
-                      risk with automated WhatsApp alerts.
+                  <div className="text-right space-y-1.5">
+                    <p className="text-2xl font-light text-white">
+                      {w?.temperature_mean_c != null
+                        ? `${w.temperature_mean_c}°C`
+                        : "—"}
                     </p>
-                  </div>
-
-                  {/* Live 7-Day Wave Chart (Mahabaleshwar) */}
-                  <div className="rounded-2xl border border-white/15 bg-black/20 p-4 backdrop-blur-md">
-                    <div className="flex items-center justify-between text-xs text-white/75 mb-2">
-                      <span>7-Day Live Open-Meteo Trend (Mahabaleshwar)</span>
-                      <span>
-                        {loadingLive
-                          ? "Syncing..."
-                          : forecast.length > 0
-                          ? "Live"
-                          : "Offline"}
-                      </span>
-                    </div>
-                    {forecast.length > 0 ? (
-                      <div className="h-32 w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                          <AreaChart data={forecast}>
-                            <defs>
-                              <linearGradient id="glassWave" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#ffffff" stopOpacity={0.45} />
-                                <stop offset="95%" stopColor="#ffffff" stopOpacity={0.02} />
-                              </linearGradient>
-                            </defs>
-                            <XAxis
-                              dataKey="day"
-                              stroke="rgba(255,255,255,0.65)"
-                              fontSize={11}
-                              tickLine={false}
-                              axisLine={false}
-                            />
-                            <Tooltip
-                              contentStyle={{
-                                backgroundColor: "rgba(15, 23, 42, 0.85)",
-                                borderColor: "rgba(255,255,255,0.2)",
-                                borderRadius: "10px",
-                                color: "#fff",
-                                fontSize: "12px",
-                              }}
-                            />
-                            <Area
-                              type="monotone"
-                              dataKey="temp"
-                              name="Mean Temp (°C)"
-                              stroke="#ffffff"
-                              strokeWidth={2}
-                              fill="url(#glassWave)"
-                            />
-                          </AreaChart>
-                        </ResponsiveContainer>
+                    {r ? (
+                      <div className="flex items-center justify-end gap-2">
+                        <RiskBadge probability={r.prob_24h} />
+                        <span className="text-xs text-white/75">
+                          {formatPct(r.prob_24h)}
+                        </span>
                       </div>
                     ) : (
-                      <p className="py-6 text-center text-xs text-white/60">
-                        Connect to FastAPI backend to display live 7-day Open-Meteo wave.
-                      </p>
+                      <span className="text-xs text-white/50">{st.id}</span>
                     )}
                   </div>
-                </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
-                {/* Right Stacked Frosted Glass Basin Cards */}
-                <div className="lg:col-span-5 space-y-3">
-                  {/* Primary Station Card */}
-                  <div
-                    onClick={() => onNavigate("details")}
-                    className="cursor-pointer rounded-2xl border border-white/25 bg-white/15 p-5 backdrop-blur-xl transition hover:bg-white/20"
-                  >
-                    <div className="flex items-center justify-between text-xs text-white/80">
-                      <span>📍 Mahabaleshwar (Krishna)</span>
-                      {heroRisk && <RiskBadge probability={heroRisk.prob_24h} />}
-                    </div>
-                    <div className="mt-3 flex items-baseline justify-between">
-                      <span className="text-4xl font-light text-white">
-                        {heroWeather?.temperature_mean_c != null
-                          ? `${heroWeather.temperature_mean_c}°C`
-                          : "—"}
-                      </span>
-                      <span className="text-xs text-white/80">
-                        {heroWeather?.weather_condition || "Live Open-Meteo"}
-                      </span>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-3 text-xs text-white/80">
-                      <span>
-                        Rain:{" "}
-                        {heroWeather?.precipitation_mm != null
-                          ? `${heroWeather.precipitation_mm} mm`
-                          : "—"}
-                      </span>
-                      <span>
-                        24h GRU Risk:{" "}
-                        {heroRisk ? formatPct(heroRisk.prob_24h) : "—"}
-                      </span>
-                    </div>
-                  </div>
+        {/* FloodSense Modules Grid */}
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-lg font-semibold text-white">
+              FloodSense Platform Modules
+            </h2>
+            <p className="text-xs text-white/65">
+              Select any module to open its live interactive view.
+            </p>
+          </div>
 
-                  {/* 3 Stacked Basin Cards */}
-                  {FEATURED_STATIONS.map((st) => {
-                    const w = stationWeather[st.id];
-                    const r = stationRisks[st.id];
-                    return (
-                      <div
-                        key={st.id}
-                        onClick={() => onNavigate("details")}
-                        className="cursor-pointer flex items-center justify-between rounded-2xl border border-white/20 bg-white/12 px-4 py-3 backdrop-blur-lg transition hover:bg-white/20"
-                      >
-                        <div>
-                          <p className="text-[11px] text-white/70">{st.label}</p>
-                          <p className="text-sm font-semibold text-white">
-                            {st.city}
-                          </p>
-                          <p className="text-[11px] text-white/75">
-                            {w?.weather_condition || "Open-Meteo Live"}
-                          </p>
-                        </div>
-                        <div className="text-right">
-                          <p className="text-xl font-light text-white">
-                            {w?.temperature_mean_c != null
-                              ? `${w.temperature_mean_c}°C`
-                              : "—"}
-                          </p>
-                          {r ? (
-                            <span className="text-[11px] text-emerald-200">
-                              24h Risk: {formatPct(r.prob_24h)}
-                            </span>
-                          ) : (
-                            <span className="text-[11px] text-white/60">
-                              {st.id}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-                </div>
-              </section>
-
-              {/* Project Features Grid (Clean Solid Dark Slate-Teal Background) */}
-              <div className="mx-auto max-w-7xl p-6 sm:p-10 space-y-10">
-              <section className="space-y-4">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <h2 className="text-xl font-bold text-white">
-                      FloodSense Modules &amp; Dashboard
-                    </h2>
-                    <p className="text-xs text-white/75">
-                      Click any module below to open its live interactive view.
-                    </p>
-                  </div>
-                  <span className="text-xs text-white/65">
-                    36 Stations · PyTorch GRU · Twilio WhatsApp · APScheduler
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURE_CARDS.map((card) => (
+              <button
+                key={card.page}
+                type="button"
+                onClick={() => onNavigate(card.page)}
+                className="group rounded-2xl border border-white/15 bg-white/5 p-5 text-left transition hover:border-white/30 hover:bg-white/10"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/90">
+                    {card.tag}
+                  </span>
+                  <span className="text-xs text-white/55 group-hover:text-white transition">
+                    Open →
                   </span>
                 </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {FEATURE_CARDS.map((card) => (
-                    <button
-                      key={card.page}
-                      type="button"
-                      onClick={() => onNavigate(card.page)}
-                      className="group rounded-2xl border border-white/20 bg-white/10 p-5 text-left backdrop-blur-xl transition hover:border-white/35 hover:bg-white/15"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/90">
-                          {card.tag}
-                        </span>
-                        <span className="text-xs text-white/60 group-hover:text-white transition">
-                          Open →
-                        </span>
-                      </div>
-                      <h3 className="mt-3 text-base font-semibold text-white">
-                        {card.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-                        {card.desc}
-                      </p>
-                    </button>
-                  ))}
-                </div>
-              </section>
-
-              {/* Footer */}
-              <footer className="flex flex-col gap-2 border-t border-white/15 pt-5 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
-                <p>
-                  FloodSense Prototype · Provisional heavy-rainfall proxy labels; follow official SDMA/IMD advisories.
+                <h3 className="mt-3 text-base font-semibold text-white">
+                  {card.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/70">
+                  {card.desc}
                 </p>
-                <a
-                  href="http://localhost:8000/docs"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-white/85 hover:underline"
-                >
-                  FastAPI Swagger Docs →
-                </a>
-              </footer>
-              </div>
-            </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            FloodSense Prototype · Provisional heavy-rainfall proxy labels; follow official SDMA/IMD advisories.
+          </p>
+          <a
+            href="http://localhost:8000/docs"
+            target="_blank"
+            rel="noreferrer"
+            className="text-white/80 hover:underline"
+          >
+            FastAPI Swagger Docs →
+          </a>
+        </footer>
       </div>
     </div>
   );
