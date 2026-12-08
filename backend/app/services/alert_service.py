@@ -144,11 +144,15 @@ def dispatch_whatsapp_alert(
             client = twilio_client or Client(
                 settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN
             )
-            msg = client.messages.create(
-                from_=_format_whatsapp_number(settings.TWILIO_WHATSAPP_FROM),
-                to=_format_whatsapp_number(subscription.whatsapp_number),
-                body=body,
-            )
+            create_kwargs: Dict[str, Any] = {
+                "from_": _format_whatsapp_number(settings.TWILIO_WHATSAPP_FROM),
+                "to": _format_whatsapp_number(subscription.whatsapp_number),
+            }
+            if settings.TWILIO_CONTENT_SID:
+                create_kwargs["content_sid"] = settings.TWILIO_CONTENT_SID.strip()
+            else:
+                create_kwargs["body"] = body
+            msg = client.messages.create(**create_kwargs)
             status_val = "sent"
             twilio_sid = getattr(msg, "sid", None)
             logger.info(

@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     TWILIO_AUTH_TOKEN: str = ""
     TWILIO_WHATSAPP_FROM: str = "whatsapp:+14155238886"
     TWILIO_WHATSAPP_TO: str = ""
+    TWILIO_CONTENT_SID: str = ""
     TWILIO_SANDBOX_MODE: bool = True
     ALERT_COOLDOWN_HOURS: int = 6
 
