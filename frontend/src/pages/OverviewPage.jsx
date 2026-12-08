@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import {
   collectForecastWeather,
   fetchDistrictRisks,
+  fetchMonitoringStatus,
   fetchStations,
+  triggerMonitoringCycle,
 } from "../api/client";
 import { ErrorAlert } from "../components/ErrorAlert";
 import { LoadingSpinner } from "../components/LoadingSpinner";
@@ -19,16 +21,20 @@ export function OverviewPage({ onSelectStationPage }) {
   const [error, setError] = useState(null);
   const [collecting, setCollecting] = useState(false);
   const [collectMsg, setCollectMsg] = useState(null);
+  const [monitoring, setMonitoring] = useState(null);
+  const [triggeringMonitor, setTriggeringMonitor] = useState(false);
 
   const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const [stList, risks] = await Promise.all([
+      const [stList, risks, monStatus] = await Promise.all([
         fetchStations(basin),
         fetchDistrictRisks(basin).catch((err) => ({ _error: err.message })),
+        fetchMonitoringStatus(5).catch(() => null),
       ]);
       setStations(stList);
+      setMonitoring(monStatus);
       if (risks?._error) {
         setRiskData(null);
         setError(risks._error);
@@ -65,6 +71,22 @@ export function OverviewPage({ onSelectStationPage }) {
     }
   }
 
+  async function handleRunMonitoring() {
+    setTriggeringMonitor(true);
+    setCollectMsg(null);
+    try {
+      const res = await triggerMonitoringCycle();
+      setCollectMsg(
+        `Monitoring cycle ${res.status}: ${res.predictions_generated || 0} predictions, ${res.alerts_dispatched || 0} alerts.`
+      );
+      await loadData();
+    } catch (err) {
+      setCollectMsg(`Monitoring trigger failed: ${err.message}`);
+    } finally {
+      setTriggeringMonitor(false);
+    }
+  }
+
   const districts = riskData?.districts || [];
   const severeOrHigh = districts.filter((d) => {
     const maxProb = Math.max(d.prob_24h, d.prob_48h, d.prob_72h);
@@ -81,14 +103,24 @@ export function OverviewPage({ onSelectStationPage }) {
             Real-time Maharashtra flood-proxy monitoring across Godavari, Krishna &amp; Konkan basins
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleCollectLiveForecast}
-          disabled={collecting}
-          className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500 disabled:opacity-50 transition"
-        >
-          {collecting ? "Fetching Open-Meteo..." : "Refresh Live Open-Meteo Forecast"}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handleCollectLiveForecast}
+            disabled={collecting}
+            className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500 disabled:opacity-50 transition"
+          >
+            {collecting ? "Fetching Open-Meteo..." : "Refresh Live Open-Meteo Forecast"}
+          </button>
+          <button
+            type="button"
+            onClick={handleRunMonitoring}
+            disabled={triggeringMonitor}
+            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50 transition"
+          >
+            {triggeringMonitor ? "Running Cycle..." : "Run Monitoring Cycle"}
+          </button>
+        </div>
       </div>
 
       {collectMsg && (
@@ -125,10 +157,14 @@ export function OverviewPage({ onSelectStationPage }) {
           accent={severeOrHigh > 0 ? "text-red-400" : "text-slate-300"}
         />
         <StatCard
-          label="Prediction Basis"
-          value="PyTorch GRU"
-          subtext="7-day weather sequence"
-          accent="text-violet-400"
+          label="Auto Monitor (APScheduler)"
+          value={monitoring?.scheduler_running ? "Active" : "Standby"}
+          subtext={
+            monitoring
+              ? `Every ${monitoring.interval_minutes}m • ${monitoring.escalated_districts} escalated`
+              : "7-day weather sequence"
+          }
+          accent={monitoring?.scheduler_running ? "text-emerald-400" : "text-violet-400"}
         />
       </div>
 

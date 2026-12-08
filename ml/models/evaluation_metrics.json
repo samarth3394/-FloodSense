@@ -1,0 +1,36 @@
+{
+  "threshold": 0.5,
+  "per_horizon": {
+    "24h": {
+      "precision": 0.56,
+      "recall": 0.7778,
+      "f1_score": 0.6512,
+      "brier_score": 0.0361,
+      "positive_support": 18,
+      "total_samples": 310
+    },
+    "48h": {
+      "precision": 0.25,
+      "recall": 0.3889,
+      "f1_score": 0.3043,
+      "brier_score": 0.0805,
+      "positive_support": 18,
+      "total_samples": 310
+    },
+    "72h": {
+      "precision": 0.0357,
+      "recall": 0.0556,
+      "f1_score": 0.0435,
+      "brier_score": 0.1077,
+      "positive_support": 18,
+      "total_samples": 310
+    }
+  },
+  "macro_average": {
+    "precision": 0.2819,
+    "recall": 0.4074,
+    "f1_score": 0.333,
+    "brier_score": 0.0748
+  },
+  "limitation_notice": "Metrics reflect performance on provisional heavy-rainfall proxy labels, NOT verified flood-event observations."
+}

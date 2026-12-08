@@ -114,3 +114,12 @@ export const subscribeToAlerts = (payload) =>
   });
 
 export const fetchSubscriptions = () => apiRequest("/alerts/subscriptions");
+export const fetchAlertHistory = (stationId = "", limit = 20) =>
+  apiRequest(`/alerts/history${toQueryString({ station_id: stationId, limit })}`);
+
+// Automatic Monitoring
+export const fetchMonitoringStatus = (limit = 5) =>
+  apiRequest(`/monitoring/status${toQueryString({ limit })}`);
+
+export const triggerMonitoringCycle = () =>
+  apiRequest("/monitoring/trigger", { method: "POST" });

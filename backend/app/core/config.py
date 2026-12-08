@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     # Scheduler
     SCHEDULER_ENABLED: bool = True
     SCHEDULER_INTERVAL_MINUTES: int = 30
+    SCHEDULER_RUN_ON_STARTUP: bool = False
+    SCHEDULER_MAX_RETRIES: int = 3
+    SCHEDULER_RETRY_DELAY_SECONDS: float = 5.0
 
     # ML Model & Artifacts
     GRU_MODEL_PATH: str = "../ml/models/best_gru_model.pt"
