@@ -113,6 +113,12 @@ export const subscribeToAlerts = (payload) =>
     body: JSON.stringify(payload),
   });
 
+export const unsubscribeFromAlerts = (payload) =>
+  apiRequest("/alerts/unsubscribe", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
 export const fetchSubscriptions = () => apiRequest("/alerts/subscriptions");
 export const fetchAlertHistory = (stationId = "", limit = 20) =>
   apiRequest(`/alerts/history${toQueryString({ station_id: stationId, limit })}`);

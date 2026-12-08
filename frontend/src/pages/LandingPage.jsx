@@ -3,6 +3,9 @@ import { Area, AreaChart, ResponsiveContainer, Tooltip } from "recharts";
 import {
   fetchDistrictRisks,
   fetchLiveStationForecast,
+  fetchStations,
+  subscribeToAlerts,
+  unsubscribeFromAlerts,
 } from "../api/client";
 import { MonsoonBackdrop } from "../components/MonsoonBackdrop";
 import { formatPct } from "../utils/risk";
@@ -65,18 +68,31 @@ export function LandingPage({ onNavigate, health }) {
   const [forecastByStation, setForecastByStation] = useState({});
   const [stationRisks, setStationRisks] = useState({});
   const [stationWeather, setStationWeather] = useState({});
+  const [allStations, setAllStations] = useState([]);
+
+  // Public SaaS Alert Subscription Modal state
+  const [alertModalOpen, setAlertModalOpen] = useState(false);
+  const [alertTab, setAlertTab] = useState("subscribe");
+  const [subName, setSubName] = useState("");
+  const [subPhone, setSubPhone] = useState("");
+  const [subStationId, setSubStationId] = useState("MH-GOD-01");
+  const [subThreshold, setSubThreshold] = useState(0.6);
+  const [subSubmitting, setSubSubmitting] = useState(false);
+  const [subFeedback, setSubFeedback] = useState(null);
 
   useEffect(() => {
     let active = true;
     async function loadPreviewData() {
-      const [fcList, risksRes] = await Promise.all([
+      const [fcList, risksRes, stList] = await Promise.all([
         Promise.allSettled(
           FEATURED_STATIONS.map((s) => fetchLiveStationForecast(s.id, 6))
         ),
         fetchDistrictRisks().catch(() => null),
+        fetchStations().catch(() => []),
       ]);
 
       if (!active) return;
+      if (Array.isArray(stList)) setAllStations(stList);
 
       const weatherMap = {};
       const fcMap = {};
@@ -129,6 +145,50 @@ export function LandingPage({ onNavigate, health }) {
   const heroRisk = stationRisks[selectedPreviewId];
   const forecast = forecastByStation[selectedPreviewId] || [];
 
+  async function handlePublicSubscribe(e) {
+    e.preventDefault();
+    setSubSubmitting(true);
+    setSubFeedback(null);
+    try {
+      const res = await subscribeToAlerts({
+        subscriber_name: subName,
+        whatsapp_number: subPhone,
+        station_id: subStationId,
+        risk_threshold: Number(subThreshold),
+      });
+      setSubFeedback({
+        ok: true,
+        text: `Subscribed ${res.subscriber_name} (${res.whatsapp_number}) for ${res.station_id} at ≥${Math.round(res.risk_threshold * 100)}% risk.`,
+      });
+      setSubName("");
+      setSubPhone("");
+    } catch (err) {
+      setSubFeedback({ ok: false, text: err.message });
+    } finally {
+      setSubSubmitting(false);
+    }
+  }
+
+  async function handlePublicUnsubscribe(e) {
+    e.preventDefault();
+    setSubSubmitting(true);
+    setSubFeedback(null);
+    try {
+      const res = await unsubscribeFromAlerts({
+        whatsapp_number: subPhone,
+      });
+      setSubFeedback({
+        ok: true,
+        text: `Unsubscribed ${res.deactivated_count} active alert(s) for ${subPhone}.`,
+      });
+      setSubPhone("");
+    } catch (err) {
+      setSubFeedback({ ok: false, text: err.message });
+    } finally {
+      setSubSubmitting(false);
+    }
+  }
+
   return (
     <div className="relative min-h-screen w-full text-slate-100">
       {/* Fixed Hero Background Image (does not scroll) */}
@@ -153,13 +213,25 @@ export function LandingPage({ onNavigate, health }) {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate("overview")}
-              className="flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/20 px-4 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/30 transition"
-            >
-              <span>Open Dashboard</span>
-            </button>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setSubFeedback(null);
+                  setAlertModalOpen(true);
+                }}
+                className="flex h-9 items-center gap-1.5 rounded-full border border-emerald-300/40 bg-emerald-400/20 px-4 text-xs font-semibold text-white backdrop-blur-md hover:bg-emerald-400/30 transition"
+              >
+                <span>Get WhatsApp Alerts</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate("overview")}
+                className="flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/20 px-4 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/30 transition"
+              >
+                <span>Open Dashboard</span>
+              </button>
+            </div>
           </header>
 
           {/* Center Split: Left Weather Forecast + Wave | Right Glass Cards */}
@@ -387,6 +459,164 @@ export function LandingPage({ onNavigate, health }) {
         </footer>
       </div>
       </div>
+
+      {/* Public SaaS WhatsApp Alert Subscription Modal */}
+      {alertModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-white/20 bg-[#142319] p-6 text-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/15 pb-3">
+              <div>
+                <h3 className="text-base font-bold">WhatsApp Flood Alerts</h3>
+                <p className="text-xs text-white/65">
+                  Subscribe your mobile number for district risk updates
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAlertModalOpen(false)}
+                className="rounded-lg px-2 py-1 text-xs text-white/70 hover:bg-white/10 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setAlertTab("subscribe");
+                  setSubFeedback(null);
+                }}
+                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
+                  alertTab === "subscribe"
+                    ? "bg-emerald-500 text-slate-950"
+                    : "bg-white/10 text-white/75 hover:bg-white/15"
+                }`}
+              >
+                Subscribe
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAlertTab("unsubscribe");
+                  setSubFeedback(null);
+                }}
+                className={`flex-1 rounded-xl py-2 text-xs font-semibold transition ${
+                  alertTab === "unsubscribe"
+                    ? "bg-rose-500 text-white"
+                    : "bg-white/10 text-white/75 hover:bg-white/15"
+                }`}
+              >
+                Unsubscribe
+              </button>
+            </div>
+
+            {alertTab === "subscribe" ? (
+              <form onSubmit={handlePublicSubscribe} className="mt-4 space-y-3">
+                <div>
+                  <label className="block text-xs text-white/70 mb-1">Full Name</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Rajesh Patil"
+                    value={subName}
+                    onChange={(e) => setSubName(e.target.value)}
+                    className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/40 focus:border-emerald-300/60 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-white/70 mb-1">WhatsApp Number</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="+919876543210"
+                    value={subPhone}
+                    onChange={(e) => setSubPhone(e.target.value)}
+                    className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/40 focus:border-emerald-300/60 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-white/70 mb-1">District / Station</label>
+                  <select
+                    value={subStationId}
+                    onChange={(e) => setSubStationId(e.target.value)}
+                    className="w-full rounded-xl border border-white/20 bg-[#1a2e21] px-3 py-2 text-sm text-white focus:border-emerald-300/60 focus:outline-none"
+                  >
+                    {(allStations.length > 0
+                      ? allStations
+                      : FEATURED_STATIONS.map((s) => ({
+                          station_id: s.id,
+                          name: s.city,
+                          basin: s.label.replace(" Basin", ""),
+                        }))
+                    ).map((s) => (
+                      <option key={s.station_id} value={s.station_id}>
+                        {s.name} ({s.station_id}) — {s.basin}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs text-white/70 mb-1">
+                    Alert Threshold
+                  </label>
+                  <select
+                    value={subThreshold}
+                    onChange={(e) => setSubThreshold(e.target.value)}
+                    className="w-full rounded-xl border border-white/20 bg-[#1a2e21] px-3 py-2 text-sm text-white focus:border-emerald-300/60 focus:outline-none"
+                  >
+                    <option value={0.35}>Medium Risk (≥ 35%)</option>
+                    <option value={0.6}>High Risk (≥ 60%)</option>
+                    <option value={0.8}>Severe Risk (≥ 80%)</option>
+                  </select>
+                </div>
+                <button
+                  type="submit"
+                  disabled={subSubmitting}
+                  className="w-full rounded-xl bg-emerald-500 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 transition"
+                >
+                  {subSubmitting ? "Subscribing..." : "Subscribe to WhatsApp Alerts"}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handlePublicUnsubscribe} className="mt-4 space-y-3">
+                <div>
+                  <label className="block text-xs text-white/70 mb-1">
+                    Registered WhatsApp Number
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="+919876543210"
+                    value={subPhone}
+                    onChange={(e) => setSubPhone(e.target.value)}
+                    className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/40 focus:border-emerald-300/60 focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={subSubmitting}
+                  className="w-full rounded-xl bg-rose-500 py-2.5 text-sm font-semibold text-white hover:bg-rose-400 disabled:opacity-50 transition"
+                >
+                  {subSubmitting ? "Processing..." : "Unsubscribe"}
+                </button>
+              </form>
+            )}
+
+            {subFeedback && (
+              <p
+                className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${
+                  subFeedback.ok
+                    ? "bg-emerald-400/15 text-emerald-200 border border-emerald-300/30"
+                    : "bg-rose-500/20 text-rose-200 border border-rose-400/30"
+                }`}
+              >
+                {subFeedback.text}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

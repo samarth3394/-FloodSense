@@ -9,9 +9,11 @@ import {
   YAxis,
 } from "recharts";
 import {
+  fetchAlertHistory,
   fetchDistrictRisk,
   fetchLiveStationForecast,
   fetchStations,
+  fetchSubscriptions,
   subscribeToAlerts,
 } from "../api/client";
 import { ErrorAlert } from "../components/ErrorAlert";
@@ -34,6 +36,8 @@ export function DistrictDetailsPage({ initialStationId }) {
   const [whatsapp, setWhatsapp] = useState("");
   const [threshold, setThreshold] = useState(0.75);
   const [subStatus, setSubStatus] = useState(null);
+  const [subscriptions, setSubscriptions] = useState([]);
+  const [alertHistory, setAlertHistory] = useState([]);
 
   useEffect(() => {
     fetchStations().then(setStations).catch(() => {});
@@ -49,10 +53,23 @@ export function DistrictDetailsPage({ initialStationId }) {
     setRiskError(null);
     setForecastError(null);
 
-    const [riskRes, fcRes] = await Promise.allSettled([
+    const [riskRes, fcRes, subsRes, histRes] = await Promise.allSettled([
       fetchDistrictRisk(stationId),
       fetchLiveStationForecast(stationId, 7),
+      fetchSubscriptions(),
+      fetchAlertHistory(stationId, 10),
     ]);
+
+    if (subsRes.status === "fulfilled" && Array.isArray(subsRes.value)) {
+      setSubscriptions(
+        subsRes.value.filter(
+          (s) => !s.station_id || s.station_id === stationId
+        )
+      );
+    }
+    if (histRes.status === "fulfilled" && Array.isArray(histRes.value)) {
+      setAlertHistory(histRes.value);
+    }
 
     if (riskRes.status === "fulfilled") {
       setRisk(riskRes.value);
@@ -90,6 +107,7 @@ export function DistrictDetailsPage({ initialStationId }) {
       });
       setSubName("");
       setWhatsapp("");
+      await loadStationDetails();
     } catch (err) {
       setSubStatus({ ok: false, text: err.message });
     }
@@ -242,6 +260,69 @@ export function DistrictDetailsPage({ initialStationId }) {
               </p>
             )}
           </form>
+
+          {/* SaaS Operator View: Active Subscribers & Alert History */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-white">
+                  Active Subscribers ({subscriptions.length})
+                </h3>
+                <span className="text-xs text-white/55">{stationId}</span>
+              </div>
+              {subscriptions.length > 0 ? (
+                <div className="mt-3 divide-y divide-white/10 text-xs">
+                  {subscriptions.map((s) => (
+                    <div key={s.id} className="flex items-center justify-between py-2.5">
+                      <div>
+                        <p className="font-semibold text-white">{s.subscriber_name}</p>
+                        <p className="text-white/60">{s.whatsapp_number}</p>
+                      </div>
+                      <span className="rounded-full border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-0.5 text-emerald-200">
+                        ≥{Math.round(s.risk_threshold * 100)}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-3 text-xs text-white/60">
+                  No active subscribers for this station yet.
+                </p>
+              )}
+            </div>
+
+            <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-white">
+                  Recent Alert History ({alertHistory.length})
+                </h3>
+                <span className="text-xs text-white/55">Twilio / Sandbox</span>
+              </div>
+              {alertHistory.length > 0 ? (
+                <div className="mt-3 divide-y divide-white/10 text-xs">
+                  {alertHistory.map((h) => (
+                    <div key={h.id} className="flex items-center justify-between py-2.5">
+                      <div>
+                        <p className="font-semibold text-white">
+                          {h.horizon} • {h.risk_level} ({formatPct(h.probability)})
+                        </p>
+                        <p className="text-white/60">
+                          {new Date(h.created_at).toLocaleString()}
+                        </p>
+                      </div>
+                      <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] text-white/85">
+                        {h.status}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-3 text-xs text-white/60">
+                  No alerts dispatched for {stationId} yet.
+                </p>
+              )}
+            </div>
+          </div>
         </>
       )}
     </div>
