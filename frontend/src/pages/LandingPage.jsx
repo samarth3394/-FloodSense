@@ -133,9 +133,9 @@ export function LandingPage({ onNavigate, health }) {
           </div>
         </header>
 
-        {/* Minimal SaaS Hero Copy (Leaves Image Uncluttered) */}
-        <div className="relative z-10 mx-auto my-auto w-full max-w-7xl py-16">
-          <div className="max-w-xl">
+        {/* Minimal SaaS Hero Copy Positioned on the Right Side */}
+        <div className="relative z-10 mx-auto my-auto flex w-full max-w-7xl justify-end py-16">
+          <div className="max-w-xl text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1 text-xs font-medium text-white/95 backdrop-blur-md">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
@@ -175,8 +175,8 @@ export function LandingPage({ onNavigate, health }) {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl text-xs text-white/75">
-          Godavari · Krishna · Konkan Basins
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl justify-end text-xs text-white/75">
+          <span>Godavari · Krishna · Konkan Basins</span>
         </div>
       </section>
 

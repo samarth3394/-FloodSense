@@ -10,12 +10,12 @@ export function MonsoonBackdrop() {
         className="h-full w-full object-cover object-center"
       />
 
-      {/* Light SaaS gradient overlay: readable on left, clear image on right */}
+      {/* Light SaaS gradient overlay: clear image on left, readable on right */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(95deg, rgba(14, 24, 29, 0.62) 0%, rgba(16, 28, 34, 0.30) 55%, rgba(15, 25, 30, 0.15) 100%)",
+            "linear-gradient(275deg, rgba(14, 24, 29, 0.62) 0%, rgba(16, 28, 34, 0.32) 52%, rgba(15, 25, 30, 0.14) 100%)",
         }}
       />
     </div>
