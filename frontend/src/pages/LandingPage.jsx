@@ -128,85 +128,24 @@ export function LandingPage({ onNavigate, health }) {
 
   return (
     <div className="min-h-screen w-full bg-[#162328] text-slate-100">
-      {/* Full-Screen Hero Matching Reference Layout */}
-      <section className="relative flex min-h-screen w-full flex-col lg:flex-row overflow-hidden">
+      {/* Full-Screen Hero Without Sidebar (Info Only) */}
+      <section className="relative flex min-h-screen w-full flex-col overflow-hidden">
         <MonsoonBackdrop />
 
-        {/* Left Frosted Glass Feature Sidebar (matching Dashboard) */}
-        <aside className="relative z-10 w-full border-b border-white/15 bg-white/10 backdrop-blur-2xl lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-b-0 lg:border-r">
-          <div>
-            <div className="flex items-center gap-3 border-b border-white/15 px-5 py-5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm">
+        {/* Main Hero Content Area */}
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between p-6 sm:p-10">
+          {/* Top Header */}
+          <header className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm backdrop-blur-md">
                 FS
               </div>
               <div>
-                <p className="text-base font-bold tracking-tight text-white">
-                  FloodSense
-                </p>
-                <p className="text-[11px] text-white/70">
-                  Maharashtra Early Warning
+                <p className="text-xs text-white/75">Welcome</p>
+                <p className="text-sm font-semibold text-white">
+                  FloodSense Maharashtra
                 </p>
               </div>
-            </div>
-
-            <nav className="space-y-1 p-3">
-              {[
-                { id: "overview", label: "Overview Dashboard", icon: "⊞" },
-                { id: "map", label: "Maharashtra Risk Map", icon: "⌖" },
-                { id: "details", label: "District Risk Details", icon: "◈" },
-                { id: "analytics", label: "Rainfall Analytics", icon: "∿" },
-                { id: "historical", label: "Historical Data", icon: "◷" },
-                { id: "simulation", label: "Scenario Simulation", icon: "⚡" },
-                { id: "model", label: "Model Information", icon: "⚙" },
-              ].map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
-                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
-                    idx === 0
-                      ? "border border-white/25 bg-white/20 text-white shadow-xs hover:bg-white/25"
-                      : "text-white/80 hover:bg-white/15 hover:text-white"
-                  }`}
-                >
-                  <span className="text-xs opacity-85">{item.icon}</span>
-                  <span>{item.label}</span>
-                </button>
-              ))}
-            </nav>
-          </div>
-
-          <div className="hidden lg:block border-t border-white/15 p-4 text-xs">
-            <p className="font-semibold uppercase tracking-wider text-white/55">
-              System Status
-            </p>
-            {health ? (
-              <div className="mt-2 space-y-1 text-white/85">
-                <p className="text-emerald-300">API: {health.status}</p>
-                <p>DB: {health.database}</p>
-                <p
-                  className={
-                    health.ml_model_loaded ? "text-emerald-300" : "text-amber-300"
-                  }
-                >
-                  GRU Model: {health.ml_model_loaded ? "Loaded" : "Not Loaded"}
-                </p>
-              </div>
-            ) : (
-              <p className="mt-2 text-amber-300">Backend offline</p>
-            )}
-          </div>
-        </aside>
-
-        {/* Main Hero Content Area */}
-        <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:p-10">
-          {/* Top Header */}
-          <header className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-xs text-white/75">Welcome</p>
-              <p className="text-sm font-semibold text-white">
-                FloodSense Maharashtra
-              </p>
             </div>
 
             <div className="flex items-center gap-2.5">
