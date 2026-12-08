@@ -121,12 +121,10 @@ export function LandingPage({ onNavigate, health }) {
   const heroRisk = stationRisks["MH-KRI-01"];
 
   return (
-    <div className="relative min-h-screen w-full text-slate-100">
-      <MonsoonBackdrop />
-
-      <div className="relative z-10 flex min-h-screen w-full flex-col lg:flex-row">
+    <div className="min-h-screen w-full bg-[#162328] text-slate-100">
+      <div className="flex min-h-screen w-full flex-col lg:flex-row">
         {/* Left Frosted Icon Rail */}
-        <aside className="flex lg:w-16 lg:flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-white/15 bg-white/10 px-4 py-3 lg:py-6 backdrop-blur-xl">
+        <aside className="flex lg:w-16 lg:flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-white/15 bg-white/5 px-4 py-3 lg:py-6 backdrop-blur-xl">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm">
                 FS
               </div>
@@ -163,7 +161,11 @@ export function LandingPage({ onNavigate, health }) {
             </aside>
 
             {/* Main Full-Screen Content */}
-            <div className="flex-1 p-6 sm:p-10 space-y-12">
+            <div className="flex-1">
+              {/* Hero Section with Background Image ONLY here */}
+              <section className="relative overflow-hidden p-6 sm:p-10">
+                <MonsoonBackdrop />
+                <div className="relative z-10">
               {/* Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
@@ -361,8 +363,11 @@ export function LandingPage({ onNavigate, health }) {
                   })}
                 </div>
               </div>
+                </div>
+              </section>
 
-              {/* Project Features Grid (Same Full-Screen Storm-Glass View) */}
+              {/* Project Features Grid (Clean Solid Dark Slate-Teal Background) */}
+              <div className="p-6 sm:p-10 space-y-10">
               <section className="space-y-4">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                   <div>
@@ -419,6 +424,7 @@ export function LandingPage({ onNavigate, health }) {
                   FastAPI Swagger Docs →
                 </a>
               </footer>
+              </div>
             </div>
       </div>
     </div>

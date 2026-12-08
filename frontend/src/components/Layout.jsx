@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { MonsoonBackdrop } from "./MonsoonBackdrop";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview Dashboard", icon: "⊞" },
@@ -15,9 +14,8 @@ export function Layout({ activePage, onNavigate, health, children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen w-full text-slate-100">
-      <div className="relative flex min-h-screen w-full flex-col overflow-hidden lg:flex-row">
-        <MonsoonBackdrop />
+    <div className="min-h-screen w-full bg-[#162328] text-slate-100">
+      <div className="flex min-h-screen w-full flex-col overflow-hidden lg:flex-row">
 
         {/* Mobile Header */}
         <header className="relative z-10 flex items-center justify-between border-b border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl lg:hidden">
