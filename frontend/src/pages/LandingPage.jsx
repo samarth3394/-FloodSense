@@ -130,10 +130,12 @@ export function LandingPage({ onNavigate, health }) {
   const forecast = forecastByStation[selectedPreviewId] || [];
 
   return (
-    <div className="min-h-screen w-full bg-[#132217] text-slate-100">
-      {/* Full-Screen Hero Without Sidebar (Info Only) */}
-      <section className="relative flex min-h-screen w-full flex-col overflow-hidden">
-        <MonsoonBackdrop />
+    <div className="relative min-h-screen w-full text-slate-100">
+      {/* Fixed Hero Background Image (does not scroll) */}
+      <MonsoonBackdrop />
+
+      {/* Full-Screen Hero Section (scrolls over fixed image) */}
+      <section className="relative z-10 flex min-h-screen w-full flex-col">
 
         {/* Main Hero Content Area */}
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between p-6 sm:p-10">
@@ -330,14 +332,8 @@ export function LandingPage({ onNavigate, health }) {
         </div>
       </section>
 
-      {/* Cohesive Deep Forest-Glass Modules Section Below Hero */}
-      <div
-        className="w-full"
-        style={{
-          background:
-            "linear-gradient(180deg, #132217 0%, #16281c 48%, #0f1b15 100%)",
-        }}
-      >
+      {/* Translucent Frosted Modules Section Scrolling Over Fixed Image */}
+      <div className="relative z-10 w-full border-t border-white/15 bg-[#112016]/75 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-6 py-14 sm:px-12 space-y-10">
         <section className="space-y-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
