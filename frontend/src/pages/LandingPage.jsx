@@ -377,7 +377,7 @@ export function LandingPage({ onNavigate, health }) {
                 FloodSense Platform Modules
               </h2>
               <p className="text-xs text-emerald-100/70">
-                Select any module to open its live interactive view.
+                Core capabilities powering FloodSense across Maharashtra.
               </p>
             </div>
             <span className="text-xs text-emerald-100/60">
@@ -387,18 +387,13 @@ export function LandingPage({ onNavigate, health }) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURE_CARDS.map((card) => (
-              <button
+              <div
                 key={card.page}
-                type="button"
-                onClick={() => onNavigate(card.page)}
-                className="group rounded-2xl border border-emerald-200/15 bg-white/[0.06] p-5 text-left backdrop-blur-md transition hover:border-emerald-300/35 hover:bg-white/[0.11]"
+                className="rounded-2xl border border-emerald-200/15 bg-white/[0.06] p-5 text-left backdrop-blur-md"
               >
-                <div className="flex items-center justify-between">
+                <div>
                   <span className="rounded-full border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
                     {card.tag}
-                  </span>
-                  <span className="text-xs text-emerald-100/60 group-hover:text-emerald-200 transition">
-                    Open →
                   </span>
                 </div>
                 <h3 className="mt-3 text-base font-semibold text-white">
@@ -407,7 +402,7 @@ export function LandingPage({ onNavigate, health }) {
                 <p className="mt-1.5 text-xs leading-relaxed text-emerald-50/75">
                   {card.desc}
                 </p>
-              </button>
+              </div>
             ))}
           </div>
         </section>
