@@ -122,57 +122,25 @@ export function LandingPage({ onNavigate, health }) {
 
   return (
     <div className="min-h-screen w-full bg-[#162328] text-slate-100">
-      <div className="flex min-h-screen w-full flex-col lg:flex-row">
-        {/* Left Frosted Icon Rail */}
-        <aside className="flex lg:w-16 lg:flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-white/15 bg-white/5 px-4 py-3 lg:py-6 backdrop-blur-xl">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm">
-                FS
-              </div>
-
-              <div className="flex lg:flex-col items-center gap-2">
-                {[
-                  { id: "overview", label: "Overview", icon: "⊞" },
-                  { id: "map", label: "Risk Map", icon: "⌖" },
-                  { id: "details", label: "Districts", icon: "◈" },
-                  { id: "analytics", label: "Analytics", icon: "∿" },
-                  { id: "simulation", label: "Simulate", icon: "⚡" },
-                  { id: "model", label: "Model", icon: "⚙" },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    title={item.label}
-                    onClick={() => onNavigate(item.id)}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl text-sm text-white/75 hover:bg-white/20 hover:text-white transition"
-                  >
-                    {item.icon}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                title="Open Dashboard"
-                onClick={() => onNavigate("overview")}
-                className="hidden lg:flex h-9 w-9 items-center justify-center rounded-xl text-sm text-white/75 hover:bg-white/20 hover:text-white transition"
-              >
-                →
-              </button>
-            </aside>
-
+      <div className="min-h-screen w-full">
             {/* Main Full-Screen Content */}
-            <div className="flex-1">
+            <div className="w-full">
               {/* Hero Section with Background Image ONLY here */}
               <section className="relative overflow-hidden p-6 sm:p-10">
                 <MonsoonBackdrop />
-                <div className="relative z-10">
+                <div className="relative z-10 mx-auto max-w-7xl">
               {/* Top Bar */}
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs text-white/70">Welcome to</p>
-                  <p className="text-sm font-semibold text-white">
-                    FloodSense Maharashtra
-                  </p>
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm backdrop-blur-md">
+                    FS
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/70">Welcome to</p>
+                    <p className="text-sm font-semibold text-white">
+                      FloodSense Maharashtra
+                    </p>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2.5">
@@ -367,7 +335,7 @@ export function LandingPage({ onNavigate, health }) {
               </section>
 
               {/* Project Features Grid (Clean Solid Dark Slate-Teal Background) */}
-              <div className="p-6 sm:p-10 space-y-10">
+              <div className="mx-auto max-w-7xl p-6 sm:p-10 space-y-10">
               <section className="space-y-4">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                   <div>
