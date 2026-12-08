@@ -19,12 +19,12 @@ export function MonsoonBackdrop() {
         }}
       />
 
-      {/* Seamless bottom fade into #162328 */}
+      {/* Seamless bottom fade into deep forest-moss (#132217) matching the green fields */}
       <div
-        className="absolute inset-x-0 bottom-0 h-28"
+        className="absolute inset-x-0 bottom-0 h-32"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(22, 35, 40, 0) 0%, rgba(22, 35, 40, 0.72) 70%, #162328 100%)",
+            "linear-gradient(to bottom, rgba(19, 34, 23, 0) 0%, rgba(19, 34, 23, 0.72) 68%, #132217 100%)",
         }}
       />
     </div>

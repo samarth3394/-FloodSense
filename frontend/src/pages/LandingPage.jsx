@@ -127,7 +127,7 @@ export function LandingPage({ onNavigate, health }) {
   const heroRisk = stationRisks["MH-KRI-01"];
 
   return (
-    <div className="min-h-screen w-full bg-[#162328] text-slate-100">
+    <div className="min-h-screen w-full bg-[#132217] text-slate-100">
       {/* Full-Screen Hero Without Sidebar (Info Only) */}
       <section className="relative flex min-h-screen w-full flex-col overflow-hidden">
         <MonsoonBackdrop />
@@ -354,19 +354,26 @@ export function LandingPage({ onNavigate, health }) {
         </div>
       </section>
 
-      {/* Clean Modules Section Below Hero */}
-      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-12 space-y-10">
-        <section className="space-y-4">
+      {/* Cohesive Deep Forest-Glass Modules Section Below Hero */}
+      <div
+        className="w-full"
+        style={{
+          background:
+            "linear-gradient(180deg, #132217 0%, #16281c 48%, #0f1b15 100%)",
+        }}
+      >
+      <div className="mx-auto max-w-7xl px-6 py-14 sm:px-12 space-y-10">
+        <section className="space-y-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-xl font-semibold text-white">
                 FloodSense Platform Modules
               </h2>
-              <p className="text-xs text-white/65">
+              <p className="text-xs text-emerald-100/70">
                 Select any module to open its live interactive view.
               </p>
             </div>
-            <span className="text-xs text-white/60">
+            <span className="text-xs text-emerald-100/60">
               36 Stations · PyTorch GRU · Twilio WhatsApp · APScheduler
             </span>
           </div>
@@ -377,20 +384,20 @@ export function LandingPage({ onNavigate, health }) {
                 key={card.page}
                 type="button"
                 onClick={() => onNavigate(card.page)}
-                className="group rounded-2xl border border-white/15 bg-white/5 p-5 text-left transition hover:border-white/30 hover:bg-white/10"
+                className="group rounded-2xl border border-emerald-200/15 bg-white/[0.06] p-5 text-left backdrop-blur-md transition hover:border-emerald-300/35 hover:bg-white/[0.11]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white/90">
+                  <span className="rounded-full border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
                     {card.tag}
                   </span>
-                  <span className="text-xs text-white/55 group-hover:text-white transition">
+                  <span className="text-xs text-emerald-100/60 group-hover:text-emerald-200 transition">
                     Open →
                   </span>
                 </div>
                 <h3 className="mt-3 text-base font-semibold text-white">
                   {card.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/70">
+                <p className="mt-1.5 text-xs leading-relaxed text-emerald-50/75">
                   {card.desc}
                 </p>
               </button>
@@ -398,7 +405,7 @@ export function LandingPage({ onNavigate, health }) {
           </div>
         </section>
 
-        <footer className="flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <footer className="flex flex-col gap-2 border-t border-emerald-200/15 pt-6 text-xs text-emerald-100/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             FloodSense Prototype · Provisional heavy-rainfall proxy labels; follow official SDMA/IMD advisories.
           </p>
@@ -406,11 +413,12 @@ export function LandingPage({ onNavigate, health }) {
             href="http://localhost:8000/docs"
             target="_blank"
             rel="noreferrer"
-            className="text-white/80 hover:underline"
+            className="text-emerald-200 hover:underline"
           >
             FastAPI Swagger Docs →
           </a>
         </footer>
+      </div>
       </div>
     </div>
   );
