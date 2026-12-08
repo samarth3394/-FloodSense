@@ -198,11 +198,11 @@ export function LandingPage({ onNavigate, health }) {
       <section className="relative z-10 flex min-h-screen w-full flex-col">
 
         {/* Main Hero Content Area */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between p-6 sm:p-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between p-4 sm:p-10">
           {/* Top Header */}
-          <header className="flex items-center justify-between gap-4">
+          <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm backdrop-blur-md">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm backdrop-blur-md">
                 FS
               </div>
               <div>
@@ -213,21 +213,21 @@ export function LandingPage({ onNavigate, health }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   setSubFeedback(null);
                   setAlertModalOpen(true);
                 }}
-                className="flex h-9 items-center gap-1.5 rounded-full border border-emerald-300/40 bg-emerald-400/20 px-4 text-xs font-semibold text-white backdrop-blur-md hover:bg-emerald-400/30 transition"
+                className="flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-300/40 bg-emerald-400/20 px-3.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-emerald-400/30 active:scale-95 transition sm:h-9 sm:flex-initial sm:px-4"
               >
                 <span>Get WhatsApp Alerts</span>
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate("overview")}
-                className="flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/20 px-4 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/30 transition"
+                className="flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/20 px-3.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/30 active:scale-95 transition sm:h-9 sm:flex-initial sm:px-4"
               >
                 <span>Open Dashboard</span>
               </button>

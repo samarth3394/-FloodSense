@@ -83,37 +83,49 @@ export function Layout({
       {/* Fixed Storm & Green Fields Background matching Landing Page */}
       <MonsoonBackdrop />
 
-      <div className="relative z-10 flex min-h-screen w-full flex-col lg:flex-row">
+      <div className="relative z-10 flex min-h-screen w-full flex-col overflow-x-hidden lg:flex-row">
         {/* Mobile Header */}
-        <header className="flex items-center justify-between border-b border-white/15 bg-black/35 px-4 py-3 backdrop-blur-xl lg:hidden">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs">
+        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/15 bg-[#101d14]/90 px-4 py-3 backdrop-blur-xl lg:hidden">
+          <button
+            type="button"
+            onClick={() => onNavigate("landing")}
+            className="flex items-center gap-2.5 text-left"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs">
               FS
             </span>
-            <span className="text-base font-bold text-white">FloodSense</span>
-          </div>
+            <div>
+              <span className="block text-sm font-bold leading-tight text-white">
+                FloodSense
+              </span>
+              <span className="block text-[10px] text-white/60">
+                Tap for Home
+              </span>
+            </div>
+          </button>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white"
+            className="flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white active:scale-95 transition"
           >
-            {mobileOpen ? "Close" : "Menu"}
+            <span>{mobileOpen ? "✕" : "☰"}</span>
+            <span>{mobileOpen ? "Close" : "Menu"}</span>
           </button>
         </header>
 
-        {/* Compact Icon-Only Frosted Glass Rail with Hover Name Tooltips */}
+        {/* Compact Icon-Only Frosted Glass Rail (Desktop) + Clean Vertical Drawer (Mobile) */}
         <aside
           className={`${
             mobileOpen ? "block" : "hidden"
-          } relative z-30 w-full border-b border-white/15 bg-black/35 backdrop-blur-2xl lg:flex lg:w-[76px] lg:shrink-0 lg:flex-col lg:items-center lg:justify-between lg:border-b-0 lg:border-r lg:py-5`}
+          } relative z-30 w-full border-b border-white/15 bg-[#101d14]/95 backdrop-blur-2xl lg:flex lg:w-[76px] lg:shrink-0 lg:flex-col lg:items-center lg:justify-between lg:border-b-0 lg:border-r lg:bg-black/35 lg:py-5`}
         >
-          <div className="flex flex-col items-center gap-4 p-3 lg:p-0">
-            {/* Brand Logo */}
+          <div className="flex flex-col items-stretch gap-2 p-3 lg:items-center lg:gap-4 lg:p-0">
+            {/* Brand Logo (Desktop Only - Mobile uses Header) */}
             <button
               type="button"
               onClick={() => onNavigate("landing")}
               title="Back to Home"
-              className="group relative flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs hover:bg-white/30 transition"
+              className="group relative hidden h-10 w-10 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs hover:bg-white/30 transition lg:flex"
             >
               FS
               <span className="pointer-events-none hidden lg:block absolute left-full ml-3 whitespace-nowrap rounded-lg border border-white/20 bg-[#142319]/95 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100">
@@ -121,8 +133,8 @@ export function Layout({
               </span>
             </button>
 
-            {/* Navigation Icons */}
-            <nav className="flex flex-wrap justify-center gap-2 lg:flex-col lg:items-center lg:gap-2.5">
+            {/* Navigation Items */}
+            <nav className="flex w-full flex-col gap-1.5 lg:w-auto lg:items-center lg:gap-2.5">
               {NAV_ITEMS.map((item) => {
                 const active = activePage === item.id;
                 return (
@@ -134,23 +146,41 @@ export function Layout({
                       onNavigate(item.id);
                       setMobileOpen(false);
                     }}
-                    className={`group relative flex h-10 w-10 items-center justify-center rounded-xl text-base transition ${
+                    className={`group relative flex w-full items-center justify-start gap-3 rounded-xl px-3.5 py-3 text-left text-sm transition lg:h-10 lg:w-10 lg:justify-center lg:gap-0 lg:px-0 lg:py-0 lg:text-base ${
                       active
                         ? "border border-emerald-300/40 bg-emerald-400/25 text-white shadow-xs"
-                        : "text-white/75 hover:bg-white/15 hover:text-white"
+                        : "text-white/80 hover:bg-white/15 hover:text-white"
                     }`}
                   >
-                    <span>{item.icon}</span>
-                    {/* Hover Tooltip */}
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center text-base">
+                      {item.icon}
+                    </span>
+                    {/* Hover Tooltip (Desktop) */}
                     <span className="pointer-events-none hidden lg:block absolute left-full ml-3 z-50 whitespace-nowrap rounded-lg border border-white/20 bg-[#142319]/95 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100">
                       {item.label}
                     </span>
-                    <span className="ml-2 text-xs font-medium lg:hidden">
+                    {/* Full Label (Mobile) */}
+                    <span className="text-sm font-medium lg:hidden">
                       {item.label}
                     </span>
                   </button>
                 );
               })}
+
+              {/* Back to Home link inside mobile menu */}
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate("landing");
+                  setMobileOpen(false);
+                }}
+                className="mt-1 flex w-full items-center justify-start gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-left text-sm text-white/80 hover:bg-white/15 lg:hidden"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center text-base">
+                  ⌂
+                </span>
+                <span className="text-sm font-medium">Home Screen</span>
+              </button>
             </nav>
           </div>
 
@@ -177,7 +207,7 @@ export function Layout({
         </aside>
 
         {/* Main Content Scrolling Smoothly Over Fixed Image */}
-        <main className="flex-1 bg-[#112016]/65 p-4 sm:p-6 lg:p-8 backdrop-blur-md">
+        <main className="flex-1 bg-[#112016]/65 p-4 pb-24 sm:p-6 lg:p-8 lg:pb-8 backdrop-blur-md">
           {/* Top-right Search & Risk Notification Bar */}
           <div className="relative mx-auto mb-5 flex max-w-7xl items-center justify-end gap-2.5">
             {/* Search Button + Popover */}
@@ -202,7 +232,7 @@ export function Layout({
               </button>
 
               {searchOpen && (
-                <div className="absolute right-0 z-30 mt-2 w-72 sm:w-80 rounded-2xl border border-white/20 bg-[#142319]/95 p-3 shadow-xl backdrop-blur-xl">
+                <div className="absolute right-0 z-30 mt-2 w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-white/20 bg-[#142319]/95 p-3 shadow-xl backdrop-blur-xl">
                   <input
                     type="text"
                     autoFocus
@@ -267,7 +297,7 @@ export function Layout({
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 z-30 mt-2 w-80 rounded-2xl border border-white/20 bg-[#142319]/95 p-3.5 shadow-xl backdrop-blur-xl">
+                <div className="absolute right-0 z-30 mt-2 w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-white/20 bg-[#142319]/95 p-3.5 shadow-xl backdrop-blur-xl">
                   <div className="flex items-center justify-between border-b border-white/15 pb-2">
                     <span className="text-xs font-semibold text-white">
                       Risk Notifications
@@ -310,6 +340,51 @@ export function Layout({
 
           <div className="mx-auto max-w-7xl">{children}</div>
         </main>
+
+        {/* Mobile Bottom Quick-Navigation Bar */}
+        <nav
+          aria-label="Mobile Navigation"
+          className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-white/15 bg-[#101d14]/95 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden"
+        >
+          {[
+            { id: "overview", label: "Overview", icon: "⊞" },
+            { id: "map", label: "Map", icon: "⌖" },
+            { id: "details", label: "Districts", icon: "◈" },
+            { id: "analytics", label: "Rainfall", icon: "∿" },
+          ].map((tab) => {
+            const active = activePage === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  onNavigate(tab.id);
+                  setMobileOpen(false);
+                }}
+                className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
+                  active
+                    ? "bg-emerald-400/20 text-emerald-200"
+                    : "text-white/70 active:bg-white/10"
+                }`}
+              >
+                <span className="text-base leading-none">{tab.icon}</span>
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
+              mobileOpen
+                ? "bg-emerald-400/20 text-emerald-200"
+                : "text-white/70 active:bg-white/10"
+            }`}
+          >
+            <span className="text-base leading-none">☰</span>
+            <span>More</span>
+          </button>
+        </nav>
       </div>
     </div>
   );
