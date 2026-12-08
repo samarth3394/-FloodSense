@@ -61,7 +61,8 @@ function weatherIcon(code) {
 }
 
 export function LandingPage({ onNavigate, health }) {
-  const [forecast, setForecast] = useState([]);
+  const [selectedPreviewId, setSelectedPreviewId] = useState("MH-KRI-01");
+  const [forecastByStation, setForecastByStation] = useState({});
   const [stationRisks, setStationRisks] = useState({});
   const [stationWeather, setStationWeather] = useState({});
 
@@ -78,6 +79,7 @@ export function LandingPage({ onNavigate, health }) {
       if (!active) return;
 
       const weatherMap = {};
+      const fcMap = {};
       fcList.forEach((res, idx) => {
         const stId = FEATURED_STATIONS[idx].id;
         if (
@@ -86,28 +88,25 @@ export function LandingPage({ onNavigate, health }) {
           res.value.length > 0
         ) {
           weatherMap[stId] = res.value[0];
-          if (stId === "MH-KRI-01") {
-            setForecast(
-              res.value.slice(0, 6).map((d) => ({
-                day: new Date(d.date).toLocaleDateString("en-US", {
-                  weekday: "long",
-                }),
-                shortDay: new Date(d.date).toLocaleDateString("en-US", {
-                  weekday: "short",
-                }),
-                date: d.date,
-                temp:
-                  d.temperature_mean_c != null
-                    ? Math.round(d.temperature_mean_c)
-                    : null,
-                rain: d.precipitation_mm,
-                icon: weatherIcon(d.weather_code),
-              }))
-            );
-          }
+          fcMap[stId] = res.value.slice(0, 6).map((d) => ({
+            day: new Date(d.date).toLocaleDateString("en-US", {
+              weekday: "long",
+            }),
+            shortDay: new Date(d.date).toLocaleDateString("en-US", {
+              weekday: "short",
+            }),
+            date: d.date,
+            temp:
+              d.temperature_mean_c != null
+                ? Math.round(d.temperature_mean_c)
+                : null,
+            rain: d.precipitation_mm,
+            icon: weatherIcon(d.weather_code),
+          }));
         }
       });
       setStationWeather(weatherMap);
+      setForecastByStation(fcMap);
 
       if (risksRes?.districts) {
         const rMap = {};
@@ -123,8 +122,12 @@ export function LandingPage({ onNavigate, health }) {
     };
   }, []);
 
-  const heroWeather = stationWeather["MH-KRI-01"];
-  const heroRisk = stationRisks["MH-KRI-01"];
+  const selectedStationMeta =
+    FEATURED_STATIONS.find((s) => s.id === selectedPreviewId) ||
+    FEATURED_STATIONS[1];
+  const heroWeather = stationWeather[selectedPreviewId];
+  const heroRisk = stationRisks[selectedPreviewId];
+  const forecast = forecastByStation[selectedPreviewId] || [];
 
   return (
     <div className="min-h-screen w-full bg-[#132217] text-slate-100">
@@ -280,16 +283,15 @@ export function LandingPage({ onNavigate, health }) {
               </div>
             </div>
 
-            {/* Right Frosted Glass Cards Stack */}
+            {/* Right Frosted Glass Cards Stack (Preview only — stays on Landing Page) */}
             <div className="lg:col-span-4 space-y-3">
               {/* Large Top Location Card */}
-              <div
-                onClick={() => onNavigate("details")}
-                className="cursor-pointer rounded-2xl border border-white/25 bg-white/15 p-5 backdrop-blur-xl transition hover:bg-white/20"
-              >
+              <div className="rounded-2xl border border-white/25 bg-white/15 p-5 backdrop-blur-xl">
                 <div className="flex items-center gap-1.5 text-xs text-white/90">
                   <span>📍</span>
-                  <span className="font-medium">Mahabaleshwar (Krishna)</span>
+                  <span className="font-medium">
+                    {selectedStationMeta.city} ({selectedStationMeta.label.replace(" Basin", "")})
+                  </span>
                 </div>
 
                 <div className="mt-3">
@@ -314,16 +316,21 @@ export function LandingPage({ onNavigate, health }) {
                 </div>
               </div>
 
-              {/* 3 Stacked Basin Cards */}
+              {/* 3 Stacked Basin Cards (click switches hero preview only) */}
               {FEATURED_STATIONS.map((st) => {
                 const w = stationWeather[st.id];
                 const r = stationRisks[st.id];
+                const isSelected = st.id === selectedPreviewId;
                 return (
                   <button
                     key={st.id}
                     type="button"
-                    onClick={() => onNavigate("details")}
-                    className="flex w-full items-center justify-between rounded-2xl border border-white/20 bg-white/15 px-4 py-3.5 text-left backdrop-blur-xl transition hover:bg-white/25"
+                    onClick={() => setSelectedPreviewId(st.id)}
+                    className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left backdrop-blur-xl transition ${
+                      isSelected
+                        ? "border-white/40 bg-white/25"
+                        : "border-white/20 bg-white/15 hover:bg-white/20"
+                    }`}
                   >
                     <div>
                       <p className="text-[11px] text-white/75">{st.label}</p>
