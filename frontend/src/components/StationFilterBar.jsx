@@ -13,13 +13,13 @@ export function StationFilterBar({
     : stations;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs">
       <div className="flex items-center gap-2">
-        <label className="text-xs font-medium text-slate-400">Basin:</label>
+        <label className="text-xs font-semibold text-slate-500">Basin:</label>
         <select
           value={selectedBasin}
           onChange={(e) => onBasinChange(e.target.value)}
-          className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none"
         >
           {BASINS.map((b) => (
             <option key={b || "all"} value={b}>
@@ -31,11 +31,13 @@ export function StationFilterBar({
 
       {showStationSelect && (
         <div className="flex items-center gap-2">
-          <label className="text-xs font-medium text-slate-400">District / Station:</label>
+          <label className="text-xs font-semibold text-slate-500">
+            District / Station:
+          </label>
           <select
             value={selectedStationId}
             onChange={(e) => onStationChange(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none"
           >
             <option value="">Select Station...</option>
             {filteredStations.map((s) => (

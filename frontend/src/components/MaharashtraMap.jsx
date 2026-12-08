@@ -11,12 +11,12 @@ export function MaharashtraMap({
   heightClass = "h-[480px]",
 }) {
   return (
-    <div className={`w-full overflow-hidden rounded-xl border border-slate-800 ${heightClass}`}>
+    <div className={`w-full overflow-hidden rounded-2xl border border-slate-200 shadow-2xs ${heightClass}`}>
       <MapContainer
         center={MAHARASHTRA_CENTER}
         zoom={6}
         scrollWheelZoom={true}
-        className="h-full w-full bg-slate-950"
+        className="h-full w-full bg-slate-100"
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

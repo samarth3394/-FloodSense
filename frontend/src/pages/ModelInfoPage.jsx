@@ -56,8 +56,8 @@ export function ModelInfoPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">Model Information</h2>
-        <p className="text-sm text-slate-400">
+        <h2 className="text-2xl font-bold text-slate-900">Model Information</h2>
+        <p className="text-sm text-slate-500">
           PyTorch GRU architecture, input features, and evaluation metrics
         </p>
       </div>
@@ -69,7 +69,7 @@ export function ModelInfoPage() {
       ) : (
         info && (
           <>
-            <div className="rounded-xl border border-amber-500/30 bg-amber-950/25 p-4 text-xs text-amber-200">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">
               <strong>Proxy-Label Limitation:</strong> {info.limitation_notice}
             </div>
 
@@ -78,7 +78,7 @@ export function ModelInfoPage() {
               <StatCard
                 label="Checkpoint Status"
                 value={info.is_loaded ? "Loaded" : "Not Loaded"}
-                accent={info.is_loaded ? "text-emerald-400" : "text-amber-400"}
+                accent={info.is_loaded ? "text-emerald-600" : "text-amber-600"}
               />
               <StatCard
                 label="Sequence Window"
@@ -88,7 +88,7 @@ export function ModelInfoPage() {
               <StatCard
                 label="Horizons"
                 value={info.horizons.join(" / ")}
-                accent="text-violet-400"
+                accent="text-indigo-600"
               />
             </div>
 
@@ -97,27 +97,28 @@ export function ModelInfoPage() {
             )}
 
             {metricsChartData.length > 0 && (
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-                <h3 className="text-sm font-semibold text-white">
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+                <h3 className="text-sm font-semibold text-slate-900">
                   Test Evaluation Metrics by Horizon (Proxy Labels)
                 </h3>
                 <div className="mt-4 h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={metricsChartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                      <XAxis dataKey="horizon" stroke="#94a3b8" />
-                      <YAxis stroke="#94a3b8" domain={[0, 1]} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <XAxis dataKey="horizon" stroke="#64748b" />
+                      <YAxis stroke="#64748b" domain={[0, 1]} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: "#0f172a",
-                          borderColor: "#334155",
-                          color: "#f8fafc",
+                          backgroundColor: "#ffffff",
+                          borderColor: "#e2e8f0",
+                          borderRadius: "12px",
+                          color: "#0f172a",
                         }}
                       />
                       <Legend />
-                      <Bar dataKey="Precision" fill="#38bdf8" />
-                      <Bar dataKey="Recall" fill="#34d399" />
-                      <Bar dataKey="F1-Score" fill="#a78bfa" />
+                      <Bar dataKey="Precision" fill="#0284c7" />
+                      <Bar dataKey="Recall" fill="#10b981" />
+                      <Bar dataKey="F1-Score" fill="#6366f1" />
                       <Bar dataKey="Brier Score" fill="#f59e0b" />
                     </BarChart>
                   </ResponsiveContainer>
@@ -126,15 +127,15 @@ export function ModelInfoPage() {
             )}
 
             {info.feature_columns?.length > 0 && (
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-                <h3 className="text-sm font-semibold text-white">
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+                <h3 className="text-sm font-semibold text-slate-900">
                   Input Features ({info.feature_columns.length})
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {info.feature_columns.map((col) => (
                     <span
                       key={col}
-                      className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs font-mono text-sky-300"
+                      className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-mono text-sky-700"
                     >
                       {col}
                     </span>

@@ -98,8 +98,8 @@ export function OverviewPage({ onSelectStationPage }) {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">Overview Dashboard</h2>
-          <p className="text-sm text-slate-400">
+          <h2 className="text-2xl font-bold text-slate-900">Overview Dashboard</h2>
+          <p className="text-sm text-slate-500">
             Real-time Maharashtra flood-proxy monitoring across Godavari, Krishna &amp; Konkan basins
           </p>
         </div>
@@ -108,7 +108,7 @@ export function OverviewPage({ onSelectStationPage }) {
             type="button"
             onClick={handleCollectLiveForecast}
             disabled={collecting}
-            className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500 disabled:opacity-50 transition"
+            className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-2xs hover:bg-sky-700 disabled:opacity-50 transition"
           >
             {collecting ? "Fetching Open-Meteo..." : "Refresh Live Open-Meteo Forecast"}
           </button>
@@ -116,7 +116,7 @@ export function OverviewPage({ onSelectStationPage }) {
             type="button"
             onClick={handleRunMonitoring}
             disabled={triggeringMonitor}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50 transition"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-2xs hover:bg-slate-100 disabled:opacity-50 transition"
           >
             {triggeringMonitor ? "Running Cycle..." : "Run Monitoring Cycle"}
           </button>
@@ -124,7 +124,7 @@ export function OverviewPage({ onSelectStationPage }) {
       </div>
 
       {collectMsg && (
-        <div className="rounded-xl border border-sky-500/30 bg-sky-950/30 px-4 py-3 text-sm text-sky-200">
+        <div className="rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800">
           {collectMsg}
         </div>
       )}
@@ -148,13 +148,13 @@ export function OverviewPage({ onSelectStationPage }) {
           label="Active GRU Predictions"
           value={districts.length}
           subtext="24h / 48h / 72h horizons"
-          accent="text-emerald-400"
+          accent="text-emerald-600"
         />
         <StatCard
           label="High / Severe Alerts"
           value={riskData ? severeOrHigh : "—"}
           subtext="Probability ≥ 60%"
-          accent={severeOrHigh > 0 ? "text-red-400" : "text-slate-300"}
+          accent={severeOrHigh > 0 ? "text-rose-600" : "text-slate-700"}
         />
         <StatCard
           label="Auto Monitor (APScheduler)"
@@ -164,7 +164,7 @@ export function OverviewPage({ onSelectStationPage }) {
               ? `Every ${monitoring.interval_minutes}m • ${monitoring.escalated_districts} escalated`
               : "7-day weather sequence"
           }
-          accent={monitoring?.scheduler_running ? "text-emerald-400" : "text-violet-400"}
+          accent={monitoring?.scheduler_running ? "text-emerald-600" : "text-indigo-600"}
         />
       </div>
 
@@ -177,49 +177,57 @@ export function OverviewPage({ onSelectStationPage }) {
           onRetry={loadData}
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-2xs">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-900 text-xs uppercase text-slate-400">
+            <thead className="border-b border-slate-200 bg-slate-50/80 text-xs uppercase text-slate-500">
               <tr>
-                <th className="px-4 py-3">Station</th>
-                <th className="px-4 py-3">Basin</th>
-                <th className="px-4 py-3">24h Risk</th>
-                <th className="px-4 py-3">48h Risk</th>
-                <th className="px-4 py-3">72h Risk</th>
-                <th className="px-4 py-3">Action</th>
+                <th className="px-4 py-3.5">Station</th>
+                <th className="px-4 py-3.5">Basin</th>
+                <th className="px-4 py-3.5">24h Risk</th>
+                <th className="px-4 py-3.5">48h Risk</th>
+                <th className="px-4 py-3.5">72h Risk</th>
+                <th className="px-4 py-3.5">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-slate-100">
               {districts.map((d) => (
-                <tr key={d.station_id} className="hover:bg-slate-800/40">
-                  <td className="px-4 py-3 font-medium text-white">
+                <tr key={d.station_id} className="hover:bg-slate-50/80 transition">
+                  <td className="px-4 py-3 font-medium text-slate-900">
                     {d.station_name}{" "}
-                    <span className="text-xs text-slate-400">({d.station_id})</span>
+                    <span className="text-xs font-normal text-slate-400">
+                      ({d.station_id})
+                    </span>
                   </td>
-                  <td className="px-4 py-3 text-slate-300">{d.basin}</td>
+                  <td className="px-4 py-3 text-slate-600">{d.basin}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <RiskBadge probability={d.prob_24h} />
-                      <span className="text-xs text-slate-400">{formatPct(d.prob_24h)}</span>
+                      <span className="text-xs text-slate-500">
+                        {formatPct(d.prob_24h)}
+                      </span>
                     </div>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <RiskBadge probability={d.prob_48h} />
-                      <span className="text-xs text-slate-400">{formatPct(d.prob_48h)}</span>
+                      <span className="text-xs text-slate-500">
+                        {formatPct(d.prob_48h)}
+                      </span>
                     </div>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <RiskBadge probability={d.prob_72h} />
-                      <span className="text-xs text-slate-400">{formatPct(d.prob_72h)}</span>
+                      <span className="text-xs text-slate-500">
+                        {formatPct(d.prob_72h)}
+                      </span>
                     </div>
                   </td>
                   <td className="px-4 py-3">
                     <button
                       type="button"
                       onClick={() => onSelectStationPage(d.station_id)}
-                      className="text-xs font-semibold text-sky-400 hover:text-sky-300"
+                      className="text-xs font-semibold text-sky-600 hover:text-sky-700"
                     >
                       Details →
                     </button>

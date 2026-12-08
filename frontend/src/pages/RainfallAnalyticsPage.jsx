@@ -36,7 +36,6 @@ export function RainfallAnalyticsPage() {
         station_id: stationId,
         limit: 200,
       });
-      // Sort chronologically for time-series charting
       const sorted = [...(res.records || [])].sort((a, b) =>
         a.date.localeCompare(b.date)
       );
@@ -52,7 +51,6 @@ export function RainfallAnalyticsPage() {
     loadAnalytics();
   }, [loadAnalytics]);
 
-  // Aggregate total rainfall by station for bar chart
   const byStationMap = {};
   records.forEach((r) => {
     if (!byStationMap[r.station_name]) {
@@ -65,8 +63,8 @@ export function RainfallAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-white">Rainfall Analytics</h2>
-        <p className="text-sm text-slate-400">
+        <h2 className="text-2xl font-bold text-slate-900">Rainfall Analytics</h2>
+        <p className="text-sm text-slate-500">
           Precipitation and temperature trends from collected Open-Meteo records
         </p>
       </div>
@@ -84,33 +82,34 @@ export function RainfallAnalyticsPage() {
       ) : error ? (
         <ErrorAlert title="Analytics Error" message={error} onRetry={loadAnalytics} />
       ) : records.length === 0 ? (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 text-sm text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 shadow-2xs">
           No stored weather records found for this filter. Collect Open-Meteo forecast or historical data from the Overview page first.
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-            <h3 className="text-sm font-semibold text-white">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+            <h3 className="text-sm font-semibold text-slate-900">
               Daily Precipitation Timeline (mm)
             </h3>
             <div className="mt-4 h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={records}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="date" stroke="#94a3b8" fontSize={11} />
-                  <YAxis stroke="#94a3b8" fontSize={11} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="date" stroke="#64748b" fontSize={11} />
+                  <YAxis stroke="#64748b" fontSize={11} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      borderColor: "#334155",
-                      color: "#f8fafc",
+                      backgroundColor: "#ffffff",
+                      borderColor: "#e2e8f0",
+                      borderRadius: "12px",
+                      color: "#0f172a",
                     }}
                   />
                   <Area
                     type="monotone"
                     dataKey="precipitation_mm"
                     name="Precipitation (mm)"
-                    stroke="#38bdf8"
+                    stroke="#0284c7"
                     fill="#38bdf8"
                     fillOpacity={0.25}
                   />
@@ -119,28 +118,29 @@ export function RainfallAnalyticsPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-            <h3 className="text-sm font-semibold text-white">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+            <h3 className="text-sm font-semibold text-slate-900">
               Cumulative Rainfall by Station (mm)
             </h3>
             <div className="mt-4 h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={stationTotals}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="station" stroke="#94a3b8" fontSize={11} />
-                  <YAxis stroke="#94a3b8" fontSize={11} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="station" stroke="#64748b" fontSize={11} />
+                  <YAxis stroke="#64748b" fontSize={11} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      borderColor: "#334155",
-                      color: "#f8fafc",
+                      backgroundColor: "#ffffff",
+                      borderColor: "#e2e8f0",
+                      borderRadius: "12px",
+                      color: "#0f172a",
                     }}
                   />
                   <Bar
                     dataKey="rainfall_mm"
                     name="Total Rainfall (mm)"
-                    fill="#34d399"
-                    radius={[4, 4, 0, 0]}
+                    fill="#10b981"
+                    radius={[6, 6, 0, 0]}
                   />
                 </BarChart>
               </ResponsiveContainer>
