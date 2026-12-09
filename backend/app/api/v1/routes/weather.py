@@ -3,7 +3,9 @@ from typing import List, Optional
 
 from fastapi import APIRouter, Depends, Query
 
+from app.core.auth import require_admin
 from app.core.config import Settings, get_settings
+from app.db.models import User
 from app.schemas.weather import (
     BasinType,
     CollectionSummaryResponse,
@@ -58,6 +60,7 @@ def list_stations(
 async def trigger_forecast_collection(
     payload: ForecastCollectRequest = ForecastCollectRequest(),
     settings: Settings = Depends(get_settings),
+    _: User = Depends(require_admin),
 ) -> CollectionSummaryResponse:
     return await collect_forecast_weather(
         station_id=payload.station_id,
@@ -76,6 +79,7 @@ async def trigger_forecast_collection(
 async def trigger_historical_collection(
     payload: HistoricalCollectRequest,
     settings: Settings = Depends(get_settings),
+    _: User = Depends(require_admin),
 ) -> CollectionSummaryResponse:
     return await collect_historical_weather(
         start_date=payload.start_date,

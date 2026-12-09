@@ -2,9 +2,10 @@ from typing import Any, Dict, List
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from app.core.auth import require_admin
 from app.core.config import Settings, get_settings
 from app.db.database import get_db
-from app.db.models import DistrictRiskRecord, ScheduledJobRun
+from app.db.models import DistrictRiskRecord, ScheduledJobRun, User
 from app.schemas.monitoring import (
     DistrictRiskRecordOut,
     MonitoringStatusResponse,
@@ -75,5 +76,6 @@ def list_persisted_risk_records(
 )
 async def trigger_monitoring_cycle(
     settings: Settings = Depends(get_settings),
+    _: User = Depends(require_admin),
 ) -> Dict[str, Any]:
     return await run_monitoring_cycle(settings=settings)

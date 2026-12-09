@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = True
     API_V1_PREFIX: str = "/api/v1"
+    AUTH_SECRET_KEY: str = "floodsense-secret-key-change-in-production"
+    DEFAULT_ADMIN_EMAIL: str = "admin@floodsense.in"
+    DEFAULT_ADMIN_PASSWORD: str = "Admin@123"
 
     # CORS
     CORS_ORIGINS: str = (

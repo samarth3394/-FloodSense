@@ -4,7 +4,7 @@ import { formatPct, getRiskCategory } from "../utils/risk";
 import { MonsoonBackdrop } from "./MonsoonBackdrop";
 import { RiskBadge } from "./RiskBadge";
 
-const NAV_ITEMS = [
+const ADMIN_NAV_ITEMS = [
   { id: "overview", label: "Overview Dashboard", icon: "⊞" },
   { id: "map", label: "Maharashtra Risk Map", icon: "⌖" },
   { id: "details", label: "District Risk Details", icon: "◈" },
@@ -12,6 +12,14 @@ const NAV_ITEMS = [
   { id: "historical", label: "Historical Data", icon: "◷" },
   { id: "simulation", label: "Scenario Simulation", icon: "⚡" },
   { id: "model", label: "Model Information", icon: "⚙" },
+  { id: "reports", label: "Citizen SOS Reports", icon: "⚑" },
+];
+
+const USER_NAV_ITEMS = [
+  { id: "map", label: "Maharashtra Risk Map", icon: "⌖" },
+  { id: "details", label: "District Risk Details", icon: "◈" },
+  { id: "analytics", label: "Rainfall Analytics", icon: "∿" },
+  { id: "reports", label: "Report Flood / SOS", icon: "⚑" },
 ];
 
 export function Layout({
@@ -19,8 +27,25 @@ export function Layout({
   onNavigate,
   onSelectStation,
   health,
+  user,
+  onLogout,
   children,
 }) {
+  const isAdmin = user?.role === "admin";
+  const navItems = isAdmin ? ADMIN_NAV_ITEMS : USER_NAV_ITEMS;
+  const bottomTabs = isAdmin
+    ? [
+        { id: "overview", label: "Overview", icon: "⊞" },
+        { id: "map", label: "Map", icon: "⌖" },
+        { id: "details", label: "Districts", icon: "◈" },
+        { id: "reports", label: "SOS", icon: "⚑" },
+      ]
+    : [
+        { id: "map", label: "Map", icon: "⌖" },
+        { id: "details", label: "Districts", icon: "◈" },
+        { id: "analytics", label: "Rainfall", icon: "∿" },
+        { id: "reports", label: "Report SOS", icon: "⚑" },
+      ];
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Search state
@@ -135,7 +160,7 @@ export function Layout({
 
             {/* Navigation Items */}
             <nav className="flex w-full flex-col gap-1.5 lg:w-auto lg:items-center lg:gap-2.5">
-              {NAV_ITEMS.map((item) => {
+              {navItems.map((item) => {
                 const active = activePage === item.id;
                 return (
                   <button
@@ -167,6 +192,30 @@ export function Layout({
                 );
               })}
 
+              {/* Signed-in user info & Logout inside mobile menu */}
+              {user && (
+                <div className="mt-2 flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 lg:hidden">
+                  <div>
+                    <p className="text-xs font-semibold text-white">
+                      {user.full_name}
+                    </p>
+                    <p className="text-[10px] text-emerald-300">
+                      {isAdmin ? "Admin / Officer" : "Citizen User"}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onLogout?.();
+                    }}
+                    className="rounded-lg border border-rose-300/30 bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-200"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+
               {/* Back to Home link inside mobile menu */}
               <button
                 type="button"
@@ -184,8 +233,18 @@ export function Layout({
             </nav>
           </div>
 
-          {/* Compact System Status Dot + Hover Tooltip */}
-          <div className="hidden lg:flex flex-col items-center">
+          {/* Compact System Status Dot + Desktop Logout */}
+          <div className="hidden lg:flex flex-col items-center gap-3">
+            {user && (
+              <button
+                type="button"
+                title={`Logout (${user.full_name} - ${isAdmin ? "Admin" : "Citizen"})`}
+                onClick={onLogout}
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-300/25 bg-rose-500/10 text-xs font-bold text-rose-200 hover:bg-rose-500/25 transition"
+              >
+                ⎋
+              </button>
+            )}
             <div
               title={systemTooltip}
               className="group relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5"
@@ -346,12 +405,7 @@ export function Layout({
           aria-label="Mobile Navigation"
           className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-white/15 bg-[#101d14]/95 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden"
         >
-          {[
-            { id: "overview", label: "Overview", icon: "⊞" },
-            { id: "map", label: "Map", icon: "⌖" },
-            { id: "details", label: "Districts", icon: "◈" },
-            { id: "analytics", label: "Rainfall", icon: "∿" },
-          ].map((tab) => {
+          {bottomTabs.map((tab) => {
             const active = activePage === tab.id;
             return (
               <button

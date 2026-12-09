@@ -3,9 +3,10 @@ from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
+from app.core.auth import require_admin
 from app.core.exceptions import ResourceNotFoundError
 from app.db.database import get_db
-from app.db.models import AlertHistory, AlertSubscription
+from app.db.models import AlertHistory, AlertSubscription, User
 from app.schemas.alerts import (
     AlertHistoryOut,
     AlertSubscriptionCreate,
@@ -62,6 +63,7 @@ def subscribe_to_alerts(
 def list_subscriptions(
     active_only: bool = True,
     db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ) -> List[AlertSubscriptionOut]:
     query = db.query(AlertSubscription)
     if active_only:
@@ -79,6 +81,7 @@ def list_subscriptions(
 def delete_subscription(
     subscription_id: int,
     db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
 ) -> dict:
     sub = db.query(AlertSubscription).filter(AlertSubscription.id == subscription_id).first()
     if not sub:

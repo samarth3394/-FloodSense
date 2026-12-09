@@ -63,7 +63,7 @@ function weatherIcon(code) {
   return "☁";
 }
 
-export function LandingPage({ onNavigate, health }) {
+export function LandingPage({ onNavigate, health, user }) {
   const [selectedPreviewId, setSelectedPreviewId] = useState("MH-KRI-01");
   const [forecastByStation, setForecastByStation] = useState({});
   const [stationRisks, setStationRisks] = useState({});
@@ -226,10 +226,20 @@ export function LandingPage({ onNavigate, health }) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate("overview")}
+                onClick={() =>
+                  onNavigate(
+                    user ? (user.role === "admin" ? "overview" : "map") : "auth"
+                  )
+                }
                 className="flex h-10 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/20 px-3.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/30 active:scale-95 transition sm:h-9 sm:flex-initial sm:px-4"
               >
-                <span>Open Dashboard</span>
+                <span>
+                  {user
+                    ? user.role === "admin"
+                      ? "Officer Dashboard"
+                      : "Citizen Portal"
+                    : "Login / Portal"}
+                </span>
               </button>
             </div>
           </header>

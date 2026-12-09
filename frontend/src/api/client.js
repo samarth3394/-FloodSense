@@ -18,11 +18,51 @@ export class ApiError extends Error {
   }
 }
 
+const AUTH_TOKEN_KEY = "floodsense_auth_token";
+const AUTH_USER_KEY = "floodsense_auth_user";
+
+export function getAuthToken() {
+  try {
+    return localStorage.getItem(AUTH_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function getStoredUser() {
+  try {
+    const raw = localStorage.getItem(AUTH_USER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveAuthSession(token, user) {
+  try {
+    if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
+    if (user) localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function clearAuthSession() {
+  try {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_USER_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export async function apiRequest(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
+  const token = getAuthToken();
   const config = {
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
     ...options,
@@ -140,3 +180,33 @@ export const fetchMonitoringStatus = (limit = 5) =>
 
 export const triggerMonitoringCycle = () =>
   apiRequest("/monitoring/trigger", { method: "POST" });
+
+// Authentication (Citizen & Admin)
+export const registerUser = (payload) =>
+  apiRequest("/auth/register", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
+export const loginUser = (payload) =>
+  apiRequest("/auth/login", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
+export const fetchCurrentUser = () => apiRequest("/auth/me");
+
+// Citizen Flood / SOS Reports
+export const submitFloodReport = (payload) =>
+  apiRequest("/reports", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+
+export const fetchMyReports = () => apiRequest("/reports/my");
+export const fetchAllReports = () => apiRequest("/reports");
+export const updateReportStatus = (reportId, status) =>
+  apiRequest(`/reports/${reportId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  });

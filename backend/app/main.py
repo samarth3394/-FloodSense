@@ -5,10 +5,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
+from app.core.auth import hash_password
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
-from app.db.database import Base, engine
+from app.db.database import Base, SessionLocal, engine
+from app.db.models import User
 from app.services.scheduler_service import start_scheduler, stop_scheduler
 
 settings = get_settings()
@@ -21,6 +23,20 @@ async def lifespan(app: FastAPI):
     """Application startup and shutdown lifecycle."""
     logger.info("Starting %s (%s)", settings.APP_NAME, settings.APP_ENV)
     Base.metadata.create_all(bind=engine)
+    with SessionLocal() as db:
+        admin_exists = db.query(User).filter(User.role == "admin").first()
+        if not admin_exists:
+            db.add(
+                User(
+                    full_name="SDMA Disaster Officer",
+                    email=settings.DEFAULT_ADMIN_EMAIL.strip().lower(),
+                    password_hash=hash_password(settings.DEFAULT_ADMIN_PASSWORD),
+                    role="admin",
+                    is_active=True,
+                )
+            )
+            db.commit()
+            logger.info("Seeded default admin account (%s)", settings.DEFAULT_ADMIN_EMAIL)
     start_scheduler(settings)
     yield
     stop_scheduler()
@@ -41,7 +57,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origins_list,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization"],
     )
 
