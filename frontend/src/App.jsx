@@ -7,6 +7,7 @@ import {
   fetchHealth,
   getAuthToken,
   getStoredUser,
+  saveAuthSession,
 } from "./api/client";
 import { Layout } from "./components/Layout";
 import { AuthPage } from "./pages/AuthPage";
@@ -21,12 +22,39 @@ import { RiskMapPage } from "./pages/RiskMapPage";
 import { SimulationPage } from "./pages/SimulationPage";
 
 const ADMIN_ONLY_PAGES = new Set(["overview", "historical", "simulation", "model"]);
+const ACTIVE_PAGE_KEY = "floodsense_active_page";
+
+function getInitialPage(storedUser) {
+  try {
+    const saved = localStorage.getItem(ACTIVE_PAGE_KEY);
+    if (!saved || saved === "landing" || saved === "auth") {
+      return "landing";
+    }
+    if (!storedUser) {
+      return "landing";
+    }
+    if (ADMIN_ONLY_PAGES.has(saved) && storedUser.role !== "admin") {
+      return "map";
+    }
+    return saved;
+  } catch {
+    return "landing";
+  }
+}
 
 export default function App() {
-  const [activePage, setActivePage] = useState("landing");
+  const [user, setUser] = useState(() => getStoredUser());
+  const [activePage, setActivePage] = useState(() => getInitialPage(getStoredUser()));
   const [selectedStationId, setSelectedStationId] = useState("MH-GOD-01");
   const [health, setHealth] = useState(null);
-  const [user, setUser] = useState(() => getStoredUser());
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ACTIVE_PAGE_KEY, activePage);
+    } catch {
+      // ignore storage errors
+    }
+  }, [activePage]);
 
   useEffect(() => {
     fetchHealth()
@@ -34,16 +62,23 @@ export default function App() {
       .catch(() => setHealth(null));
   }, [activePage]);
 
-  // Verify stored token on startup
+  // Verify stored token on startup without logging out on transient network errors
   useEffect(() => {
-    if (!getAuthToken()) return;
+    const token = getAuthToken();
+    if (!token) return;
     fetchCurrentUser()
       .then((res) => {
-        if (res?.user) setUser(res.user);
+        if (res?.user) {
+          setUser(res.user);
+          saveAuthSession(token, res.user);
+        }
       })
-      .catch(() => {
-        clearAuthSession();
-        setUser(null);
+      .catch((err) => {
+        if (err?.status === 401 || err?.status === 403) {
+          clearAuthSession();
+          setUser(null);
+          setActivePage("landing");
+        }
       });
   }, []);
 
@@ -105,6 +140,7 @@ export default function App() {
         health={health}
         user={user}
         onNavigate={navigateSafely}
+        onLogout={handleLogout}
       />
     );
   }

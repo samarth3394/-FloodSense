@@ -63,7 +63,7 @@ function weatherIcon(code) {
   return "☁";
 }
 
-export function LandingPage({ onNavigate, health, user }) {
+export function LandingPage({ onNavigate, health, user, onLogout }) {
   const [selectedPreviewId, setSelectedPreviewId] = useState("MH-KRI-01");
   const [forecastByStation, setForecastByStation] = useState({});
   const [stationRisks, setStationRisks] = useState({});
@@ -213,7 +213,7 @@ export function LandingPage({ onNavigate, health, user }) {
               </div>
             </div>
 
-            <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-2.5">
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -241,6 +241,15 @@ export function LandingPage({ onNavigate, health, user }) {
                     : "Login / Portal"}
                 </span>
               </button>
+              {user && (
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-rose-300/35 bg-rose-500/15 px-3.5 text-xs font-semibold text-rose-100 backdrop-blur-md hover:bg-rose-500/25 active:scale-95 transition sm:h-9"
+                >
+                  Logout
+                </button>
+              )}
             </div>
           </header>
 
