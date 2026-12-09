@@ -13,13 +13,13 @@ export function StationFilterBar({
     : stations;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.08] p-3.5 backdrop-blur-md">
-      <div className="flex items-center gap-2">
-        <label className="text-xs font-semibold text-white/70">Basin:</label>
+    <div className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-white/[0.08] p-3.5 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="flex w-full min-w-0 flex-col gap-1 sm:w-auto sm:flex-row sm:items-center sm:gap-2">
+        <label className="shrink-0 text-xs font-semibold text-white/70">Basin:</label>
         <select
           value={selectedBasin}
           onChange={(e) => onBasinChange(e.target.value)}
-          className="rounded-xl border border-white/20 bg-[#142319]/90 px-3 py-1.5 text-sm text-white focus:border-emerald-300/60 focus:outline-none"
+          className="w-full min-w-0 max-w-full rounded-xl border border-white/20 bg-[#142319]/90 px-3 py-2 text-sm text-white focus:border-emerald-300/60 focus:outline-none sm:w-auto sm:py-1.5"
         >
           {BASINS.map((b) => (
             <option key={b || "all"} value={b} className="bg-[#142319] text-white">
@@ -30,14 +30,14 @@ export function StationFilterBar({
       </div>
 
       {showStationSelect && (
-        <div className="flex items-center gap-2">
-          <label className="text-xs font-semibold text-white/70">
+        <div className="flex w-full min-w-0 flex-col gap-1 sm:w-auto sm:flex-row sm:items-center sm:gap-2">
+          <label className="shrink-0 text-xs font-semibold text-white/70">
             District / Station:
           </label>
           <select
             value={selectedStationId}
             onChange={(e) => onStationChange(e.target.value)}
-            className="rounded-xl border border-white/20 bg-[#142319]/90 px-3 py-1.5 text-sm text-white focus:border-emerald-300/60 focus:outline-none"
+            className="w-full min-w-0 max-w-full rounded-xl border border-white/20 bg-[#142319]/90 px-3 py-2 text-sm text-white focus:border-emerald-300/60 focus:outline-none sm:w-auto sm:py-1.5"
           >
             <option value="" className="bg-[#142319] text-white">
               Select Station...
