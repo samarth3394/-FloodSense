@@ -1,5 +1,6 @@
 from datetime import date
-from typing import List, Optional
+import time
+from typing import Dict, List, Optional, Tuple
 
 from fastapi import APIRouter, Depends, Query
 
@@ -25,6 +26,8 @@ from app.services.weather_service import (
 )
 
 router = APIRouter(prefix="/weather", tags=["Weather"])
+_LIVE_CACHE: Dict[Tuple[str, int], Tuple[float, List[WeatherRecord]]] = {}
+_LIVE_CACHE_TTL_SECONDS = 1800
 
 
 @router.get(
@@ -138,8 +141,28 @@ async def get_live_station_forecast(
     forecast_days: int = Query(default=5, ge=1, le=16),
     settings: Settings = Depends(get_settings),
 ) -> List[WeatherRecord]:
-    return await fetch_live_station_forecast(
-        station_id=station_id,
-        forecast_days=forecast_days,
-        settings=settings,
-    )
+    cache_key = (station_id.strip().upper(), forecast_days)
+    cached = _LIVE_CACHE.get(cache_key)
+    now = time.monotonic()
+    if cached and (now - cached[0]) < _LIVE_CACHE_TTL_SECONDS:
+        return cached[1]
+
+    try:
+        records = await fetch_live_station_forecast(
+            station_id=station_id,
+            forecast_days=forecast_days,
+            settings=settings,
+        )
+        _LIVE_CACHE[cache_key] = (now, records)
+        return records
+    except Exception:
+        _, stored = query_stored_weather(
+            data_type=WeatherDataType.forecast,
+            station_id=cache_key[0],
+            limit=forecast_days,
+            settings=settings,
+        )
+        if stored:
+            _LIVE_CACHE[cache_key] = (now, stored)
+            return stored
+        raise

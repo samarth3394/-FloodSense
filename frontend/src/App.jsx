@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { App as CapacitorApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
+import { StatusBar, Style } from "@capacitor/status-bar";
 import {
   clearAuthSession,
   fetchCurrentUser,
@@ -80,6 +81,14 @@ export default function App() {
           setActivePage("landing");
         }
       });
+  }, []);
+
+  // Configure Android StatusBar so content never overlaps the system clock/notch
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
+    StatusBar.setBackgroundColor({ color: "#101d14" }).catch(() => {});
+    StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
   }, []);
 
   // Handle Android hardware back button inside Capacitor
