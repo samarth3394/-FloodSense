@@ -31,7 +31,14 @@ class Settings(BaseSettings):
     # Datasets
     DATASETS_RAW_DIR: str = "../datasets/raw"
 
-    # Twilio WhatsApp
+    # Meta WhatsApp Cloud API (Production Recommended)
+    META_WA_PHONE_NUMBER_ID: str = ""
+    META_WA_ACCESS_TOKEN: str = ""
+    META_WA_TEMPLATE_NAME: str = "hello_world"
+    META_WA_TEMPLATE_LANG: str = "en_US"
+    META_WA_GRAPH_VERSION: str = "v21.0"
+
+    # Twilio WhatsApp (Optional Fallback)
     TWILIO_ACCOUNT_SID: str = ""
     TWILIO_AUTH_TOKEN: str = ""
     TWILIO_WHATSAPP_FROM: str = "whatsapp:+14155238886"

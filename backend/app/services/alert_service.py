@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 import logging
 from typing import Any, Dict, List, Optional, Tuple
 
+import httpx
 from sqlalchemy.orm import Session
 from twilio.base.exceptions import TwilioRestException
 from twilio.rest import Client
@@ -25,6 +26,22 @@ def classify_4tier_risk(prob: float) -> str:
     if prob >= 0.35:
         return "Medium"
     return "Low"
+
+
+def _has_meta_whatsapp_credentials(settings: Settings) -> bool:
+    phone_id = (settings.META_WA_PHONE_NUMBER_ID or "").strip()
+    token = (settings.META_WA_ACCESS_TOKEN or "").strip()
+    return bool(phone_id and token and not token.startswith("your_"))
+
+
+def _format_meta_number(number: str) -> str:
+    return (
+        number.strip()
+        .replace("whatsapp:", "")
+        .replace("+", "")
+        .replace(" ", "")
+        .replace("-", "")
+    )
 
 
 def _has_real_twilio_credentials(settings: Settings) -> bool:
@@ -139,7 +156,77 @@ def dispatch_whatsapp_alert(
     twilio_sid: Optional[str] = None
     error_msg: Optional[str] = None
 
-    if twilio_client is not None or _has_real_twilio_credentials(settings):
+    if _has_meta_whatsapp_credentials(settings):
+        try:
+            url = (
+                f"https://graph.facebook.com/{settings.META_WA_GRAPH_VERSION}/"
+                f"{settings.META_WA_PHONE_NUMBER_ID.strip()}/messages"
+            )
+            tpl_name = (settings.META_WA_TEMPLATE_NAME or "hello_world").strip()
+            tpl_lang = (settings.META_WA_TEMPLATE_LANG or "en_US").strip()
+            template_obj: Dict[str, Any] = {
+                "name": tpl_name,
+                "language": {"code": tpl_lang},
+            }
+            if tpl_name != "hello_world":
+                template_obj["components"] = [
+                    {
+                        "type": "body",
+                        "parameters": [
+                            {"type": "text", "text": f"{station_name} ({station_id})"},
+                            {"type": "text", "text": risk_level},
+                            {"type": "text", "text": f"{probability * 100:.1f}%"},
+                            {"type": "text", "text": horizon},
+                        ],
+                    }
+                ]
+            payload = {
+                "messaging_product": "whatsapp",
+                "to": _format_meta_number(subscription.whatsapp_number),
+                "type": "template",
+                "template": template_obj,
+            }
+            resp = httpx.post(
+                url,
+                headers={
+                    "Authorization": f"Bearer {settings.META_WA_ACCESS_TOKEN.strip()}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=15.0,
+            )
+            resp_json = resp.json() if resp.content else {}
+            if resp.is_success:
+                status_val = "sent"
+                twilio_sid = (resp_json.get("messages") or [{}])[0].get("id")
+                logger.info(
+                    "Sent Meta WhatsApp alert id=%s to=%s station=%s",
+                    twilio_sid,
+                    subscription.whatsapp_number,
+                    station_id,
+                )
+            else:
+                status_val = "failed"
+                error_msg = (
+                    resp_json.get("error", {}).get("message")
+                    or f"Meta HTTP {resp.status_code}"
+                )
+                logger.error(
+                    "Failed Meta WhatsApp delivery to=%s station=%s: %s",
+                    subscription.whatsapp_number,
+                    station_id,
+                    error_msg,
+                )
+        except Exception as exc:
+            status_val = "failed"
+            error_msg = str(exc)
+            logger.error(
+                "Failed Meta WhatsApp delivery to=%s station=%s: %s",
+                subscription.whatsapp_number,
+                station_id,
+                error_msg,
+            )
+    elif twilio_client is not None or _has_real_twilio_credentials(settings):
         try:
             client = twilio_client or Client(
                 settings.TWILIO_ACCOUNT_SID, settings.TWILIO_AUTH_TOKEN

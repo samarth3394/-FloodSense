@@ -157,10 +157,10 @@ export function OverviewPage({ onSelectStationPage }) {
       >
         <div>
           <p className="text-sm font-semibold text-white">
-            Test Twilio WhatsApp Alert
+            Test WhatsApp Alert (Meta Cloud API)
           </p>
           <p className="text-xs text-white/65">
-            Make sure the phone sent <code className="text-emerald-200">join twilio-trial</code> to your Twilio Sandbox in the last 72h.
+            Uses Meta WhatsApp Cloud API when configured (falls back to Twilio if set).
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">

@@ -11,6 +11,14 @@ services:
         value: production
       - key: DEBUG
         value: "false"
+      - key: META_WA_PHONE_NUMBER_ID
+        sync: false
+      - key: META_WA_ACCESS_TOKEN
+        sync: false
+      - key: META_WA_TEMPLATE_NAME
+        value: hello_world
+      - key: META_WA_TEMPLATE_LANG
+        value: en_US
       - key: TWILIO_ACCOUNT_SID
         sync: false
       - key: TWILIO_AUTH_TOKEN
