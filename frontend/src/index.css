@@ -3,6 +3,7 @@
 @layer base {
   html,
   body {
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 

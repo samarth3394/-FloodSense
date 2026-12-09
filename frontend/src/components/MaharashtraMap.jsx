@@ -42,7 +42,7 @@ export function MaharashtraMap({
   onSelectStation,
   heightClass = "h-[540px]",
 }) {
-  const [basemap, setBasemap] = useState("clean");
+  const [basemap, setBasemap] = useState("satellite");
   const activeTile = BASEMAPS[basemap];
 
   // Group station coordinates by basin to draw subtle river-corridor lines
