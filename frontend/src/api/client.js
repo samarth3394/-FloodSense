@@ -173,6 +173,11 @@ export const unsubscribeFromAlerts = (payload) =>
 export const fetchSubscriptions = () => apiRequest("/alerts/subscriptions");
 export const fetchAlertHistory = (stationId = "", limit = 20) =>
   apiRequest(`/alerts/history${toQueryString({ station_id: stationId, limit })}`);
+export const sendTestWhatsAppAlert = (payload) =>
+  apiRequest("/alerts/test", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 
 // Automatic Monitoring
 export const fetchMonitoringStatus = (limit = 5) =>

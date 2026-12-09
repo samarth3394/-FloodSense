@@ -13,7 +13,11 @@ from app.schemas.alerts import (
     AlertSubscriptionOut,
     UnsubscribeRequest,
 )
-from app.services.alert_service import evaluate_and_dispatch_alerts
+from pydantic import BaseModel, Field
+from app.services.alert_service import (
+    dispatch_whatsapp_alert,
+    evaluate_and_dispatch_alerts,
+)
 from app.services.station_registry import get_station_by_id
 
 router = APIRouter(prefix="/alerts", tags=["Alert Subscription"])
@@ -155,3 +159,55 @@ def trigger_alert_evaluation(
     settings: Settings = Depends(get_settings),
 ) -> Dict[str, Any]:
     return evaluate_and_dispatch_alerts(db=db, settings=settings)
+
+
+class TestWhatsAppRequest(BaseModel):
+    whatsapp_number: str = Field(..., min_length=8, max_length=32)
+    station_id: str = Field(default="MH-GOD-01", max_length=20)
+
+
+@router.post(
+    "/test",
+    summary="Send Test WhatsApp Alert (Admin)",
+    description="Dispatch a test FloodSense WhatsApp alert to verify Twilio Sandbox connectivity.",
+)
+def send_test_whatsapp_alert(
+    payload: TestWhatsAppRequest,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    _: User = Depends(require_admin),
+) -> Dict[str, Any]:
+    cleaned = payload.whatsapp_number.strip().replace("whatsapp:", "").replace(" ", "")
+    normalized = cleaned if cleaned.startswith("+") else f"+{cleaned}"
+    st_id = payload.station_id.strip().upper()
+    station = get_station_by_id(st_id)
+    station_name = station.name if station else st_id
+    basin = station.basin if station else "Godavari"
+
+    temp_sub = AlertSubscription(
+        id=0,
+        subscriber_name="FloodSense Test",
+        whatsapp_number=normalized,
+        station_id=st_id,
+        basin=basin,
+        risk_threshold=0.5,
+        is_active=True,
+    )
+    record = dispatch_whatsapp_alert(
+        db=db,
+        subscription=temp_sub,
+        station_id=st_id,
+        station_name=station_name,
+        basin=basin,
+        horizon="24h",
+        probability=0.82,
+        risk_level="High",
+        settings=settings,
+    )
+    return {
+        "status": record.status,
+        "to": normalized,
+        "twilio_sid": record.twilio_sid,
+        "error_message": record.error_message,
+        "message_body": record.message_body,
+    }

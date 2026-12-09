@@ -4,6 +4,7 @@ import {
   fetchDistrictRisks,
   fetchMonitoringStatus,
   fetchStations,
+  sendTestWhatsAppAlert,
   triggerMonitoringCycle,
 } from "../api/client";
 import { ErrorAlert } from "../components/ErrorAlert";
@@ -23,6 +24,9 @@ export function OverviewPage({ onSelectStationPage }) {
   const [collectMsg, setCollectMsg] = useState(null);
   const [monitoring, setMonitoring] = useState(null);
   const [triggeringMonitor, setTriggeringMonitor] = useState(false);
+  const [testWaNumber, setTestWaNumber] = useState("+919511798326");
+  const [sendingTestWa, setSendingTestWa] = useState(false);
+  const [testWaResult, setTestWaResult] = useState(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -87,6 +91,23 @@ export function OverviewPage({ onSelectStationPage }) {
     }
   }
 
+  async function handleSendTestWhatsApp(e) {
+    e.preventDefault();
+    setSendingTestWa(true);
+    setTestWaResult(null);
+    try {
+      const res = await sendTestWhatsAppAlert({
+        whatsapp_number: testWaNumber,
+        station_id: stations[0]?.station_id || "MH-GOD-01",
+      });
+      setTestWaResult(res);
+    } catch (err) {
+      setTestWaResult({ status: "failed", error_message: err?.message });
+    } finally {
+      setSendingTestWa(false);
+    }
+  }
+
   const districts = riskData?.districts || [];
   const severeOrHigh = districts.filter((d) => {
     const maxProb = Math.max(d.prob_24h, d.prob_48h, d.prob_72h);
@@ -126,6 +147,52 @@ export function OverviewPage({ onSelectStationPage }) {
       {collectMsg && (
         <div className="rounded-2xl border border-emerald-300/30 bg-emerald-400/15 px-4 py-3 text-sm text-emerald-100 backdrop-blur-md">
           {collectMsg}
+        </div>
+      )}
+
+      {/* Admin Test WhatsApp Alert Card */}
+      <form
+        onSubmit={handleSendTestWhatsApp}
+        className="flex flex-col gap-3 rounded-2xl border border-emerald-300/25 bg-white/[0.06] p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <p className="text-sm font-semibold text-white">
+            Test Twilio WhatsApp Alert
+          </p>
+          <p className="text-xs text-white/65">
+            Make sure the phone sent <code className="text-emerald-200">join twilio-trial</code> to your Twilio Sandbox in the last 72h.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <input
+            type="tel"
+            required
+            placeholder="+919511798326"
+            value={testWaNumber}
+            onChange={(e) => setTestWaNumber(e.target.value)}
+            className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-white/40 focus:border-emerald-300/60 focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={sendingTestWa}
+            className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50 transition"
+          >
+            {sendingTestWa ? "Sending..." : "Send Test WhatsApp"}
+          </button>
+        </div>
+      </form>
+
+      {testWaResult && (
+        <div
+          className={`rounded-2xl border px-4 py-3 text-xs ${
+            testWaResult.status === "sent"
+              ? "border-emerald-300/35 bg-emerald-400/15 text-emerald-100"
+              : "border-rose-400/35 bg-rose-500/15 text-rose-200"
+          }`}
+        >
+          {testWaResult.status === "sent"
+            ? `WhatsApp alert sent to ${testWaResult.to} (SID: ${testWaResult.twilio_sid})`
+            : `WhatsApp ${testWaResult.status}: ${testWaResult.error_message || "Check Twilio Sandbox join status"}`}
         </div>
       )}
 
