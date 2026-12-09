@@ -157,7 +157,7 @@ async def get_live_station_forecast(
         return records
     except Exception:
         _, stored = query_stored_weather(
-            data_type=WeatherDataType.forecast,
+            data_type="forecast",
             station_id=cache_key[0],
             limit=forecast_days,
             settings=settings,
