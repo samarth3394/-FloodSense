@@ -121,8 +121,10 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
           }));
         }
       });
-      setStationWeather(weatherMap);
-      setForecastByStation(fcMap);
+      if (Object.keys(weatherMap).length > 0) {
+        setStationWeather(weatherMap);
+        setForecastByStation(fcMap);
+      }
 
       if (risksRes?.districts) {
         const rMap = {};
@@ -131,10 +133,22 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
         });
         setStationRisks(rMap);
       }
+
+      return Object.keys(weatherMap).length > 0 && Boolean(risksRes?.districts?.length);
     }
-    loadPreviewData();
+
+    let retryTimer;
+    async function loadWithRetry(attempt = 0) {
+      const ok = await loadPreviewData();
+      if (!ok && active && attempt < 6) {
+        retryTimer = setTimeout(() => loadWithRetry(attempt + 1), 6000);
+      }
+    }
+
+    loadWithRetry(0);
     return () => {
       active = false;
+      if (retryTimer) clearTimeout(retryTimer);
     };
   }, []);
 
