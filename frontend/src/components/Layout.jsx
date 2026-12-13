@@ -1,5 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchDistrictRisks, fetchStations } from "../api/client";
+import {
+  requestFloodNotificationPermission,
+  sendFloodLocalNotification,
+} from "../utils/notifications";
 import { formatPct, getRiskCategory } from "../utils/risk";
 import { MonsoonBackdrop } from "./MonsoonBackdrop";
 import { RiskBadge } from "./RiskBadge";
@@ -56,6 +60,11 @@ export function Layout({
   // Notification state
   const [notifOpen, setNotifOpen] = useState(false);
   const [riskAlerts, setRiskAlerts] = useState([]);
+  const notifiedOnceRef = useRef(false);
+
+  useEffect(() => {
+    requestFloodNotificationPermission();
+  }, []);
 
   useEffect(() => {
     fetchStations().then(setStations).catch(() => {});
@@ -69,6 +78,14 @@ export function Layout({
           .filter((d) => d.category !== "Low" && d.category !== "Unknown")
           .sort((a, b) => b.peakProb - a.peakProb);
         setRiskAlerts(elevated);
+        if (elevated.length > 0 && !notifiedOnceRef.current) {
+          notifiedOnceRef.current = true;
+          const top = elevated[0];
+          sendFloodLocalNotification({
+            title: `FloodSense Alert: ${elevated.length} District(s) Elevated`,
+            body: `${top.station_name} (${top.station_id}) at ${top.category} risk (${formatPct(top.peakProb)}).`,
+          });
+        }
       })
       .catch(() => setRiskAlerts([]));
   }, [activePage]);
@@ -420,6 +437,22 @@ export function Layout({
                       All 36 stations are currently at Low risk. No active alerts.
                     </p>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sendFloodLocalNotification({
+                        title: "FloodSense Test Alert",
+                        body:
+                          riskAlerts.length > 0
+                            ? `${riskAlerts[0].station_name} is at ${riskAlerts[0].category} risk (${formatPct(riskAlerts[0].peakProb)}).`
+                            : "System active: All 36 Maharashtra stations are currently Low risk.",
+                      });
+                    }}
+                    className="mt-2 w-full rounded-xl border border-emerald-300/35 bg-emerald-400/15 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-400/25 active:scale-95 transition"
+                  >
+                    Test Mobile Notification
+                  </button>
                 </div>
               )}
             </div>
