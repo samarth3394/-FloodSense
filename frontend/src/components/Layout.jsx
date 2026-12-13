@@ -109,33 +109,61 @@ export function Layout({
       <MonsoonBackdrop />
 
       <div className="relative z-10 flex min-h-screen w-full flex-col overflow-x-hidden lg:flex-row">
-        {/* Mobile Header */}
-        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-white/15 bg-[#101d14]/90 px-4 py-3 backdrop-blur-xl lg:hidden">
-          <button
-            type="button"
-            onClick={() => onNavigate("landing")}
-            className="flex items-center gap-2.5 text-left"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-xs">
-              FS
-            </span>
-            <div>
-              <span className="block text-sm font-bold leading-tight text-white">
-                FloodSense
+        {/* Native Mobile App Header */}
+        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-emerald-400/15 bg-[#0B1810]/95 px-4 py-3 backdrop-blur-xl lg:hidden">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Toggle Menu"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10 text-base font-bold text-emerald-200 active:scale-95 transition"
+            >
+              {mobileOpen ? "✕" : "☰"}
+            </button>
+            <div className="min-w-0">
+              <span className="block truncate text-sm font-bold leading-tight text-white">
+                {navItems.find((i) => i.id === activePage)?.label || "FloodSense"}
               </span>
-              <span className="block text-[10px] text-white/60">
-                Tap for Home
+              <span className="block text-[11px] text-emerald-300/80">
+                {isAdmin ? "SDMA Officer" : "Citizen Portal"}
               </span>
             </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white active:scale-95 transition"
-          >
-            <span>{mobileOpen ? "✕" : "☰"}</span>
-            <span>{mobileOpen ? "Close" : "Menu"}</span>
-          </button>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchOpen((prev) => !prev);
+                setNotifOpen(false);
+              }}
+              aria-label="Search Stations"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/85 active:scale-95 transition"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setNotifOpen((prev) => !prev);
+                setSearchOpen(false);
+              }}
+              aria-label="Risk Notifications"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/85 active:scale-95 transition"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
+              </svg>
+              {riskAlerts.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+                  {riskAlerts.length}
+                </span>
+              )}
+            </button>
+          </div>
         </header>
 
         {/* Compact Icon-Only Frosted Glass Rail (Desktop) + Clean Vertical Drawer (Mobile) */}
@@ -266,8 +294,8 @@ export function Layout({
         </aside>
 
         {/* Main Content Scrolling Smoothly Over Fixed Image */}
-        <main className="flex-1 bg-[#112016]/65 p-4 pb-24 sm:p-6 lg:p-8 lg:pb-8 backdrop-blur-md">
-          {/* Top-right Search & Risk Notification Bar */}
+        <main className="flex-1 bg-[#0A160F]/85 p-4 pb-24 sm:p-6 lg:bg-[#112016]/65 lg:p-8 lg:pb-8 backdrop-blur-md">
+          {/* Top-right Search & Risk Notification Bar (Desktop; Mobile uses Header) */}
           <div className="relative mx-auto mb-5 flex max-w-7xl items-center justify-end gap-2.5">
             {/* Search Button + Popover */}
             <div className="relative">
@@ -278,7 +306,7 @@ export function Layout({
                   setSearchOpen((prev) => !prev);
                   setNotifOpen(false);
                 }}
-                className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition ${
+                className={`hidden lg:flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition ${
                   searchOpen
                     ? "border-emerald-300/50 bg-emerald-400/25 text-white"
                     : "border-white/20 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
@@ -339,7 +367,7 @@ export function Layout({
                   setNotifOpen((prev) => !prev);
                   setSearchOpen(false);
                 }}
-                className={`relative flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition ${
+                className={`hidden lg:flex relative h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition ${
                   notifOpen
                     ? "border-emerald-300/50 bg-emerald-400/25 text-white"
                     : "border-white/20 bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"

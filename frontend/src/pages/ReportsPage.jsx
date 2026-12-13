@@ -104,6 +104,20 @@ export function ReportsPage({ user }) {
       </div>
 
       {!isAdmin && (
+        <div className="flex items-center gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/15 p-3.5 backdrop-blur-md">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500 text-xs font-extrabold text-white shadow-sm">
+            SOS
+          </span>
+          <div>
+            <p className="text-sm font-bold text-white">Emergency SOS</p>
+            <p className="text-xs text-rose-100/80">
+              Send your location & flood severity directly to the SDMA help center
+            </p>
+          </div>
+        </div>
+      )}
+
+      {!isAdmin && (
         <form
           onSubmit={handleSubmit}
           className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-md space-y-4"

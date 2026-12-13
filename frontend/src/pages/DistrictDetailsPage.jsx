@@ -145,26 +145,27 @@ export function DistrictDetailsPage({ initialStationId }) {
           ) : (
             risk && (
               <div className="space-y-3">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
                   {[
-                    { label: "24-Hour Horizon", prob: risk.prob_24h },
-                    { label: "48-Hour Horizon", prob: risk.prob_48h },
-                    { label: "72-Hour Horizon", prob: risk.prob_72h },
+                    { label: "24-Hour Horizon", short: "24h", prob: risk.prob_24h },
+                    { label: "48-Hour Horizon", short: "48h", prob: risk.prob_48h },
+                    { label: "72-Hour Horizon", short: "72h", prob: risk.prob_72h },
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md"
+                      className="rounded-2xl border border-emerald-300/20 bg-[#102418]/80 p-3 sm:p-5 backdrop-blur-md"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                          {item.label}
+                      <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-white/65">
+                          <span className="sm:hidden">{item.short}</span>
+                          <span className="hidden sm:inline">{item.label}</span>
                         </span>
                         <RiskBadge probability={item.prob} />
                       </div>
-                      <p className="mt-3 text-3xl font-bold text-white">
+                      <p className="mt-2 text-xl font-bold text-white sm:mt-3 sm:text-3xl">
                         {formatPct(item.prob)}
                       </p>
-                      <p className="mt-1 text-xs text-white/65">
+                      <p className="mt-1 hidden text-xs text-white/65 sm:block">
                         As of {risk.as_of_date} • {risk.station_name}
                       </p>
                     </div>
