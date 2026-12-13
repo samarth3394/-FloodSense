@@ -59,6 +59,7 @@ export function clearAuthSession() {
 export async function apiRequest(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
   const token = getAuthToken();
+  const method = (options.method || "GET").toUpperCase();
   const config = {
     headers: {
       "Content-Type": "application/json",
@@ -68,10 +69,33 @@ export async function apiRequest(endpoint, options = {}) {
     ...options,
   };
 
+  const maxAttempts = method === "GET" ? 3 : 1;
   let response;
-  try {
-    response = await fetch(url, config);
-  } catch (networkErr) {
+  let lastNetworkErr = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      response = await fetch(url, config);
+      if (
+        method === "GET" &&
+        [502, 503, 504].includes(response.status) &&
+        attempt < maxAttempts
+      ) {
+        await new Promise((r) => setTimeout(r, 3000));
+        continue;
+      }
+      lastNetworkErr = null;
+      break;
+    } catch (networkErr) {
+      lastNetworkErr = networkErr;
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 3000));
+        continue;
+      }
+    }
+  }
+
+  if (lastNetworkErr || !response) {
     const isMobileLocalhost =
       Capacitor.isNativePlatform() && API_BASE_URL.includes("localhost");
     throw new ApiError(
@@ -80,7 +104,7 @@ export async function apiRequest(endpoint, options = {}) {
         : "Cannot reach FloodSense FastAPI backend. Ensure the server is running on port 8000.",
       0,
       "NETWORK_ERROR",
-      networkErr?.message || null
+      lastNetworkErr?.message || null
     );
   }
 
