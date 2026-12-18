@@ -1,11 +1,57 @@
+import asyncio
 import logging
 from typing import Any, Dict, Optional
 
+import httpx
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.core.config import get_settings
+
 logger = logging.getLogger("floodsense.exceptions")
+
+
+def _build_brexal_payload(error_message: str, path: str = "/") -> Dict[str, str]:
+    settings = get_settings()
+    return {
+        "level": "ERROR",
+        "message": error_message,
+        "url": path,
+        "environment": settings.APP_ENV,
+    }
+
+
+def report_error_to_brexal(error_message: str, path: str = "/") -> None:
+    """Report an error synchronously to the Brexal/Nexvora ingest endpoint."""
+    settings = get_settings()
+    if not settings.NEXVORA_ENABLED or not settings.NEXVORA_API_KEY:
+        return
+    try:
+        httpx.post(
+            settings.NEXVORA_INGEST_URL,
+            headers={"X-Nexvora-Key": settings.NEXVORA_API_KEY},
+            json=_build_brexal_payload(error_message, path),
+            timeout=3.0,
+        )
+    except Exception as exc:
+        logger.debug("Failed to report error to Brexal/Nexvora: %s", exc)
+
+
+async def report_error_to_brexal_async(error_message: str, path: str = "/") -> None:
+    """Report an error asynchronously to the Brexal/Nexvora ingest endpoint."""
+    settings = get_settings()
+    if not settings.NEXVORA_ENABLED or not settings.NEXVORA_API_KEY:
+        return
+    try:
+        async with httpx.AsyncClient(timeout=3.0) as client:
+            await client.post(
+                settings.NEXVORA_INGEST_URL,
+                headers={"X-Nexvora-Key": settings.NEXVORA_API_KEY},
+                json=_build_brexal_payload(error_message, path),
+            )
+    except Exception as exc:
+        logger.debug("Failed to report error to Brexal/Nexvora: %s", exc)
 
 
 class FloodSenseException(Exception):
@@ -99,6 +145,13 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request, exc: FloodSenseException
     ) -> JSONResponse:
         logger.warning("FloodSenseException [%s]: %s", exc.error_code, exc.message)
+        if exc.status_code >= status.HTTP_500_INTERNAL_SERVER_ERROR:
+            asyncio.create_task(
+                report_error_to_brexal_async(
+                    f"[{exc.error_code}] {exc.message}",
+                    str(request.url.path),
+                )
+            )
         return JSONResponse(
             status_code=exc.status_code,
             content=_error_payload(
@@ -129,6 +182,12 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request, exc: Exception
     ) -> JSONResponse:
         logger.exception("Unhandled exception on %s", request.url.path, exc_info=exc)
+        asyncio.create_task(
+            report_error_to_brexal_async(
+                f"{type(exc).__name__}: {exc}",
+                str(request.url.path),
+            )
+        )
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             content=_error_payload(

@@ -60,6 +60,11 @@ class Settings(BaseSettings):
     GRU_CONFIG_PATH: str = "../ml/models/preprocessing_config.json"
     GRU_METRICS_PATH: str = "../ml/models/evaluation_metrics.json"
 
+    # Brexal / Nexvora Error Monitoring SDK
+    NEXVORA_ENABLED: bool = True
+    NEXVORA_INGEST_URL: str = "http://localhost:5000/api/ingest/error"
+    NEXVORA_API_KEY: str = "nv_dev_f87ae91d21254bb694e26bdc"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
