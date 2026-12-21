@@ -3,7 +3,6 @@ from typing import Dict, List, Literal, Optional
 
 BasinName = Literal["Godavari", "Krishna", "Konkan"]
 
-
 @dataclass(frozen=True)
 class WeatherStation:
     """Represents a weather monitoring station in Maharashtra."""
@@ -14,10 +13,7 @@ class WeatherStation:
     longitude: float
     basin: BasinName
 
-
-# 36 weather stations across Maharashtra's 3 major flood-prone river basins (12 per basin)
 MAHARASHTRA_STATIONS: List[WeatherStation] = [
-    # --- Godavari Basin (12 stations) ---
     WeatherStation("MH-GOD-01", "Nashik", 19.9975, 73.7898, "Godavari"),
     WeatherStation("MH-GOD-02", "Trimbakeshwar", 19.9322, 73.5306, "Godavari"),
     WeatherStation("MH-GOD-03", "Igatpuri", 19.6967, 73.5625, "Godavari"),
@@ -31,7 +27,6 @@ MAHARASHTRA_STATIONS: List[WeatherStation] = [
     WeatherStation("MH-GOD-11", "Hingoli", 19.7174, 77.1494, "Godavari"),
     WeatherStation("MH-GOD-12", "Gadchiroli", 20.1809, 80.0015, "Godavari"),
 
-    # --- Krishna Basin (12 stations) ---
     WeatherStation("MH-KRI-01", "Mahabaleshwar", 17.9307, 73.6477, "Krishna"),
     WeatherStation("MH-KRI-02", "Satara", 17.6805, 74.0183, "Krishna"),
     WeatherStation("MH-KRI-03", "Karad", 17.2893, 74.1817, "Krishna"),
@@ -45,7 +40,6 @@ MAHARASHTRA_STATIONS: List[WeatherStation] = [
     WeatherStation("MH-KRI-11", "Pandharpur", 17.6790, 75.3247, "Krishna"),
     WeatherStation("MH-KRI-12", "Dharashiv", 18.1860, 76.0419, "Krishna"),
 
-    # --- Konkan Basin (12 stations) ---
     WeatherStation("MH-KON-01", "Mumbai Colaba", 18.9067, 72.8147, "Konkan"),
     WeatherStation("MH-KON-02", "Thane", 19.2183, 72.9781, "Konkan"),
     WeatherStation("MH-KON-03", "Kalyan", 19.2403, 73.1305, "Konkan"),
@@ -64,16 +58,13 @@ _STATION_INDEX: Dict[str, WeatherStation] = {
     station.station_id: station for station in MAHARASHTRA_STATIONS
 }
 
-
 def get_all_stations() -> List[WeatherStation]:
     """Return all 36 registered Maharashtra weather stations."""
     return list(MAHARASHTRA_STATIONS)
 
-
 def get_stations_by_basin(basin: BasinName) -> List[WeatherStation]:
     """Return all stations belonging to a specific river basin."""
     return [s for s in MAHARASHTRA_STATIONS if s.basin == basin]
-
 
 def get_station_by_id(station_id: str) -> Optional[WeatherStation]:
     """Look up a single station by its ID (case-insensitive)."""

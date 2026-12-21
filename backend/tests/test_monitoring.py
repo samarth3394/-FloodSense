@@ -18,19 +18,18 @@ for p in (str(_BACKEND_DIR), str(_REPO_ROOT)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from app.api.v1.routes import alerts as alerts_routes  # noqa: E402
-from app.api.v1.routes import monitoring as monitoring_routes  # noqa: E402
-from app.core.config import Settings  # noqa: E402
-from app.db.database import Base  # noqa: E402
-from app.db.models import DistrictRiskRecord  # noqa: E402
-from app.schemas.alerts import AlertSubscriptionCreate  # noqa: E402
-from app.services import scheduler_service  # noqa: E402
-from app.services.scheduler_service import (  # noqa: E402
+from app.api.v1.routes import alerts as alerts_routes
+from app.api.v1.routes import monitoring as monitoring_routes
+from app.core.config import Settings
+from app.db.database import Base
+from app.db.models import DistrictRiskRecord
+from app.schemas.alerts import AlertSubscriptionCreate
+from app.services import scheduler_service
+from app.services.scheduler_service import (
     _MONITOR_LOCK,
     _update_district_risk_records,
     run_monitoring_cycle,
 )
-
 
 def _sample_weather_df() -> pd.DataFrame:
     dates = pd.date_range("2024-07-01", periods=10, freq="D")
@@ -54,7 +53,6 @@ def _sample_weather_df() -> pd.DataFrame:
             for i, dt in enumerate(dates)
         ]
     )
-
 
 class TestAutomaticMonitoring(unittest.TestCase):
     def setUp(self) -> None:
@@ -189,7 +187,6 @@ class TestAutomaticMonitoring(unittest.TestCase):
             self.assertEqual(res["status"], "failed")
             self.assertEqual(res["attempts"], 2)
             self.assertEqual(mocked.call_count, 2)
-
 
 if __name__ == "__main__":
     unittest.main()

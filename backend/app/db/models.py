@@ -4,7 +4,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.database import Base
 
-
 class AlertSubscription(Base):
     """WhatsApp alert subscription for a Maharashtra station or river basin."""
 
@@ -23,7 +22,6 @@ class AlertSubscription(Base):
         nullable=False,
     )
 
-
 class AlertHistory(Base):
     """Audit log of dispatched, sandbox-logged, or failed WhatsApp alerts."""
 
@@ -40,7 +38,7 @@ class AlertHistory(Base):
     message_body: Mapped[str] = mapped_column(Text, nullable=False)
     status: Mapped[str] = mapped_column(
         String(24), nullable=False, index=True
-    )  # sent | failed | sandbox_logged
+    )
     twilio_sid: Mapped[str | None] = mapped_column(String(64), nullable=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
@@ -49,7 +47,6 @@ class AlertHistory(Base):
         nullable=False,
         index=True,
     )
-
 
 class DistrictRiskRecord(Base):
     """Latest persisted district/station flood-proxy risk record and previous level."""
@@ -76,7 +73,6 @@ class DistrictRiskRecord(Base):
         nullable=False,
     )
 
-
 class ScheduledJobRun(Base):
     """Execution audit log for APScheduler background monitoring jobs."""
 
@@ -86,7 +82,7 @@ class ScheduledJobRun(Base):
     job_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     status: Mapped[str] = mapped_column(
         String(32), nullable=False, index=True
-    )  # running | success | failed | skipped_concurrent
+    )
     attempts: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     weather_records_fetched: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     validated_rows: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -100,7 +96,6 @@ class ScheduledJobRun(Base):
         nullable=False,
     )
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-
 
 class User(Base):
     """Registered citizen user or disaster-management admin account."""
@@ -120,7 +115,6 @@ class User(Base):
         default=lambda: datetime.now(timezone.utc),
         nullable=False,
     )
-
 
 class FloodReport(Base):
     """Citizen waterlogging / flood SOS report reviewed by admin officers."""

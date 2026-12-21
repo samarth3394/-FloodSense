@@ -11,7 +11,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from ml.preprocessing import (  # noqa: E402
+from ml.preprocessing import (
     assign_proxy_flood_labels,
     engineer_weather_features,
     handle_missing_values,
@@ -19,8 +19,7 @@ from ml.preprocessing import (  # noqa: E402
     remove_duplicates,
     validate_and_clean_weather,
 )
-from ml.training.train_gru import train_and_evaluate_gru  # noqa: E402
-
+from ml.training.train_gru import train_and_evaluate_gru
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train FloodSense PyTorch GRU model.")
@@ -51,7 +50,6 @@ def main() -> None:
         max_epochs=args.epochs,
     )
     print("Training complete:", result["artifacts"])
-
 
 if __name__ == "__main__":
     main()

@@ -100,7 +100,6 @@ export function RiskMapPage({ onSelectStationPage }) {
         />
       )}
 
-      {/* Legend */}
       <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.08] px-4 py-3 text-xs text-white/85 backdrop-blur-md">
         <span className="font-semibold text-white/60">Risk Legend:</span>
         {["Low", "Medium", "High", "Severe", "Unknown"].map((tier) => (

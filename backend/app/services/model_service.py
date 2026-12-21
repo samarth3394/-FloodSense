@@ -16,15 +16,13 @@ from app.services.station_registry import (
     get_stations_by_basin,
 )
 
-# Ensure repository root is on sys.path for `ml.*` imports
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from ml.inference.prediction import FloodPredictor  # noqa: E402
+from ml.inference.prediction import FloodPredictor
 
 logger = logging.getLogger("floodsense.model_service")
-
 
 def _resolve_backend_path(raw_path: str) -> Path:
     p = Path(raw_path)
@@ -32,7 +30,6 @@ def _resolve_backend_path(raw_path: str) -> Path:
         return p
     backend_root = Path(__file__).resolve().parents[2]
     return (backend_root / p).resolve()
-
 
 class ModelService:
     """Manages loading and inference for the trained PyTorch FloodSenseGRU model."""
@@ -103,7 +100,6 @@ class ModelService:
         df = pd.concat(frames, ignore_index=True)
         df["date"] = pd.to_datetime(df["date"], errors="coerce")
         df = df.dropna(subset=["station_id", "date"])
-        # Prefer latest fetched record per (station_id, date)
         if "fetched_at" in df.columns:
             df = df.sort_values(["station_id", "date", "fetched_at"])
         else:
@@ -266,16 +262,13 @@ class ModelService:
         with self.metrics_path.open("r", encoding="utf-8") as f:
             return json.load(f)
 
-
 _MODEL_SERVICE_INSTANCE: Optional[ModelService] = None
-
 
 def get_model_service(settings: Optional[Settings] = None) -> ModelService:
     global _MODEL_SERVICE_INSTANCE
     if _MODEL_SERVICE_INSTANCE is None:
         _MODEL_SERVICE_INSTANCE = ModelService(settings or get_settings())
     return _MODEL_SERVICE_INSTANCE
-
 
 def reset_model_service() -> None:
     """Reset singleton (useful in tests)."""

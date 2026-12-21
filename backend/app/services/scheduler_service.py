@@ -23,8 +23,8 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from ml.preprocessing.cleaner import handle_missing_values, validate_and_clean_weather  # noqa: E402
-from ml.preprocessing.features import engineer_weather_features  # noqa: E402
+from ml.preprocessing.cleaner import handle_missing_values, validate_and_clean_weather
+from ml.preprocessing.features import engineer_weather_features
 
 logger = logging.getLogger("floodsense.scheduler")
 
@@ -33,7 +33,6 @@ _MONITOR_LOCK = threading.Lock()
 _JOB_ID = "floodsense_monitoring_cycle"
 _RISK_RANK = {"Low": 0, "Medium": 1, "High": 2, "Severe": 3}
 
-
 def _highest_4tier_risk(pred: Dict[str, Any]) -> str:
     peak_prob = max(
         float(pred["prob_24h"]),
@@ -41,7 +40,6 @@ def _highest_4tier_risk(pred: Dict[str, Any]) -> str:
         float(pred["prob_72h"]),
     )
     return classify_4tier_risk(peak_prob)
-
 
 def _update_district_risk_records(
     db: Session,
@@ -111,7 +109,6 @@ def _update_district_risk_records(
     db.commit()
     return escalations
 
-
 async def _execute_pipeline_once(
     db: Session,
     cfg: Settings,
@@ -124,13 +121,11 @@ async def _execute_pipeline_once(
         weather_summary = await collect_forecast_weather(forecast_days=7, settings=cfg)
         records_fetched = weather_summary.records_fetched
 
-    # Validate & run preprocessing pipeline on combined weather data
     combined_df = model_svc._load_combined_weather_df()
     cleaned_df = handle_missing_values(validate_and_clean_weather(combined_df))
     featured_df = engineer_weather_features(cleaned_df)
     validated_rows = len(featured_df)
 
-    # Generate GRU predictions if model is loaded
     predictions_generated = 0
     risk_escalations = 0
     if model_svc.is_loaded():
@@ -139,7 +134,6 @@ async def _execute_pipeline_once(
         predictions_generated = len(preds)
         risk_escalations = _update_district_risk_records(db, preds)
 
-    # Trigger WhatsApp alert evaluation
     alert_summary = evaluate_and_dispatch_alerts(
         db=db, settings=cfg, model_service=model_svc
     )
@@ -157,7 +151,6 @@ async def _execute_pipeline_once(
         "alert_summary": alert_summary,
     }
 
-
 async def run_monitoring_cycle(
     settings: Optional[Settings] = None,
     model_service: Optional[ModelService] = None,
@@ -168,7 +161,6 @@ async def run_monitoring_cycle(
     """
     cfg = settings or get_settings()
 
-    # Prevent duplicate concurrent executions
     if not _MONITOR_LOCK.acquire(blocking=False):
         logger.warning("Monitoring cycle skipped because a previous run is still active.")
         db = SessionLocal()
@@ -253,7 +245,6 @@ async def run_monitoring_cycle(
         db.close()
         _MONITOR_LOCK.release()
 
-
 def get_scheduler_runtime_info(settings: Optional[Settings] = None) -> Dict[str, Any]:
     """Return live APScheduler state and next scheduled run timestamp."""
     cfg = settings or get_settings()
@@ -272,7 +263,6 @@ def get_scheduler_runtime_info(settings: Optional[Settings] = None) -> Dict[str,
         "is_job_executing": _MONITOR_LOCK.locked(),
         "next_run_time": next_run,
     }
-
 
 def start_scheduler(settings: Optional[Settings] = None) -> None:
     """Start APScheduler without blocking FastAPI application startup."""
@@ -313,7 +303,6 @@ def start_scheduler(settings: Optional[Settings] = None) -> None:
         cfg.SCHEDULER_INTERVAL_MINUTES,
         cfg.SCHEDULER_RUN_ON_STARTUP,
     )
-
 
 def stop_scheduler() -> None:
     """Shut down the APScheduler instance cleanly."""

@@ -21,7 +21,6 @@ from ml.preprocessing.label_events import (
     RAINFALL_3D_THRESHOLD_MM,
 )
 
-
 def validate_labeled_dataset(
     df: pd.DataFrame,
     threshold_24h_mm: float = RAINFALL_24H_THRESHOLD_MM,
@@ -41,7 +40,6 @@ def validate_labeled_dataset(
     if not unique_vals.issubset({0, 1}):
         errors.append(f"Invalid values in 'flood_label': {sorted(unique_vals)}")
 
-    # Verify rule consistency for heuristic proxy rows
     if "label_source" in df.columns:
         proxy_df = df[df["label_source"] == PROXY_LABEL_SOURCE]
     else:
@@ -59,7 +57,6 @@ def validate_labeled_dataset(
             errors.append(f"Found {mismatches} proxy rows violating rainfall threshold rules.")
 
     return {"is_valid": len(errors) == 0, "errors": errors}
-
 
 def compute_label_statistics(
     df: pd.DataFrame,
@@ -118,7 +115,6 @@ def compute_label_statistics(
         "rainfall_3d_sum_mm_stats": _dist_summary(df["rainfall_3d_sum_mm"]),
     }
 
-
 def check_class_imbalance(df: pd.DataFrame) -> Dict[str, Any]:
     """Analyze class imbalance and compute recommended BCEWithLogitsLoss pos_weight."""
     total = len(df)
@@ -163,7 +159,6 @@ def check_class_imbalance(df: pd.DataFrame) -> Dict[str, Any]:
         "recommended_pos_weight": pos_weight,
     }
 
-
 def visualize_rainfall_distribution(
     df: pd.DataFrame,
     output_image_path: Union[Path, str],
@@ -176,7 +171,6 @@ def visualize_rainfall_distribution(
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
 
-    # Panel 1: 24-hour rainfall
     r24_0 = df.loc[df["flood_label"] == 0, "rainfall_24h_mm"].dropna()
     r24_1 = df.loc[df["flood_label"] == 1, "rainfall_24h_mm"].dropna()
     axes[0].hist(
@@ -199,7 +193,6 @@ def visualize_rainfall_distribution(
     axes[0].set_ylabel("Station-Days")
     axes[0].legend(fontsize=8)
 
-    # Panel 2: 3-day cumulative rainfall
     r3d_0 = df.loc[df["flood_label"] == 0, "rainfall_3d_sum_mm"].dropna()
     r3d_1 = df.loc[df["flood_label"] == 1, "rainfall_3d_sum_mm"].dropna()
     axes[1].hist(
@@ -232,7 +225,6 @@ def visualize_rainfall_distribution(
     plt.close(fig)
 
     return out_path
-
 
 def generate_validation_report(
     df: pd.DataFrame,

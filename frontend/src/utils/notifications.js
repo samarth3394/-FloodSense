@@ -3,9 +3,6 @@ import { LocalNotifications } from "@capacitor/local-notifications";
 
 let permissionRequested = false;
 
-/**
- * Request permission to show system notification bar alerts on Android 13+ or Web.
- */
 export async function requestFloodNotificationPermission() {
   if (permissionRequested) return;
   permissionRequested = true;
@@ -17,7 +14,7 @@ export async function requestFloodNotificationPermission() {
         await LocalNotifications.requestPermissions();
       }
     } catch {
-      // ignore permission errors on older devices
+
     }
     return;
   }
@@ -26,14 +23,11 @@ export async function requestFloodNotificationPermission() {
     try {
       await Notification.requestPermission();
     } catch {
-      // ignore browser permission errors
+
     }
   }
 }
 
-/**
- * Trigger an immediate system notification bar alert on Android APK (or Web if granted).
- */
 export async function sendFloodLocalNotification({
   title = "FloodSense Risk Alert",
   body = "Check Maharashtra flood-proxy risk status.",

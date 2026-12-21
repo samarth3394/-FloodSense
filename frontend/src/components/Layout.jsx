@@ -52,12 +52,10 @@ export function Layout({
       ];
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Search state
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [stations, setStations] = useState([]);
 
-  // Notification state
   const [notifOpen, setNotifOpen] = useState(false);
   const [riskAlerts, setRiskAlerts] = useState([]);
   const notifiedOnceRef = useRef(false);
@@ -122,11 +120,11 @@ export function Layout({
 
   return (
     <div className="relative min-h-screen w-full text-slate-100">
-      {/* Fixed Storm & Green Fields Background matching Landing Page */}
+
       <MonsoonBackdrop />
 
       <div className="relative z-10 flex min-h-screen w-full flex-col overflow-x-hidden lg:flex-row">
-        {/* Native Mobile App Header */}
+
         <header className="sticky top-0 z-40 flex items-center justify-between border-b border-emerald-400/15 bg-[#0B1810]/95 px-4 py-3 backdrop-blur-xl lg:hidden">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -183,14 +181,13 @@ export function Layout({
           </div>
         </header>
 
-        {/* Compact Icon-Only Frosted Glass Rail (Desktop) + Clean Vertical Drawer (Mobile) */}
         <aside
           className={`${
             mobileOpen ? "block" : "hidden"
           } relative z-30 w-full border-b border-white/15 bg-[#101d14]/95 backdrop-blur-2xl lg:flex lg:w-[76px] lg:shrink-0 lg:flex-col lg:items-center lg:justify-between lg:border-b-0 lg:border-r lg:bg-black/35 lg:py-5`}
         >
           <div className="flex flex-col items-stretch gap-2 p-3 lg:items-center lg:gap-4 lg:p-0">
-            {/* Brand Logo (Desktop Only - Mobile uses Header) */}
+
             <button
               type="button"
               onClick={() => onNavigate("landing")}
@@ -203,7 +200,6 @@ export function Layout({
               </span>
             </button>
 
-            {/* Navigation Items */}
             <nav className="flex w-full flex-col gap-1.5 lg:w-auto lg:items-center lg:gap-2.5">
               {navItems.map((item) => {
                 const active = activePage === item.id;
@@ -225,11 +221,11 @@ export function Layout({
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center text-base">
                       {item.icon}
                     </span>
-                    {/* Hover Tooltip (Desktop) */}
+
                     <span className="pointer-events-none hidden lg:block absolute left-full ml-3 z-50 whitespace-nowrap rounded-lg border border-white/20 bg-[#142319]/95 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100">
                       {item.label}
                     </span>
-                    {/* Full Label (Mobile) */}
+
                     <span className="text-sm font-medium lg:hidden">
                       {item.label}
                     </span>
@@ -237,7 +233,6 @@ export function Layout({
                 );
               })}
 
-              {/* Signed-in user info & Logout inside mobile menu */}
               {user && (
                 <div className="mt-2 flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 lg:hidden">
                   <div>
@@ -261,7 +256,6 @@ export function Layout({
                 </div>
               )}
 
-              {/* Back to Home link inside mobile menu */}
               <button
                 type="button"
                 onClick={() => {
@@ -278,7 +272,6 @@ export function Layout({
             </nav>
           </div>
 
-          {/* Compact System Status Dot + Desktop Logout */}
           <div className="hidden lg:flex flex-col items-center gap-3">
             {user && (
               <button
@@ -310,11 +303,10 @@ export function Layout({
           </div>
         </aside>
 
-        {/* Main Content Scrolling Smoothly Over Fixed Image */}
         <main className="flex-1 bg-[#0A160F]/85 p-4 pb-24 sm:p-6 lg:bg-[#112016]/65 lg:p-8 lg:pb-8 backdrop-blur-md">
-          {/* Top-right Search & Risk Notification Bar (Desktop; Mobile uses Header) */}
+
           <div className="relative mx-auto mb-5 flex max-w-7xl items-center justify-end gap-2.5">
-            {/* Search Button + Popover */}
+
             <div className="relative">
               <button
                 type="button"
@@ -375,7 +367,6 @@ export function Layout({
               )}
             </div>
 
-            {/* Risk Notification Bell + Popover */}
             <div className="relative">
               <button
                 type="button"
@@ -461,7 +452,6 @@ export function Layout({
           <div className="mx-auto max-w-7xl">{children}</div>
         </main>
 
-        {/* Mobile Bottom Quick-Navigation Bar */}
         <nav
           aria-label="Mobile Navigation"
           className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t border-white/15 bg-[#101d14]/95 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden"

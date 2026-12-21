@@ -43,7 +43,7 @@ export function saveAuthSession(token, user) {
     if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
     if (user) localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
   } catch {
-    // ignore storage errors
+
   }
 }
 
@@ -52,7 +52,7 @@ export function clearAuthSession() {
     localStorage.removeItem(AUTH_TOKEN_KEY);
     localStorage.removeItem(AUTH_USER_KEY);
   } catch {
-    // ignore storage errors
+
   }
 }
 
@@ -134,10 +134,8 @@ function toQueryString(params = {}) {
   return str ? `?${str}` : "";
 }
 
-// System Health
 export const fetchHealth = () => apiRequest("/health");
 
-// Weather Stations & Data
 export const fetchStations = (basin = "") =>
   apiRequest(`/weather/stations${toQueryString({ basin })}`);
 
@@ -153,7 +151,6 @@ export const collectForecastWeather = (payload = { forecast_days: 7 }) =>
     body: JSON.stringify(payload),
   });
 
-// District Risk & Multi-Horizon Predictions
 export const fetchDistrictRisks = (basin = "") =>
   apiRequest(`/risk/districts${toQueryString({ basin })}`);
 
@@ -163,25 +160,21 @@ export const fetchDistrictRisk = (stationId) =>
 export const fetchHorizonPredictions = (horizon, basin = "") =>
   apiRequest(`/predictions/${horizon}${toQueryString({ basin })}`);
 
-// Historical Data
 export const fetchHistoricalWeather = (params = {}) =>
   apiRequest(`/historical/weather${toQueryString(params)}`);
 
 export const fetchHistoricalSummary = (basin = "") =>
   apiRequest(`/historical/summary${toQueryString({ basin })}`);
 
-// Scenario Simulation
 export const runScenarioSimulation = (payload) =>
   apiRequest("/simulation/run", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 
-// Model Information & Metrics
 export const fetchModelInfo = () => apiRequest("/model/info");
 export const fetchModelMetrics = () => apiRequest("/model/metrics");
 
-// Alert Subscriptions
 export const subscribeToAlerts = (payload) =>
   apiRequest("/alerts/subscribe", {
     method: "POST",
@@ -203,14 +196,12 @@ export const sendTestWhatsAppAlert = (payload) =>
     body: JSON.stringify(payload),
   });
 
-// Automatic Monitoring
 export const fetchMonitoringStatus = (limit = 5) =>
   apiRequest(`/monitoring/status${toQueryString({ limit })}`);
 
 export const triggerMonitoringCycle = () =>
   apiRequest("/monitoring/trigger", { method: "POST" });
 
-// Authentication (Citizen & Admin)
 export const registerUser = (payload) =>
   apiRequest("/auth/register", {
     method: "POST",
@@ -225,7 +216,6 @@ export const loginUser = (payload) =>
 
 export const fetchCurrentUser = () => apiRequest("/auth/me");
 
-// Citizen Flood / SOS Reports
 export const submitFloodReport = (payload) =>
   apiRequest("/reports", {
     method: "POST",

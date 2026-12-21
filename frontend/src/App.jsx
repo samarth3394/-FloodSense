@@ -53,7 +53,7 @@ export default function App() {
     try {
       localStorage.setItem(ACTIVE_PAGE_KEY, activePage);
     } catch {
-      // ignore storage errors
+
     }
   }, [activePage]);
 
@@ -63,7 +63,6 @@ export default function App() {
       .catch(() => setHealth(null));
   }, [activePage]);
 
-  // Verify stored token on startup without logging out on transient network errors
   useEffect(() => {
     const token = getAuthToken();
     if (!token) return;
@@ -83,7 +82,6 @@ export default function App() {
       });
   }, []);
 
-  // Configure Android StatusBar so content never overlaps the system clock/notch
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
     StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
@@ -91,7 +89,6 @@ export default function App() {
     StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
   }, []);
 
-  // Handle Android hardware back button inside Capacitor
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return undefined;
     let listenerHandle;

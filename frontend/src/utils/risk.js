@@ -1,7 +1,4 @@
-/**
- * Map a predicted probability [0, 1] to the 4 disaster monitoring risk tiers:
- * Low, Medium, High, Severe.
- */
+
 export function getRiskCategory(probability) {
   if (probability === null || probability === undefined || Number.isNaN(probability)) {
     return "Unknown";

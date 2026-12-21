@@ -1,6 +1,5 @@
 from typing import Dict, Optional
 
-# Standard WMO Weather interpretation codes (WW) used by Open-Meteo
 WMO_WEATHER_CODES: Dict[int, str] = {
     0: "Clear sky",
     1: "Mainly clear",
@@ -31,7 +30,6 @@ WMO_WEATHER_CODES: Dict[int, str] = {
     96: "Thunderstorm with slight hail",
     99: "Thunderstorm with heavy hail",
 }
-
 
 def describe_weather_code(code: Optional[int]) -> Optional[str]:
     """Map a WMO weather code to a human-readable condition string."""

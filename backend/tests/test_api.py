@@ -6,14 +6,13 @@ import unittest
 import pandas as pd
 from pydantic import ValidationError
 
-# Ensure backend/ and repo root are on sys.path
 _BACKEND_DIR = Path(__file__).resolve().parents[1]
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 for p in (str(_BACKEND_DIR), str(_REPO_ROOT)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from app.api.v1.routes import (  # noqa: E402
+from app.api.v1.routes import (
     alerts,
     health,
     historical,
@@ -23,17 +22,16 @@ from app.api.v1.routes import (  # noqa: E402
     simulation,
     weather,
 )
-from app.core.config import Settings  # noqa: E402
-from app.core.exceptions import ModelInferenceError  # noqa: E402
-from app.db.database import Base, SessionLocal, engine  # noqa: E402
-from app.main import app  # noqa: E402
-from app.schemas.alerts import AlertSubscriptionCreate  # noqa: E402
-from app.schemas.simulation import ScenarioSimulationRequest  # noqa: E402
-from app.services.model_service import get_model_service, reset_model_service  # noqa: E402
-from ml.preprocessing.features import engineer_weather_features  # noqa: E402
-from ml.preprocessing.label_events import assign_proxy_flood_labels  # noqa: E402
-from ml.training.train_gru import train_and_evaluate_gru  # noqa: E402
-
+from app.core.config import Settings
+from app.core.exceptions import ModelInferenceError
+from app.db.database import Base, SessionLocal, engine
+from app.main import app
+from app.schemas.alerts import AlertSubscriptionCreate
+from app.schemas.simulation import ScenarioSimulationRequest
+from app.services.model_service import get_model_service, reset_model_service
+from ml.preprocessing.features import engineer_weather_features
+from ml.preprocessing.label_events import assign_proxy_flood_labels
+from ml.training.train_gru import train_and_evaluate_gru
 
 def _make_sample_weather_csv(csv_path: Path, num_days: int = 45) -> pd.DataFrame:
     dates = pd.date_range("2024-06-01", periods=num_days, freq="D")
@@ -68,7 +66,6 @@ def _make_sample_weather_csv(csv_path: Path, num_days: int = 45) -> pd.DataFrame
     df = pd.DataFrame(rows)
     df.to_csv(csv_path, index=False)
     return df
-
 
 class TestFloodSenseAPI(unittest.TestCase):
     def setUp(self) -> None:
@@ -158,17 +155,14 @@ class TestFloodSenseAPI(unittest.TestCase):
             reset_model_service()
             get_model_service(test_settings)
 
-            # Health & Model Info & Metrics
             h_res = health.health_check(db=self.db, settings=test_settings)
             self.assertTrue(h_res.ml_model_loaded)
             metrics = model_info.get_model_metrics(settings=test_settings)
             self.assertIn("per_horizon", metrics)
 
-            # District-wise risk
             risk_res = risk.get_districts_risk(basin=None, settings=test_settings)
             self.assertEqual(risk_res.count, 2)
 
-            # 24h, 48h, 72h predictions
             p24 = predictions.predict_24h_station("MH-KRI-01", settings=test_settings)
             p48 = predictions.predict_48h_station("MH-KRI-01", settings=test_settings)
             p72 = predictions.predict_72h_station("MH-KRI-01", settings=test_settings)
@@ -177,18 +171,15 @@ class TestFloodSenseAPI(unittest.TestCase):
                 self.assertGreaterEqual(p.probability, 0.0)
                 self.assertLessEqual(p.probability, 1.0)
 
-            # Historical summary
             hist_sum = historical.get_historical_summary(basin=None, settings=test_settings)
             self.assertEqual(hist_sum["total_records"], 180)
 
-            # Scenario simulation
             sim_req = ScenarioSimulationRequest(
                 station_id="MH-KRI-01", rainfall_multiplier=2.5
             )
             sim_res = simulation.run_scenario_simulation(sim_req, settings=test_settings)
             self.assertTrue(sim_res.is_simulation)
 
-            # Alert subscription validation + CRUD
             with self.assertRaises(ValidationError):
                 AlertSubscriptionCreate(
                     subscriber_name="Test User",
@@ -210,7 +201,6 @@ class TestFloodSenseAPI(unittest.TestCase):
 
             deleted = alerts.delete_subscription(created.id, db=self.db)
             self.assertFalse(deleted["is_active"])
-
 
 if __name__ == "__main__":
     unittest.main()

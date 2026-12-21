@@ -57,16 +57,13 @@ CSV_COLUMNS = [
 
 _CSV_WRITE_LOCK = asyncio.Lock()
 
-
 def _resolve_raw_dir(settings: Settings) -> Path:
     base = Path(settings.DATASETS_RAW_DIR)
     if not base.is_absolute():
-        # Resolve relative to backend/ directory
         backend_root = Path(__file__).resolve().parents[2]
         base = (backend_root / base).resolve()
     base.mkdir(parents=True, exist_ok=True)
     return base
-
 
 def _csv_path_for(data_type: WeatherDataType, settings: Settings) -> Path:
     filename = (
@@ -76,7 +73,6 @@ def _csv_path_for(data_type: WeatherDataType, settings: Settings) -> Path:
     )
     return _resolve_raw_dir(settings) / filename
 
-
 def _safe_float(val: Any) -> Optional[float]:
     if val is None or val == "":
         return None
@@ -85,7 +81,6 @@ def _safe_float(val: Any) -> Optional[float]:
     except (TypeError, ValueError):
         return None
 
-
 def _safe_int(val: Any) -> Optional[int]:
     if val is None or val == "":
         return None
@@ -93,7 +88,6 @@ def _safe_int(val: Any) -> Optional[int]:
         return int(float(val))
     except (TypeError, ValueError):
         return None
-
 
 def _parse_daily_payload(
     station: WeatherStation,
@@ -175,7 +169,6 @@ def _parse_daily_payload(
 
     return records
 
-
 def _record_to_csv_row(record: WeatherRecord) -> Dict[str, Any]:
     return {
         "station_id": record.station_id,
@@ -197,18 +190,17 @@ def _record_to_csv_row(record: WeatherRecord) -> Dict[str, Any]:
         "fetched_at": record.fetched_at.isoformat(),
     }
 
-
 def _csv_row_to_record(row: Dict[str, str]) -> WeatherRecord:
     missing_raw = row.get("missing_fields", "")
     missing_fields = [f for f in missing_raw.split("|") if f] if missing_raw else []
     return WeatherRecord(
         station_id=row["station_id"],
         station_name=row["station_name"],
-        basin=row["basin"],  # type: ignore[arg-type]
+        basin=row["basin"],
         latitude=float(row["latitude"]),
         longitude=float(row["longitude"]),
         date=date.fromisoformat(row["date"]),
-        data_type=row["data_type"],  # type: ignore[arg-type]
+        data_type=row["data_type"],
         temperature_max_c=_safe_float(row.get("temperature_max_c")),
         temperature_min_c=_safe_float(row.get("temperature_min_c")),
         temperature_mean_c=_safe_float(row.get("temperature_mean_c")),
@@ -220,7 +212,6 @@ def _csv_row_to_record(row: Dict[str, str]) -> WeatherRecord:
         missing_fields=missing_fields,
         fetched_at=datetime.fromisoformat(row["fetched_at"]),
     )
-
 
 async def _upsert_csv_records(
     csv_path: Path, new_records: List[WeatherRecord]
@@ -253,7 +244,6 @@ async def _upsert_csv_records(
 
         return len(sorted_rows)
 
-
 def _select_target_stations(
     station_id: Optional[str],
     basin: Optional[BasinType],
@@ -269,7 +259,6 @@ def _select_target_stations(
     if basin:
         return get_stations_by_basin(basin)
     return get_all_stations()
-
 
 async def _fetch_station_open_meteo(
     client: httpx.AsyncClient,
@@ -323,7 +312,6 @@ async def _fetch_station_open_meteo(
             station_name=station.name,
             reason=last_error,
         )
-
 
 async def collect_forecast_weather(
     station_id: Optional[str] = None,
@@ -385,7 +373,6 @@ async def collect_forecast_weather(
         failures=failures,
         sample_records=all_records[:5],
     )
-
 
 async def collect_historical_weather(
     start_date: date,
@@ -452,7 +439,6 @@ async def collect_historical_weather(
         sample_records=all_records[:5],
     )
 
-
 async def fetch_live_station_forecast(
     station_id: str,
     forecast_days: int = 7,
@@ -486,7 +472,6 @@ async def fetch_live_station_forecast(
             details={"station_id": station_id},
         )
     return records
-
 
 def query_stored_weather(
     data_type: Optional[WeatherDataType] = None,

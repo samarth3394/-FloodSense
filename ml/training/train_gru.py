@@ -35,7 +35,6 @@ PROXY_LIMITATION_NOTICE = (
     "NOT verified flood-event observations."
 )
 
-
 def set_seed(seed: int = 42) -> None:
     """Set reproducible random seeds across Python, NumPy, and PyTorch."""
     random.seed(seed)
@@ -45,7 +44,6 @@ def set_seed(seed: int = 42) -> None:
         torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-
 
 def create_multihorizon_sequences(
     df: pd.DataFrame,
@@ -95,7 +93,6 @@ def create_multihorizon_sequences(
         pd.DataFrame(meta_rows),
     )
 
-
 def compute_pos_weights(y_train: np.ndarray, max_weight: float = 20.0) -> torch.Tensor:
     """Compute per-horizon positive class weights from training targets only."""
     weights: List[float] = []
@@ -107,7 +104,6 @@ def compute_pos_weights(y_train: np.ndarray, max_weight: float = 20.0) -> torch.
         else:
             weights.append(min(max_weight, max(1.0, neg / pos)))
     return torch.tensor(weights, dtype=torch.float32)
-
 
 def _run_epoch(
     model: FloodSenseGRU,
@@ -143,7 +139,6 @@ def _run_epoch(
             total_samples += batch_size
 
     return total_loss / max(1, total_samples)
-
 
 @torch.no_grad()
 def evaluate_multihorizon(
@@ -194,7 +189,6 @@ def evaluate_multihorizon(
         "limitation_notice": PROXY_LIMITATION_NOTICE,
     }
 
-
 def plot_training_curves(
     history: Dict[str, List[float]],
     best_epoch: int,
@@ -218,7 +212,6 @@ def plot_training_curves(
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
-
 
 def plot_evaluation_metrics(
     metrics: Dict[str, Any],
@@ -251,7 +244,6 @@ def plot_evaluation_metrics(
     plt.close(fig)
     return out
 
-
 def train_and_evaluate_gru(
     labeled_data: Union[pd.DataFrame, Path, str],
     artifacts_dir: Union[Path, str],
@@ -282,17 +274,14 @@ def train_and_evaluate_gru(
 
     df["date"] = pd.to_datetime(df["date"])
 
-    # 1. Chronological split (train < val < test)
     train_df, val_df, test_df = chronological_split(
         df, train_ratio=train_ratio, val_ratio=val_ratio
     )
 
-    # 2. Fit StandardScaler ONLY on training data
     train_scaled, val_scaled, test_scaled, scaler = fit_and_apply_scaler(
         train_df, val_df, test_df, FEATURE_COLUMNS
     )
 
-    # 3. Build multi-horizon sequences independently per split & station
     X_train, y_train, _ = create_multihorizon_sequences(
         train_scaled, FEATURE_COLUMNS, sequence_length=sequence_length
     )
@@ -375,12 +364,10 @@ def train_and_evaluate_gru(
             if epochs_no_improve >= patience:
                 break
 
-    # Load best checkpoint for test evaluation
     best_ckpt = torch.load(checkpoint_path, map_location=device, weights_only=True)
     model.load_state_dict(best_ckpt["model_state_dict"])
     test_metrics = evaluate_multihorizon(model, test_loader, device)
 
-    # Save scaler & preprocessing config
     scaler_path = out_dir / "scaler.pkl"
     with scaler_path.open("wb") as f:
         pickle.dump(scaler, f)

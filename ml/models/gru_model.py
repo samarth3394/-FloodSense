@@ -17,7 +17,6 @@ from typing import Any, Dict
 import torch
 import torch.nn as nn
 
-
 class FloodSenseGRU(nn.Module):
     """Multi-horizon GRU binary classifier for 24h, 48h, and 72h flood-proxy risk."""
 
@@ -59,7 +58,6 @@ class FloodSenseGRU(nn.Module):
         Use with BCEWithLogitsLoss during training.
         """
         gru_out, _ = self.gru(x)
-        # Extract final chronological time-step representation
         last_hidden = gru_out[:, -1, :]
         normalized = self.norm(last_hidden)
         logits = self.head(normalized)

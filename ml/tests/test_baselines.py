@@ -11,7 +11,6 @@ from ml.training.baselines import (
     run_baseline_benchmark,
 )
 
-
 def _make_baseline_dataset(num_days: int = 90) -> pd.DataFrame:
     dates = pd.date_range("2024-06-01", periods=num_days, freq="D")
     rows = []
@@ -36,14 +35,12 @@ def _make_baseline_dataset(num_days: int = 90) -> pd.DataFrame:
     featured = engineer_weather_features(pd.DataFrame(rows))
     return assign_proxy_flood_labels(featured)
 
-
 class TestBaselineModels(unittest.TestCase):
     def test_prepare_tabular_horizon_no_cross_station_shift(self) -> None:
         df = _make_baseline_dataset(15)
         same_day = prepare_tabular_horizon_df(df, horizon="same_day")
         h24 = prepare_tabular_horizon_df(df, horizon="24h")
         self.assertEqual(len(same_day), len(df))
-        # Each of 2 stations loses 1 trailing row when shifting -1
         self.assertEqual(len(h24), len(df) - 2)
 
     def test_run_all_8_baselines_and_generate_artifacts(self) -> None:
@@ -57,7 +54,6 @@ class TestBaselineModels(unittest.TestCase):
                 seed=42,
             )
 
-            # 8 models * 4 horizons = 32 evaluation rows
             self.assertEqual(len(summary["results"]), 32)
             self.assertTrue((out_dir / "baseline_results.csv").exists())
             self.assertTrue((out_dir / "baseline_results.json").exists())
@@ -71,7 +67,6 @@ class TestBaselineModels(unittest.TestCase):
             self.assertIn("Future-Horizon Forecasting", report_text)
             self.assertIn("Stacking Classifier", report_text)
             self.assertIn("provisional heavy-rainfall proxy labels", report_text)
-
 
 if __name__ == "__main__":
     unittest.main()

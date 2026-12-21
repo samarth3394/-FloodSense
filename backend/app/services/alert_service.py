@@ -17,7 +17,6 @@ logger = logging.getLogger("floodsense.alerts")
 
 _RISK_RANK = {"Low": 0, "Medium": 1, "High": 2, "Severe": 3}
 
-
 def classify_4tier_risk(prob: float) -> str:
     if prob >= 0.80:
         return "Severe"
@@ -27,12 +26,10 @@ def classify_4tier_risk(prob: float) -> str:
         return "Medium"
     return "Low"
 
-
 def _has_meta_whatsapp_credentials(settings: Settings) -> bool:
     phone_id = (settings.META_WA_PHONE_NUMBER_ID or "").strip()
     token = (settings.META_WA_ACCESS_TOKEN or "").strip()
     return bool(phone_id and token and not token.startswith("your_"))
-
 
 def _format_meta_number(number: str) -> str:
     return (
@@ -43,7 +40,6 @@ def _format_meta_number(number: str) -> str:
         .replace("-", "")
     )
 
-
 def _has_real_twilio_credentials(settings: Settings) -> bool:
     sid = (settings.TWILIO_ACCOUNT_SID or "").strip()
     token = (settings.TWILIO_AUTH_TOKEN or "").strip()
@@ -53,11 +49,9 @@ def _has_real_twilio_credentials(settings: Settings) -> bool:
         return False
     return True
 
-
 def _format_whatsapp_number(number: str) -> str:
     cleaned = number.strip()
     return cleaned if cleaned.startswith("whatsapp:") else f"whatsapp:{cleaned}"
-
 
 def build_alert_message(
     station_name: str,
@@ -76,7 +70,6 @@ def build_alert_message(
         f"Note: Based on PyTorch GRU rainfall-proxy model. Follow official SDMA/IMD advisories."
     )
 
-
 def _select_peak_horizon(pred: Dict[str, Any]) -> Tuple[str, float, str]:
     candidates = [
         ("24h", float(pred["prob_24h"])),
@@ -85,7 +78,6 @@ def _select_peak_horizon(pred: Dict[str, Any]) -> Tuple[str, float, str]:
     ]
     horizon, peak_prob = max(candidates, key=lambda item: item[1])
     return horizon, peak_prob, classify_4tier_risk(peak_prob)
-
 
 def should_send_alert(
     db: Session,
@@ -127,7 +119,6 @@ def should_send_alert(
         return True, "cooldown_elapsed"
 
     return False, "duplicate_suppressed"
-
 
 def dispatch_whatsapp_alert(
     db: Session,
@@ -282,7 +273,6 @@ def dispatch_whatsapp_alert(
     db.refresh(history)
     return history
 
-
 def evaluate_and_dispatch_alerts(
     db: Session,
     settings: Optional[Settings] = None,
@@ -319,7 +309,7 @@ def evaluate_and_dispatch_alerts(
         if sub.station_id:
             target_ids = [sub.station_id]
         elif sub.basin:
-            target_ids = [s.station_id for s in get_stations_by_basin(sub.basin)]  # type: ignore[arg-type]
+            target_ids = [s.station_id for s in get_stations_by_basin(sub.basin)]
         else:
             target_ids = [s.station_id for s in get_all_stations()]
 

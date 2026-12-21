@@ -70,7 +70,6 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
   const [stationWeather, setStationWeather] = useState({});
   const [allStations, setAllStations] = useState([]);
 
-  // Public SaaS Alert Subscription Modal state
   const [alertModalOpen, setAlertModalOpen] = useState(false);
   const [alertTab, setAlertTab] = useState("subscribe");
   const [subName, setSubName] = useState("");
@@ -205,15 +204,13 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
 
   return (
     <div className="relative min-h-screen w-full text-slate-100">
-      {/* Fixed Hero Background Image (does not scroll) */}
+
       <MonsoonBackdrop />
 
-      {/* Full-Screen Hero Section (scrolls over fixed image) */}
       <section className="relative z-10 flex min-h-screen w-full flex-col">
 
-        {/* Main Hero Content Area */}
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between p-4 sm:p-10">
-          {/* Top Header */}
+
           <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white shadow-sm backdrop-blur-md">
@@ -267,9 +264,8 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
             </div>
           </header>
 
-          {/* Center Split: Left Weather Forecast + Wave | Right Glass Cards */}
           <div className="my-auto grid grid-cols-1 gap-8 py-6 lg:grid-cols-12 lg:items-end">
-            {/* Left-Center Hero */}
+
             <div className="lg:col-span-8 flex flex-col justify-between space-y-8">
               <div>
                 <span className="inline-block rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-md">
@@ -291,7 +287,6 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
                 </p>
               </div>
 
-              {/* 6-Day Temperature Icons + Smooth White Wave + Day Names */}
               <div className="space-y-3 pt-2">
                 {forecast.length > 0 && (
                   <div className="grid grid-cols-6 gap-2 text-center">
@@ -359,9 +354,8 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
               </div>
             </div>
 
-            {/* Right Frosted Glass Cards Stack (Preview only — stays on Landing Page) */}
             <div className="lg:col-span-4 space-y-3">
-              {/* Large Top Location Card */}
+
               <div className="rounded-2xl border border-white/25 bg-white/15 p-5 backdrop-blur-xl">
                 <div className="flex items-center gap-1.5 text-xs text-white/90">
                   <span>📍</span>
@@ -392,7 +386,6 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
                 </div>
               </div>
 
-              {/* 3 Stacked Basin Cards (click switches hero preview only) */}
               {FEATURED_STATIONS.map((st) => {
                 const w = stationWeather[st.id];
                 const r = stationRisks[st.id];
@@ -436,7 +429,6 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
         </div>
       </section>
 
-      {/* Translucent Frosted Modules Section Scrolling Over Fixed Image */}
       <div className="relative z-10 w-full border-t border-white/15 bg-[#112016]/75 backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-12 sm:py-14 space-y-10">
           <section className="space-y-5">
@@ -494,7 +486,6 @@ export function LandingPage({ onNavigate, health, user, onLogout }) {
         </div>
       </div>
 
-      {/* Public SaaS WhatsApp Alert Subscription Modal */}
       {alertModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl border border-white/20 bg-[#142319] p-6 text-white shadow-2xl">

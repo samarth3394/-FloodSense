@@ -19,7 +19,6 @@ from ml.preprocessing.validate_events import (
     validate_labeled_dataset,
 )
 
-
 def _sample_featured_df() -> pd.DataFrame:
     return pd.DataFrame(
         [
@@ -27,40 +26,39 @@ def _sample_featured_df() -> pd.DataFrame:
                 "station_id": "MH-KRI-01",
                 "basin": "Krishna",
                 "date": "2024-07-15",
-                "rainfall_24h_mm": 120.0,  # >= 115 -> 1 (24h only)
+                "rainfall_24h_mm": 120.0,
                 "rainfall_3d_sum_mm": 140.0,
             },
             {
                 "station_id": "MH-KRI-01",
                 "basin": "Krishna",
                 "date": "2024-07-16",
-                "rainfall_24h_mm": 60.0,  # 3d >= 150 -> 1 (3d only)
+                "rainfall_24h_mm": 60.0,
                 "rainfall_3d_sum_mm": 165.0,
             },
             {
                 "station_id": "MH-KRI-01",
                 "basin": "Krishna",
                 "date": "2024-07-17",
-                "rainfall_24h_mm": 130.0,  # both >= thresholds -> 1
+                "rainfall_24h_mm": 130.0,
                 "rainfall_3d_sum_mm": 210.0,
             },
             {
                 "station_id": "MH-GOD-01",
                 "basin": "Godavari",
                 "date": "2024-07-15",
-                "rainfall_24h_mm": 12.0,  # normal -> 0
+                "rainfall_24h_mm": 12.0,
                 "rainfall_3d_sum_mm": 25.0,
             },
             {
                 "station_id": "MH-GOD-01",
                 "basin": "Godavari",
                 "date": "2024-07-16",
-                "rainfall_24h_mm": 0.0,  # normal -> 0
+                "rainfall_24h_mm": 0.0,
                 "rainfall_3d_sum_mm": 18.0,
             },
         ]
     )
-
 
 class TestFloodLabelingModule(unittest.TestCase):
     def test_proxy_rules_assignment(self) -> None:
@@ -81,7 +79,7 @@ class TestFloodLabelingModule(unittest.TestCase):
                 {
                     "station_id": "MH-KRI-01",
                     "date": "2024-07-15",
-                    "verified_flood_label": 0,  # Verified: no flood despite 120mm rain
+                    "verified_flood_label": 0,
                 }
             ]
         )
@@ -93,7 +91,6 @@ class TestFloodLabelingModule(unittest.TestCase):
         self.assertEqual(int(row["flood_label"]), 0)
         self.assertEqual(row["label_source"], VERIFIED_LABEL_SOURCE)
 
-        # Still passes validation because verified rows are not forced to match proxy rule
         validation = validate_labeled_dataset(updated)
         self.assertTrue(validation["is_valid"])
 
@@ -130,7 +127,6 @@ class TestFloodLabelingModule(unittest.TestCase):
             self.assertTrue(plot_png.exists())
             self.assertTrue(report_json.exists())
             self.assertIn("heuristic heavy-rainfall proxy labels", report["limitation_notice"])
-
 
 if __name__ == "__main__":
     unittest.main()

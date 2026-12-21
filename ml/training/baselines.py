@@ -45,7 +45,6 @@ from ml.preprocessing.sequence import chronological_split, fit_and_apply_scaler
 TaskHorizon = Literal["same_day", "24h", "48h", "72h"]
 HORIZON_STEPS: Dict[str, int] = {"same_day": 0, "24h": 1, "48h": 2, "72h": 3}
 
-
 def prepare_tabular_horizon_df(
     df: pd.DataFrame,
     horizon: TaskHorizon = "24h",
@@ -61,7 +60,6 @@ def prepare_tabular_horizon_df(
     step = HORIZON_STEPS[horizon]
     out = df.sort_values(["station_id", "date"]).copy()
 
-    # Previous day's label for persistence in same-day mode
     out["_prev_day_label"] = (
         out.groupby("station_id", group_keys=False)[label_col].shift(1).fillna(0).astype(int)
     )
@@ -75,7 +73,6 @@ def prepare_tabular_horizon_df(
 
     return out.reset_index(drop=True)
 
-
 def rainfall_threshold_predict(
     raw_df: pd.DataFrame,
     threshold_24h_mm: float = RAINFALL_24H_THRESHOLD_MM,
@@ -86,7 +83,6 @@ def rainfall_threshold_predict(
     cond_3d = raw_df["rainfall_3d_sum_mm"].fillna(0.0) >= threshold_3d_mm
     return np.where(cond_24h | cond_3d, 1, 0).astype(int)
 
-
 def persistence_predict(df: pd.DataFrame, horizon: TaskHorizon) -> np.ndarray:
     """
     Persistence baseline:
@@ -96,7 +92,6 @@ def persistence_predict(df: pd.DataFrame, horizon: TaskHorizon) -> np.ndarray:
     if horizon == "same_day":
         return df["_prev_day_label"].to_numpy(dtype=int)
     return df["flood_label"].to_numpy(dtype=int)
-
 
 def build_sklearn_baselines(seed: int = 42, n_train_samples: int = 100) -> Dict[str, Any]:
     """Instantiate the 6 scikit-learn baseline classifiers including StackingClassifier."""
@@ -135,7 +130,6 @@ def build_sklearn_baselines(seed: int = 42, n_train_samples: int = 100) -> Dict[
         "Stacking Classifier": stacking,
     }
 
-
 def _compute_metrics(
     y_true: np.ndarray,
     y_pred: np.ndarray,
@@ -152,7 +146,6 @@ def _compute_metrics(
         "brier_score": brier,
         "is_probabilistic": y_prob is not None,
     }
-
 
 def evaluate_baselines_for_horizon(
     train_raw: pd.DataFrame,
@@ -188,17 +181,14 @@ def evaluate_baselines_for_horizon(
         else f"future_horizon_forecast_{horizon}"
     )
 
-    # 1. Rainfall Threshold Rule (evaluated on unscaled raw rainfall)
     rule_preds = rainfall_threshold_predict(te_raw)
     rule_metrics = _compute_metrics(y_test, rule_preds, y_prob=None)
     results.append({"model": "Rainfall Threshold Rule", "horizon": horizon, "task_type": task_type, **rule_metrics})
 
-    # 2. Persistence Model
     pers_preds = persistence_predict(te_raw, horizon=horizon)
     pers_metrics = _compute_metrics(y_test, pers_preds, y_prob=None)
     results.append({"model": "Persistence Model", "horizon": horizon, "task_type": task_type, **pers_metrics})
 
-    # 3-8. Scikit-Learn Classifiers
     models = build_sklearn_baselines(seed=seed, n_train_samples=len(X_train))
     for name, clf in models.items():
         clf.fit(X_train, y_train)
@@ -208,7 +198,6 @@ def evaluate_baselines_for_horizon(
         results.append({"model": name, "horizon": horizon, "task_type": task_type, **metrics})
 
     return results
-
 
 def plot_baseline_comparison(
     results_df: pd.DataFrame,
@@ -241,7 +230,6 @@ def plot_baseline_comparison(
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
-
 
 def generate_baseline_report(
     results_df: pd.DataFrame,
@@ -288,7 +276,6 @@ def generate_baseline_report(
 
     out.write_text("\n".join(lines), encoding="utf-8")
     return out
-
 
 def run_baseline_benchmark(
     labeled_data: Union[pd.DataFrame, Path, str],

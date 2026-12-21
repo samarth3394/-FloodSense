@@ -3,7 +3,7 @@ import { loginUser, registerUser, saveAuthSession } from "../api/client";
 import { MonsoonBackdrop } from "../components/MonsoonBackdrop";
 
 export function AuthPage({ onAuthSuccess, onBackHome }) {
-  const [mode, setMode] = useState("login"); // "login" | "register"
+  const [mode, setMode] = useState("login");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");

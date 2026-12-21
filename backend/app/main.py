@@ -17,7 +17,6 @@ settings = get_settings()
 setup_logging(debug=settings.DEBUG)
 logger = logging.getLogger("floodsense.main")
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application startup and shutdown lifecycle."""
@@ -42,7 +41,6 @@ async def lifespan(app: FastAPI):
     stop_scheduler()
     logger.info("Shutting down %s", settings.APP_NAME)
 
-
 def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.APP_NAME,
@@ -52,7 +50,6 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    # CORS configuration
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins_list,
@@ -69,13 +66,10 @@ def create_app() -> FastAPI:
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         return response
 
-    # Global exception handlers
     register_exception_handlers(app)
 
-    # API routes
     app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
     return app
-
 
 app = create_app()

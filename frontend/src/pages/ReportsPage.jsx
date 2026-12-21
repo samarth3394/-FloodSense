@@ -26,7 +26,6 @@ export function ReportsPage({ user }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Citizen submission form state
   const [reporterName, setReporterName] = useState(user?.full_name || "");
   const [reporterPhone, setReporterPhone] = useState(user?.phone || "");
   const [stationId, setStationId] = useState(user?.preferred_station_id || "");

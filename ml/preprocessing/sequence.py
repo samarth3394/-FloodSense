@@ -15,7 +15,6 @@ from ml.preprocessing.cleaner import (
 )
 from ml.preprocessing.features import FEATURE_COLUMNS, engineer_weather_features
 
-
 def chronological_split(
     df: pd.DataFrame,
     train_ratio: float = 0.70,
@@ -51,7 +50,6 @@ def chronological_split(
 
     return train_df, val_df, test_df
 
-
 def fit_and_apply_scaler(
     train_df: pd.DataFrame,
     val_df: pd.DataFrame,
@@ -73,7 +71,6 @@ def fit_and_apply_scaler(
         return out
 
     return _transform(train_df), _transform(val_df), _transform(test_df), scaler
-
 
 def create_gru_sequences(
     df: pd.DataFrame,
@@ -130,7 +127,6 @@ def create_gru_sequences(
         pd.DataFrame(meta_rows),
     )
 
-
 def save_preprocessing_artifacts(
     output_dir: Union[Path, str],
     featured_df: pd.DataFrame,
@@ -154,14 +150,12 @@ def save_preprocessing_artifacts(
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Save CSV datasets
     featured_csv = out_dir / "processed_weather.csv"
     featured_df.to_csv(featured_csv, index=False)
     train_scaled.to_csv(out_dir / "train_scaled.csv", index=False)
     val_scaled.to_csv(out_dir / "val_scaled.csv", index=False)
     test_scaled.to_csv(out_dir / "test_scaled.csv", index=False)
 
-    # Save NumPy arrays for PyTorch GRU
     np.save(out_dir / "X_train.npy", X_train)
     np.save(out_dir / "y_train.npy", y_train)
     np.save(out_dir / "X_val.npy", X_val)
@@ -169,12 +163,10 @@ def save_preprocessing_artifacts(
     np.save(out_dir / "X_test.npy", X_test)
     np.save(out_dir / "y_test.npy", y_test)
 
-    # Save fitted StandardScaler
     scaler_path = out_dir / "scaler.pkl"
     with scaler_path.open("wb") as f:
         pickle.dump(scaler, f)
 
-    # Save preprocessing configuration
     config: Dict[str, Any] = {
         "feature_columns": feature_cols,
         "num_features": len(feature_cols),
@@ -205,7 +197,6 @@ def save_preprocessing_artifacts(
         "config": str(config_path),
         "output_dir": str(out_dir),
     }
-
 
 def run_preprocessing_pipeline(
     raw_csv_paths: Union[Path, str, List[Union[Path, str]]],

@@ -17,13 +17,11 @@ from ml.training.train_gru import (
     train_and_evaluate_gru,
 )
 
-
 def _make_labeled_dataset(num_days: int = 90) -> pd.DataFrame:
     dates = pd.date_range("2024-06-01", periods=num_days, freq="D")
     rows = []
     for station_id in ("MH-GOD-01", "MH-KRI-01"):
         for i, dt in enumerate(dates):
-            # Periodic monsoon-like heavy rain bursts so both class 0 and 1 appear
             rain = 130.0 if (i % 9 in (0, 1)) else 12.0
             rows.append(
                 {
@@ -44,7 +42,6 @@ def _make_labeled_dataset(num_days: int = 90) -> pd.DataFrame:
     featured = engineer_weather_features(raw_df)
     return assign_proxy_flood_labels(featured)
 
-
 class TestFloodSenseGRU(unittest.TestCase):
     def test_model_forward_and_probabilities(self) -> None:
         set_seed(42)
@@ -61,7 +58,6 @@ class TestFloodSenseGRU(unittest.TestCase):
         df = _make_labeled_dataset(num_days=20)
         X, y, meta = create_multihorizon_sequences(df, FEATURE_COLUMNS, sequence_length=7)
 
-        # Each of 2 stations has 20 rows -> 20 - 7 - 3 + 1 = 11 sequences per station -> 22 total
         self.assertEqual(X.shape, (22, 7, len(FEATURE_COLUMNS)))
         self.assertEqual(y.shape, (22, 3))
         self.assertEqual(len(meta), 22)
@@ -82,7 +78,6 @@ class TestFloodSenseGRU(unittest.TestCase):
                 seed=42,
             )
 
-            # Check saved artifacts
             self.assertTrue((out_dir / "best_gru_model.pt").exists())
             self.assertTrue((out_dir / "scaler.pkl").exists())
             self.assertTrue((out_dir / "preprocessing_config.json").exists())
@@ -96,7 +91,6 @@ class TestFloodSenseGRU(unittest.TestCase):
                 for m in ("precision", "recall", "f1_score", "brier_score"):
                     self.assertIn(m, metrics["per_horizon"][horizon])
 
-            # Test inference with FloodPredictor
             predictor = FloodPredictor(
                 checkpoint_path=out_dir / "best_gru_model.pt",
                 scaler_path=out_dir / "scaler.pkl",
@@ -107,7 +101,6 @@ class TestFloodSenseGRU(unittest.TestCase):
                 self.assertGreaterEqual(pred[key], 0.0)
                 self.assertLessEqual(pred[key], 1.0)
             self.assertIn("proxy labels", pred["disclaimer"])
-
 
 if __name__ == "__main__":
     unittest.main()

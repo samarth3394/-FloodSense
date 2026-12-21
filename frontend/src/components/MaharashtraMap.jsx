@@ -45,7 +45,6 @@ export function MaharashtraMap({
   const [basemap, setBasemap] = useState("satellite");
   const activeTile = BASEMAPS[basemap];
 
-  // Group station coordinates by basin to draw subtle river-corridor lines
   const basinLines = ["Godavari", "Krishna", "Konkan"].map((basinName) => {
     const pts = stations
       .filter((s) => s.basin === basinName)
@@ -57,7 +56,7 @@ export function MaharashtraMap({
     <div
       className={`relative w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ${heightClass}`}
     >
-      {/* Floating Top-Right Basemap Switcher */}
+
       <div className="absolute top-3 right-3 z-[400] flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white/95 p-1 shadow-sm backdrop-blur-md">
         {Object.entries(BASEMAPS).map(([key, cfg]) => (
           <button
@@ -75,7 +74,6 @@ export function MaharashtraMap({
         ))}
       </div>
 
-      {/* Floating Bottom-Left Map Info Pill */}
       <div className="pointer-events-none absolute bottom-4 left-4 z-[400] hidden sm:flex items-center gap-3 rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-2 text-xs text-slate-600 shadow-sm backdrop-blur-md">
         <span className="font-semibold text-slate-900">
           Maharashtra ({stations.length} Stations)
@@ -104,7 +102,6 @@ export function MaharashtraMap({
           url={activeTile.url}
         />
 
-        {/* Subtle Basin Corridor Lines */}
         {basinLines.map(
           ({ basinName, pts, color }) =>
             pts.length > 1 && (
@@ -121,7 +118,6 @@ export function MaharashtraMap({
             )
         )}
 
-        {/* Station Markers with Soft Halo Ring + Hover Tooltip + Rich Popup */}
         {stations.map((st) => {
           const riskItem = riskMap[st.station_id];
           const prob = riskItem ? riskItem[`prob_${horizon}`] : null;

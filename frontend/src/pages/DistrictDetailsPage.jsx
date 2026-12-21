@@ -262,7 +262,6 @@ export function DistrictDetailsPage({ initialStationId }) {
             )}
           </form>
 
-          {/* SaaS Operator View: Active Subscribers & Alert History */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-5 backdrop-blur-md">
               <div className="flex items-center justify-between">
