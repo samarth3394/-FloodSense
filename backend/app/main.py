@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import logging
 
+import brexal
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -16,6 +17,14 @@ from app.services.scheduler_service import start_scheduler, stop_scheduler
 settings = get_settings()
 setup_logging(debug=settings.DEBUG)
 logger = logging.getLogger("floodsense.main")
+
+if settings.NEXVORA_ENABLED and settings.NEXVORA_API_KEY:
+    brexal.init(
+        api_key=settings.NEXVORA_API_KEY,
+        endpoint=settings.BREXAL_ENDPOINT,
+        environment=settings.APP_ENV,
+        release=settings.BREXAL_RELEASE,
+    )
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -49,6 +58,9 @@ def create_app() -> FastAPI:
         debug=settings.DEBUG,
         lifespan=lifespan,
     )
+
+    if settings.NEXVORA_ENABLED and settings.NEXVORA_API_KEY:
+        app.add_middleware(brexal.BrexalMiddleware)
 
     app.add_middleware(
         CORSMiddleware,

@@ -53,7 +53,9 @@ class Settings(BaseSettings):
 
     NEXVORA_ENABLED: bool = True
     NEXVORA_INGEST_URL: str = "http://localhost:5000/api/ingest/error"
-    NEXVORA_API_KEY: str = "nv_dev_f87ae91d21254bb694e26bdc"
+    NEXVORA_API_KEY: str = "nv_dev_d037c7c7e9d9456d86304892"
+    BREXAL_ENDPOINT: str = "http://localhost:5000"
+    BREXAL_RELEASE: str = "1.0.0"
 
     model_config = SettingsConfigDict(
         env_file=".env",
